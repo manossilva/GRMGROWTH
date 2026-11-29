@@ -6,6 +6,7 @@
 <title>GRM Growth — a Meta passa a saber quem compra de você</title>
 <meta name="description" content="O GRM Growth avisa a Meta quais leads do WhatsApp viraram visita e venda, e mostra o ROI de cada anúncio. Primeiro mês por R$ 47.">
 <meta name="theme-color" content="#1B1B1B">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUiWTkpakMto16gnp/g3t8gHx9APz9eYF7Av8AaGhrn5eYPCw4AAAD18/Q264KKiYonJycrODAaGhrZ19g02nk04n2XlpbIxsdoZ2cWFhZGRkaop6ckWjo39Ie4t7dXV1caGxsaGhodKCEzyXIwuGh3d3cZGxkbGxscIR4pd0kvqWIjRjEqhE/h3+AdNictl1iZffA/AAAAMHRSTlP+/v////7////9//0A///+/v7Z///////+C/7//v///lpq/v/+/juj/v/+/v7//v6FoHueAAADAUlEQVR42qWX6XqqMBCGse05PcmUkLDLqiju2vu/uzMoS6AYqPl+9Kng9zqZzGQxvmotV3ubzJS9Xy0bn1Hb17PdNWO9lAG7X9rviF0HWJOXtG4AK/KiVg/AjrysXQVY2q8D7CUC1kRD6y9DJ4AqBGNFtLQy9lNfAYD270/tDfUIgIi89OMsfrfCiIwwbENp52HmmI1oYI0wDJXdQjeVZJpB/gtA6PTclDpZ7Icc00EOt9s0IB7YKc2qVB7OyeW0YQZMAHj2w0/NjINwGUsZ88REBDz46UfCP0ES13Ndb3OYAGRjfiSEQLbM9dhJnUSwZD/+71zpfT4+gaOfeekFlIBItgdWLriIwpjSHIpt6rE3N03UgECaurCuHYCo8jMXfz3pcjgGgNCU8y69EBuM/4hPzoUyB10AQe85+j22gMlK7DLgCFJIv4/Z6wroOaCbApy0P+334Yx+L5nTTFmbf+k9GFiCrgHFNIA7jT8CsU0fJYOJ95h7hqob7lIA6hSYPrpczPq2IAdIcPgbAdyvFYdPAZA/UoBF+81QyBBgVP4CsEMa+U+7EUqzCl9g+Nh0lyNa3QvGv8VODOj1Ed7VtJSAKvyFm7KTAByG52H5njhEH1KBqwH38NNNcv98w/LDVELea0sFIMTwz9vUPTYLKDbQNz6mMwGEc1iw9PsGgtdPDotBg6sBGD5GD6TE7m0fDvzKIWDLYPQ5ztg7PPMrAHBkpwLEY0mO2vagTiM1AA5vGD23qNnvZt4qUALgvLlgDtoV1YyH6WlePQEc3wTuOlLGzbi/IrWL/SigOCb9fry3ZN6uibz8UCZRJAVI7dBtaGWEYxehL2+VI4Di9mxfMaspoIN92lLvjcKhak0BelvLSwCIrnoAHEVg6gEI9+nYEcGfDcBhxHR4RCpx38PBXekcQJVLP6DtIc2plmIs04lFdVj9f0MrRvlljscrwknuWyi/Pa0Z9tyTqvRZ2ljs6aOuWnv9w7b2cV/7wqF/5dG+dOlf+/QvnvpXX/3Lt8b1/z9MN7clncovFAAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -232,6 +233,12 @@ body[data-perfil="dono"] .planos{grid-template-columns:1fr;max-width:560px}
 .etapas-conexao li{padding:3px 0}
 .etapas-conexao li::marker{color:var(--verde);font-family:var(--display);font-weight:800}
 
+/* números do autor */
+.numeros-autor{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.numeros-autor div{border-top:2px solid var(--verde);padding-top:14px}
+.numeros-autor b{display:block;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15}
+.numeros-autor span{display:block;margin-top:6px;font-size:.9rem;color:var(--texto-2)}
+
 /* lupa nos prints do Gerenciador */
 .comparativo.sem-borda{margin-top:0;border-top:0;padding-top:0}
 .zoom{position:relative}
@@ -378,6 +385,7 @@ body.com-barra{padding-bottom:84px}
   .funil-legenda{flex-direction:column;gap:4px}
   .como-grid,.autor,.planos,.perfis,.prints,.lados,.ganhos,.dentro-grande{grid-template-columns:1fr}
   .dentro-grande{gap:18px}
+  .numeros-autor{grid-template-columns:1fr;gap:16px}
   .proxima{margin-top:32px}
   .passos{grid-template-columns:1fr 1fr}
   .cases{grid-template-columns:1fr}
@@ -600,11 +608,16 @@ body.com-barra{padding-bottom:84px}
 <section class="faixa-escura" id="autor">
   <div class="wrap">
     <div class="autor">
-      <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, criador do GRM Growth"></div>
+      <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, sócio do GRM Growth responsável pelo marketing"></div>
       <div>
-        <h2>Eu uso nas contas que gerencio todos os dias</h2>
-        <p class="lead texto so-gestor" style="margin-top:20px">Sou o Ramon, gestor de tráfego desde 2022 e dono da Engajamentes. Criei o GRM Growth porque via a mesma cena se repetir: CPL bonito no Gerenciador, venda fraca na empresa e o cliente achando que o anúncio não funciona. Hoje rodo o sistema nas contas de loteamentos e construtoras que atendo.</p>
-        <p class="lead texto so-dono" style="margin-top:20px">Sou o Ramon, gestor de tráfego desde 2022. Criei o GRM Growth porque via empresas pagando anúncio, recebendo um monte de mensagem e vendendo pouco. Hoje uso o sistema nos loteamentos e construtoras que atendo.</p>
+        <h2>Nasceu dentro de uma imobiliária. Hoje funciona para qualquer negócio.</h2>
+        <p class="lead texto" style="margin-top:20px">O GRM Growth começou como ferramenta interna da GRM, no mercado imobiliário. O Gleydson, sócio e desenvolvedor, passou 8 meses construindo o sistema que conta para a Meta quais leads viraram venda. Depois de testado e validado nas contas dos nossos clientes, adaptamos para qualquer negócio que vende pelo WhatsApp.</p>
+        <p class="lead texto" style="margin-top:16px">Eu sou o Ramon, sócio responsável pelo marketing. Sou eu quem roda as campanhas com o sistema.</p>
+        <div class="numeros-autor">
+          <div><b>+R$ 100 mil</b><span>investidos em Meta Ads nas contas de clientes</span></div>
+          <div><b>R$ 100 mil em 7 dias</b><span class="so-gestor">em vendas no imobiliário, o nosso 6 em 7</span><span class="so-dono">em vendas no mercado imobiliário</span></div>
+          <div><b>8 meses</b><span>de desenvolvimento antes de abrir para outros negócios</span></div>
+        </div>
       </div>
     </div>
     <div class="proxima">
@@ -647,7 +660,7 @@ body.com-barra{padding-bottom:84px}
       </ul>
     </div>
     <div class="so-dono">
-      <h2 class="texto">Pare de pagar a Meta para achar curioso</h2>
+      <h2 class="texto">O que muda no seu negócio</h2>
       <ul class="ganhos">
         <li><b>A Meta passa a buscar quem compra</b>, porque você finalmente mostra para ela quem comprou.</li>
         <li><b>Você vê qual anúncio vende.</b> Dá para cortar o que só gera conversa.</li>
@@ -793,7 +806,7 @@ body.com-barra{padding-bottom:84px}
       <p class="sub">Seu primeiro mês do plano Inicial sai por:</p>
       <div class="preco-ganho"><s data-g-de>R$ 57</s><b data-g-por>R$ 47</b></div>
       <div class="codigo" data-g-codigo>GROWTH10</div>
-      <div><button class="btn btn-primario" type="button" data-ir-oferta>Ver minha oferta</button></div>
+      <div><button class="btn btn-primario" type="button" data-ir-video>Assistir à apresentação</button></div>
       <p class="aviso-roleta">O cupom fica salvo nesta página e vai aplicado quando você clicar para assinar. Condição para os 10 primeiros.</p>
     </div>
   </div>
@@ -897,9 +910,9 @@ body.com-barra{padding-bottom:84px}
   });
 
   // depois de ganhar: fecha o modal e leva para a oferta na própria página
-  $('[data-ir-oferta]').addEventListener('click', function(){
+  $('[data-ir-video]').addEventListener('click', function(){
     fecharModal();
-    var alvo = document.getElementById('oferta');
+    var alvo = $('.hero .video');
     if(alvo) alvo.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth' });
   });
 
