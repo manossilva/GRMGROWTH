@@ -29,7 +29,17 @@ window.GRM_CONFIG = {
   descontoCupom: 10,
   precoDepois: 97,
   precoGestor: 197,
-  pixelId: ""
+  pixelId: "",
+  // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
+  // Deixe src vazio para mostrar o espaço reservado.
+  videos: {
+    apresentacao: { src: "", poster: "" },
+    depoimentos: [
+      { src: "", poster: "", nome: "Cliente 1", negocio: "Imobiliária" },
+      { src: "", poster: "", nome: "Cliente 2", negocio: "Construtora" },
+      { src: "", poster: "", nome: "Cliente 3", negocio: "Loteamento" }
+    ]
+  }
 };
 </script>
 
@@ -239,6 +249,50 @@ body[data-perfil="dono"] .planos{grid-template-columns:1fr;max-width:560px}
 .numeros-autor b{display:block;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.15}
 .numeros-autor span{display:block;margin-top:6px;font-size:.9rem;color:var(--texto-2)}
 
+/* hero enxuto com vídeo vertical */
+.hero{padding:56px 0 80px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"titulo player" "texto player";column-gap:64px;row-gap:24px;align-items:end}
+.hero-titulo{grid-area:titulo;font-size:clamp(2.4rem,6vw,4.4rem);max-width:12ch;align-self:end}
+.hero-player{grid-area:player;align-self:center}
+.hero-texto{grid-area:texto;align-self:start}
+.hero-texto .lead{max-width:46ch}
+.hero-texto .proxima{margin-top:28px}
+
+/* player próprio (9:16) */
+.player{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0B0B0B;border:1px solid var(--linha);width:100%}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0B0B0B}
+.player-vazio{position:absolute;left:0;right:0;bottom:28%;text-align:center;font-size:.9rem;color:#6E6C6D;pointer-events:none}
+.player.com-video .player-vazio{display:none}
+.player-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:0;background:var(--verde);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:2;transition:opacity .2s ease}
+.player-play svg{width:34px;height:34px;fill:#0E0E0E;margin-left:4px}
+.player.tocando .player-play{opacity:0;pointer-events:none}
+.player.chamando:not(.iniciado) .player-play{animation:saltar 1.2s ease-in-out infinite}
+.player.chamando:not(.iniciado) .player-play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--verde);animation:anel 1.2s ease-out infinite}
+@keyframes saltar{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}}
+@keyframes anel{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.player-barra{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .2s ease;z-index:3}
+.player.iniciado .player-barra{opacity:1}
+.player-btn{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;display:grid;place-items:center;color:var(--branco)}
+.player-btn svg{width:20px;height:20px;fill:currentColor}
+.player-btn:focus-visible,.player-play:focus-visible{outline:3px solid var(--branco);outline-offset:2px}
+.player-trilho{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.player-trilho i{display:block;height:100%;width:0;background:var(--verde)}
+
+/* carrossel de depoimentos */
+.carrossel{margin-top:36px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;padding-bottom:6px;scrollbar-width:none}
+.carrossel::-webkit-scrollbar{display:none}
+.depo{flex:0 0 min(72vw,300px);scroll-snap-align:start;min-width:0}
+.depo figcaption{margin-top:12px}
+.depo figcaption b{display:block;font-family:var(--display);font-weight:700}
+.depo figcaption span{font-size:.9rem;color:var(--texto-2)}
+.carrossel-nav{margin-top:20px;display:flex;align-items:center;gap:14px}
+.carrossel-seta{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:transparent;color:var(--branco);cursor:pointer;display:grid;place-items:center}
+.carrossel-seta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
+.carrossel-pontos{display:flex;gap:8px}
+.carrossel-pontos i{width:8px;height:8px;border-radius:50%;background:#444;transition:background .2s ease,width .2s ease}
+.carrossel-pontos i.on{background:var(--verde);width:22px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){.player.chamando .player-play,.player.chamando .player-play::after{animation:none}}
+
 /* lupa nos prints do Gerenciador */
 .comparativo.sem-borda{margin-top:0;border-top:0;padding-top:0}
 .zoom{position:relative}
@@ -386,6 +440,12 @@ body.com-barra{padding-bottom:84px}
   .como-grid,.autor,.planos,.perfis,.prints,.lados,.ganhos,.dentro-grande{grid-template-columns:1fr}
   .dentro-grande{gap:18px}
   .numeros-autor{grid-template-columns:1fr;gap:16px}
+  .hero{padding:24px 0 56px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"titulo" "player" "texto";row-gap:20px}
+  .hero-titulo{font-size:clamp(2.1rem,9.5vw,3rem);max-width:none}
+  .hero-player{width:min(74vw,300px);justify-self:center}
+  header.topo{padding:12px 0}
+  .logo img{height:34px}
   .proxima{margin-top:32px}
   .passos{grid-template-columns:1fr 1fr}
   .cases{grid-template-columns:1fr}
@@ -431,20 +491,27 @@ body.com-barra{padding-bottom:84px}
 <main>
 
 <section class="hero" id="inicio">
-  <div class="wrap">
-    <h1>Elimine os curiosos dos anúncios. Anuncie para quem compra, não para quem clica.</h1>
-    <p class="lead so-gestor">Com a técnica <b>Growth API</b>, cada lead que avança no CRM vira um evento para a Meta: agendou, visitou, comprou. A campanha passa a buscar comprador, e você mostra ao cliente quanto cada anúncio vendeu.</p>
-    <p class="lead so-dono">Hoje a Meta só sabe quem clicou e chamou no WhatsApp. Ela não sabe quem comprou de você, então traz mais curioso. Com a técnica <b>Growth API</b>, você mostra para ela quem comprou, e ela passa a trazer gente parecida.</p>
-
-    <div class="video">
-      <!-- Cole aqui o embed do seu vídeo (YouTube, Vimeo, Panda). Exemplo:
-      <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
-      <p>Vídeo de apresentação</p>
+  <div class="wrap hero-grid">
+    <h1 class="hero-titulo">Pare hoje de anunciar para curioso.</h1>
+    <div class="hero-player">
+      <div class="player" data-player="apresentacao">
+        <video playsinline preload="none"></video>
+        <p class="player-vazio">Vídeo de apresentação</p>
+        <button class="player-play" type="button" aria-label="Dar play no vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <div class="player-barra">
+          <button type="button" class="player-btn" data-acao="pausa" aria-label="Pausar"></button>
+          <div class="player-trilho"><i></i></div>
+          <button type="button" class="player-btn" data-acao="som" aria-label="Ativar ou tirar o som"></button>
+        </div>
+      </div>
     </div>
-
-    <div class="proxima">
-      <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona na prática</span></a>
-      <p class="cta-nota">Primeiro mês a partir de R$ 47, com garantia de 7 dias.</p>
+    <div class="hero-texto">
+      <p class="lead so-gestor">Seu cliente diz que só chega curioso e ameaça cancelar. A <b>Growth API</b> mostra à Meta quem comprou, e a campanha passa a buscar comprador.</p>
+      <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
+      <div class="proxima">
+        <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona</span></a>
+        <p class="cta-nota">Primeiro mês a partir de R$ 47, com garantia de 7 dias.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -454,14 +521,8 @@ body.com-barra{padding-bottom:84px}
     <div>
       <h2 class="so-gestor h-destaque">Arraste o card. A Meta recebe o evento.</h2>
       <h2 class="so-dono h-destaque">Seu vendedor arrasta o card. A Meta aprende quem compra.</h2>
-      <div class="so-gestor">
-        <p class="lead" style="margin-top:20px">Cada coluna do CRM está ligada a um dos 14 eventos padrão da Meta. Quando o lead muda de coluna, o GRM Growth envia o evento pela API de Conversões, junto com o anúncio de origem.</p>
-        <p class="lead" style="margin-top:16px">Você escolhe o evento de otimização que faz sentido para o funil do cliente: <b>Schedule, Purchase</b> ou outro dos 14.</p>
-      </div>
-      <div class="so-dono">
-        <p class="lead" style="margin-top:20px">Funciona como um quadro de tarefas. Cada coluna é uma etapa da venda: chegou, agendou, comprou.</p>
-        <p class="lead" style="margin-top:16px">Quando o vendedor muda o cliente de coluna, a Meta é avisada. Com o tempo, ela entende quem é o seu comprador e passa a mostrar seu anúncio para <b>pessoas parecidas com quem compra</b>.</p>
-      </div>
+      <p class="lead so-gestor" style="margin-top:20px">Cada coluna do CRM é um dos 14 eventos da Meta. Moveu o lead, o evento vai pela API de Conversões com o anúncio de origem.</p>
+      <p class="lead so-dono" style="margin-top:20px">Cada coluna é uma etapa da venda. Mudou o cliente de coluna, a Meta fica sabendo e passa a buscar gente parecida.</p>
     </div>
     <div class="fluxo" data-fluxo role="img" aria-label="Ilustração: quando o card muda de coluna no CRM, a Meta recebe o evento correspondente no Gerenciador de Eventos">
       <div class="painel">
@@ -506,14 +567,12 @@ body.com-barra{padding-bottom:84px}
 <section id="por-dentro">
   <div class="wrap">
     <h2 class="texto">Veja por dentro</h2>
-    <p class="lead texto so-gestor" style="margin-top:16px">Configuração em minutos, relatório que o cliente entende e CRM que a equipe usa até no celular.</p>
-    <p class="lead texto so-dono" style="margin-top:16px">Você configura em minutos, entende os números sem ajuda e sua equipe usa até no celular.</p>
 
     <div class="dentro-bloco dentro-grande">
       <div class="dentro-texto">
         <h3 class="so-gestor">Relatório feito para o cliente entender fácil</h3>
         <h3 class="so-dono">Relatório que você entende sem precisar de ninguém</h3>
-        <p>Venda fechada, agendamentos, ticket médio e conversão aparecem em números grandes, puxados direto das colunas do CRM. Dá para exportar em PDF.</p>
+        <p>Vendas, agendamentos, ticket médio e conversão em números grandes. Exporta em PDF.</p>
       </div>
       <figure class="tela">
         <a href="img/painel.webp" target="_blank" rel="noopener"><img src="img/painel.webp" width="1312" height="775" loading="lazy" alt="Painel do GRM Growth com venda fechada, agendamentos, ticket médio e conversão do funil"></a>
@@ -537,7 +596,7 @@ body.com-barra{padding-bottom:84px}
       <div class="dentro-bloco">
         <div class="dentro-texto">
           <h3>Kanban que funciona no celular e no computador</h3>
-          <p>Cada coluna tem seu evento da Meta, e cada lead chega com o anúncio de origem. O vendedor arrasta o card de onde estiver.</p>
+          <p>O vendedor arrasta o card de onde estiver.</p>
         </div>
         <figure class="tela">
           <a href="img/kanban.webp" target="_blank" rel="noopener"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="CRM do GRM Growth com colunas ligadas a eventos da Meta"></a>
@@ -555,8 +614,8 @@ body.com-barra{padding-bottom:84px}
   <div class="wrap">
     <h2 class="texto so-gestor">A Meta só enxerga até a mensagem. É para isso que ela otimiza.</h2>
     <h2 class="texto so-dono">A Meta só enxerga até a mensagem. Por isso ela te manda curioso.</h2>
-    <p class="lead texto so-gestor" style="margin-top:20px">Campanha de mensagem otimiza para conversa iniciada. A venda acontece dentro do WhatsApp, fora do pixel, então o algoritmo nunca recebe o sinal de compra. O resultado é CPL bonito no Gerenciador e cliente reclamando que só chega curioso.</p>
-    <p class="lead texto so-dono" style="margin-top:20px">Quando alguém compra de você pelo WhatsApp, a Meta não fica sabendo. Ela só vê quem clicou e quem mandou mensagem. Então ela traz mais gente que clica e manda mensagem, ou seja, mais curioso.</p>
+    <p class="lead texto so-gestor" style="margin-top:20px">A venda acontece no WhatsApp, fora do pixel. Sem esse sinal, a Meta otimiza para conversa, e o seu cliente só recebe curioso.</p>
+    <p class="lead texto so-dono" style="margin-top:20px">Quem compra pelo WhatsApp é invisível para a Meta. Ela só vê quem clica e chama, então traz mais gente que só clica e chama.</p>
 
     <div class="funil" aria-label="O que a Meta enxerga do seu funil">
       <div class="etapa"><strong>Anúncio</strong><small>impressão e alcance</small></div>
@@ -611,8 +670,8 @@ body.com-barra{padding-bottom:84px}
       <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, sócio do GRM Growth responsável pelo marketing"></div>
       <div>
         <h2>Nasceu dentro de uma imobiliária. Hoje funciona para qualquer negócio.</h2>
-        <p class="lead texto" style="margin-top:20px">O GRM Growth começou como ferramenta interna da GRM, no mercado imobiliário. O Gleydson, sócio e desenvolvedor, passou 8 meses construindo o sistema que conta para a Meta quais leads viraram venda. Depois de testado e validado nas contas dos nossos clientes, adaptamos para qualquer negócio que vende pelo WhatsApp.</p>
-        <p class="lead texto" style="margin-top:16px">Eu sou o Ramon, sócio responsável pelo marketing. Sou eu quem roda as campanhas com o sistema.</p>
+        <p class="lead texto" style="margin-top:20px">Começou como ferramenta interna da GRM, no imobiliário. O Gleydson, sócio e desenvolvedor, levou 8 meses para construir. Testado nas contas dos nossos clientes, agora serve qualquer negócio que vende pelo WhatsApp.</p>
+        <p class="lead texto" style="margin-top:16px">Eu sou o Ramon, o sócio que cuida do marketing e roda as campanhas com o sistema.</p>
         <div class="numeros-autor">
           <div><b>+R$ 100 mil</b><span>investidos em Meta Ads nas contas de clientes</span></div>
           <div><b>R$ 100 mil em 7 dias</b><span class="so-gestor">em vendas no imobiliário, o nosso 6 em 7</span><span class="so-dono">em vendas no mercado imobiliário</span></div>
@@ -631,42 +690,31 @@ body.com-barra{padding-bottom:84px}
     <h2 class="texto so-gestor">Do pixel ao relatório de ROI em quatro passos</h2>
     <h2 class="texto so-dono">Comece a usar em quatro passos</h2>
     <div class="passos so-gestor">
-      <div class="passo"><h3>Conecte o pixel</h3><p>Você cola o pixel e o token da API de Conversões. A conexão com a Meta é feita pela plataforma.</p></div>
-      <div class="passo"><h3>O lead entra marcado</h3><p>Antes do WhatsApp, ele passa por um funil curto e recebe o ID da Meta com o anúncio de origem. Depois cai sozinho no CRM.</p></div>
-      <div class="passo"><h3>Atenda e arraste</h3><p>O atendimento segue no WhatsApp do cliente. O vendedor só move o card quando o lead avança.</p></div>
-      <div class="passo"><h3>Mostre o retorno</h3><p>O painel mostra quanto foi investido e quanto voltou em venda, anúncio por anúncio. É o relatório que segura o cliente.</p></div>
+      <div class="passo"><h3>Conecte o pixel</h3><p>Cole o pixel e o token da API de Conversões.</p></div>
+      <div class="passo"><h3>O lead entra marcado</h3><p>Um funil curto marca o anúncio de origem. O lead cai sozinho no CRM.</p></div>
+      <div class="passo"><h3>Atenda e arraste</h3><p>O atendimento segue no WhatsApp. O vendedor só arrasta o card.</p></div>
+      <div class="passo"><h3>Mostre o retorno</h3><p>Investimento e venda por anúncio, num relatório que segura o cliente.</p></div>
     </div>
     <div class="passos so-dono">
-      <div class="passo"><h3>Conecte o pixel</h3><p>Você só cola o código do pixel da Meta. Se travar, a gente faz uma chamada com você e configura junto.</p></div>
-      <div class="passo"><h3>O cliente chega identificado</h3><p>Antes de ir para o WhatsApp, ele responde um formulário rápido. Assim você sabe de qual anúncio ele veio.</p></div>
-      <div class="passo"><h3>Atenda como sempre</h3><p>O atendimento continua no seu WhatsApp. É só arrastar o card quando o cliente avançar.</p></div>
-      <div class="passo"><h3>Veja quanto vendeu</h3><p>O painel mostra quanto você gastou em anúncio e quanto voltou em venda.</p></div>
+      <div class="passo"><h3>Conecte o pixel</h3><p>Cole o código do pixel. Se travar, a gente configura com você.</p></div>
+      <div class="passo"><h3>O cliente chega identificado</h3><p>Um formulário rápido mostra de qual anúncio ele veio.</p></div>
+      <div class="passo"><h3>Atenda como sempre</h3><p>O atendimento segue no seu WhatsApp. É só arrastar o card.</p></div>
+      <div class="passo"><h3>Veja quanto vendeu</h3><p>Quanto você gastou e quanto voltou em venda.</p></div>
     </div>
     <div class="proxima">
-      <a href="#para-voce" class="btn btn-primario"><span class="so-gestor">O que muda para você e seus clientes</span><span class="so-dono">O que muda no seu negócio</span></a>
+      <a href="#depoimentos" class="btn btn-primario" data-link-depoimentos>Ver quem já usa</a>
     </div>
   </div>
 </section>
 
-<section class="faixa-escura" id="para-voce">
+<section class="faixa-escura" id="depoimentos">
   <div class="wrap">
-    <div class="so-gestor">
-      <h2 class="texto">Seu cliente não te demite por falta de resultado. Te demite por falta de prova.</h2>
-      <ul class="ganhos">
-        <li><b>Relatório de ROI por anúncio.</b> Você mostra ao cliente quanto cada real investido voltou em venda.</li>
-        <li><b>Campanha otimizada por evento de venda.</b> Você para de ser cobrado por CPL bom e venda ruim.</li>
-        <li><b>Atribuição até a venda.</b> Você sabe qual anúncio vendeu, não só qual gerou mensagem.</li>
-        <li><b>Várias contas no mesmo lugar</b> a partir do plano Gestor.</li>
-      </ul>
-    </div>
-    <div class="so-dono">
-      <h2 class="texto">O que muda no seu negócio</h2>
-      <ul class="ganhos">
-        <li><b>A Meta passa a buscar quem compra</b>, porque você finalmente mostra para ela quem comprou.</li>
-        <li><b>Você vê qual anúncio vende.</b> Dá para cortar o que só gera conversa.</li>
-        <li><b>Nada muda no seu WhatsApp.</b> Sua equipe atende como sempre atendeu.</li>
-        <li><b>Não precisa entender de tecnologia.</b> Se travar, a gente configura com você numa chamada.</li>
-      </ul>
+    <h2 class="texto">Quem já usa, conta</h2>
+    <div class="carrossel" data-carrossel tabindex="0" aria-label="Depoimentos em vídeo"></div>
+    <div class="carrossel-nav">
+      <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="carrossel-pontos" data-pontos></div>
+      <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="proxima">
       <a href="#oferta" class="btn btn-primario">Ver a oferta de lançamento</a>
@@ -895,6 +943,7 @@ body.com-barra{padding-bottom:84px}
     modal.classList.remove('aberto');
     if(!estado.perfil) aplicarPerfil('gestor');
     $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
+    chamarPlay();
   }
   $('[data-fechar]').addEventListener('click', fecharModal);
   modal.addEventListener('click', function(e){ if(e.target === modal) fecharModal(); });
@@ -912,7 +961,7 @@ body.com-barra{padding-bottom:84px}
   // depois de ganhar: fecha o modal e leva para a oferta na própria página
   $('[data-ir-video]').addEventListener('click', function(){
     fecharModal();
-    var alvo = $('.hero .video');
+    var alvo = $('.hero-player');
     if(alvo) alvo.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth' });
   });
 
@@ -1070,6 +1119,77 @@ body.com-barra{padding-bottom:84px}
     }, { threshold: 0.35 }).observe(raiz);
   })();
 
+  // ---------- player próprio ----------
+  var ICONES = {
+    pausa: '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    som: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
+    mudo: '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zm15.6 3 2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4z"/></svg>'
+  };
+  var players = [];
+  function criarPlayer(el, cfg){
+    var v = el.querySelector('video'), play = el.querySelector('.player-play');
+    var bPausa = el.querySelector('[data-acao="pausa"]'), bSom = el.querySelector('[data-acao="som"]');
+    var barra = el.querySelector('.player-trilho i');
+    var temVideo = !!(cfg && cfg.src);
+    el.classList.toggle('com-video', temVideo);
+    if(cfg && cfg.poster) v.setAttribute('poster', cfg.poster);
+    bPausa.innerHTML = ICONES.pausa; bSom.innerHTML = ICONES.som;
+    function tocar(){
+      if(!temVideo) return;
+      if(!v.getAttribute('src')) v.setAttribute('src', cfg.src); // só baixa o vídeo no primeiro play
+      players.forEach(function(o){ if(o !== v) o.pause(); });
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+    }
+    play.addEventListener('click', tocar);
+    v.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
+    bPausa.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
+    bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; });
+    v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
+    v.addEventListener('pause', function(){ el.classList.remove('tocando'); bPausa.innerHTML = ICONES.play; });
+    v.addEventListener('timeupdate', function(){ if(v.duration) barra.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    players.push(v);
+  }
+  var videosCfg = C.videos || {};
+  var playerHero = $('[data-player="apresentacao"]');
+  if(playerHero) criarPlayer(playerHero, videosCfg.apresentacao);
+
+  // ---------- carrossel de depoimentos ----------
+  (function(){
+    var trilho = $('[data-carrossel]'); if(!trilho) return;
+    var lista = videosCfg.depoimentos || [];
+    var modelo = playerHero.cloneNode(true);
+    modelo.removeAttribute('data-player'); modelo.classList.remove('chamando','iniciado','tocando','com-video');
+    lista.forEach(function(d, i){
+      var fig = document.createElement('figure'); fig.className = 'depo';
+      var pl = modelo.cloneNode(true);
+      pl.querySelector('.player-vazio').textContent = 'Depoimento ' + (i + 1);
+      fig.appendChild(pl);
+      var cap = document.createElement('figcaption');
+      var b = document.createElement('b'); b.textContent = d.nome || '';
+      var sp = document.createElement('span'); sp.textContent = d.negocio || '';
+      cap.appendChild(b); cap.appendChild(sp); fig.appendChild(cap);
+      trilho.appendChild(fig);
+      criarPlayer(pl, d);
+    });
+    var cards = $$('.depo', trilho), pontos = $('[data-pontos]');
+    cards.forEach(function(){ pontos.appendChild(document.createElement('i')); });
+    function atual(){
+      var x = trilho.scrollLeft, melhor = 0, dist = Infinity;
+      cards.forEach(function(c, i){ var d = Math.abs(c.offsetLeft - trilho.offsetLeft - x); if(d < dist){ dist = d; melhor = i; } });
+      return melhor;
+    }
+    function marcar(){ var a = atual(); $$('i', pontos).forEach(function(p, i){ p.classList.toggle('on', i === a); }); }
+    function ir(i){ i = Math.max(0, Math.min(cards.length - 1, i)); trilho.scrollTo({ left: cards[i].offsetLeft - trilho.offsetLeft, behavior: reduzMovimento ? 'auto' : 'smooth' }); }
+    $('[data-anterior]').addEventListener('click', function(){ ir(atual() - 1); });
+    $('[data-proximo]').addEventListener('click', function(){ ir(atual() + 1); });
+    trilho.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ e.preventDefault(); ir(atual() + 1); } if(e.key === 'ArrowLeft'){ e.preventDefault(); ir(atual() - 1); } });
+    trilho.addEventListener('scroll', function(){ window.requestAnimationFrame(marcar); }, { passive: true });
+    marcar();
+  })();
+
+  function chamarPlay(){ if(playerHero) playerHero.classList.add('chamando'); }
+
   // ---------- lupa sobre os prints do Gerenciador ----------
   (function(){
     var svgNS = 'http://www.w3.org/2000/svg';
@@ -1167,6 +1287,7 @@ body.com-barra{padding-bottom:84px}
   if(perfilSalvo){ aplicarPerfil(perfilSalvo); }
   if(perfilSalvo && cupomSalvo){
     $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
+    chamarPlay();
   } else if(perfilSalvo){
     abrirModal('roleta');
   } else {
