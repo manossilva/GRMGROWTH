@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRM Growth — a Meta passa a saber quem compra de você</title>
+<meta name="description" content="O GRM Growth avisa a Meta quais leads do WhatsApp viraram visita e venda, e mostra o ROI de cada anúncio. Primeiro mês por R$ 47.">
+<meta name="theme-color" content="#1B1B1B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!--
+  ===== CONFIGURAÇÃO (edite só este bloco) =====
+  checkoutInicial: link do checkout Kiwify do plano com a oferta de lançamento
+  checkoutGestor:  link do checkout do plano Gestor
+  cupom:           código criado na Kiwify (desconto fixo de R$ 10)
+  paramCupom:      nome do parâmetro de cupom na URL da Kiwify (confirme na Kiwify)
+  pixelId:         ID do pixel da Meta (deixe vazio se o pixel já estiver instalado por outro meio)
+-->
+<script>
+window.GRM_CONFIG = {
+  checkoutInicial: "https://pay.kiwify.com.br/SEU-LINK-INICIAL",
+  checkoutGestor:  "https://pay.kiwify.com.br/SEU-LINK-GESTOR",
+  cupom: "GROWTH10",
+  paramCupom: "coupon",
+  precoPrimeiroMes: 57,
+  descontoCupom: 10,
+  precoDepois: 97,
+  precoGestor: 197,
+  pixelId: ""
+};
+</script>
+
+<!-- Pixel da Meta (carrega só se pixelId estiver preenchido) -->
+<script>
+(function(){
+  var id = window.GRM_CONFIG.pixelId;
+  if(!id) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+})();
+</script>
+
+<style>
+/*
+  Identidade: logo GRM Growth. Preto grafite, branco gelo, verde de crescimento.
+  Montserrat (peso pesado, como o "GRM" da logo) para títulos; Inter para texto.
+  O verde aparece só onde há ação ou resultado: botões, eventos de venda, cupom.
+*/
+:root{
+  --preto:#141414;
+  --grafite:#1B1B1B;
+  --cartao:#222222;
+  --linha:#2E2E2E;
+  --branco:#E7E5E6;
+  --texto-2:#A6A4A5;
+  --verde:#3AE17F;
+  --verde-escuro:#24B863;
+  --raio:12px;
+  --display:"Montserrat", system-ui, sans-serif;
+  --corpo:"Inter", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{font-family:var(--corpo);color:var(--branco);background:var(--preto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.texto{max-width:64ch}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-0.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,5.6vw,4.2rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:800}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-0.01em}
+section{padding:96px 0}
+.faixa-escura{background:var(--grafite)}
+.lead{font-size:1.18rem;color:var(--texto-2)}
+.lead b{color:var(--branco);font-weight:600}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:10px;font-family:var(--display);font-weight:700;font-size:1.02rem;border:0;border-radius:10px;padding:18px 30px;cursor:pointer;text-decoration:none;transition:transform .15s ease, background .15s ease, color .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primario{background:var(--verde);color:#0E0E0E}
+.btn-primario:hover{background:#5FEA98}
+.btn-secundario{background:transparent;color:var(--branco);border:1.5px solid #555}
+.btn-secundario:hover{border-color:var(--branco)}
+.btn:focus-visible{outline:3px solid var(--branco);outline-offset:3px}
+.cta-nota{font-size:.92rem;color:var(--texto-2);margin-top:12px}
+
+/* topo */
+header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
+.logo img{height:46px;width:auto}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero h1{max-width:18ch}
+.hero .lead{margin-top:24px;max-width:58ch}
+.video{margin-top:48px;aspect-ratio:16/9;border-radius:var(--raio);background:var(--grafite);border:1px solid var(--linha);display:grid;place-items:center;color:var(--texto-2);overflow:hidden;position:relative}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hero-cta{margin-top:36px}
+
+/* faixa de pontos */
+.faixa{padding:36px 0;background:var(--grafite);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.faixa ul{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.faixa li{font-size:.96rem;font-weight:500;padding-left:18px;position:relative}
+.faixa li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--verde)}
+
+/* problema: o que a Meta enxerga */
+.funil{margin-top:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha)}
+.etapa{padding:28px 20px;background:var(--cartao);border-right:1px solid var(--linha)}
+.etapa:last-child{border-right:0}
+.etapa strong{display:block;font-family:var(--display);font-size:1.2rem}
+.etapa small{display:block;margin-top:6px;color:var(--texto-2);font-size:.88rem}
+.etapa.oculta{background:repeating-linear-gradient(135deg,#191919 0 10px,#1F1F1F 10px 20px);color:#6E6C6D}
+.etapa.oculta strong{color:#6E6C6D}
+.funil-legenda{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:.92rem;color:var(--texto-2)}
+.funil-legenda b{color:var(--branco)}
+
+/* como funciona: ilustração CRM -> Meta */
+.como-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
+.fluxo{width:100%}
+.painel{background:var(--preto);border:1px solid var(--linha);border-radius:12px;padding:14px}
+.painel-topo{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:.85rem}
+.painel-topo b{font-family:var(--display);font-weight:700}
+.status{font-size:.75rem;color:var(--verde);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--verde)}
+.colunas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.col{background:var(--grafite);border:1px solid var(--linha);border-radius:10px;padding:8px;min-height:168px;transition:border-color .3s ease}
+.col.ativa{border-color:var(--verde)}
+.col-topo{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:8px}
+.col-topo span{font-size:.8rem;font-weight:600;line-height:1.2}
+.ev{font-style:normal;font-size:.68rem;font-weight:600;color:var(--texto-2);border:1px solid #444;padding:1px 7px;border-radius:5px;white-space:nowrap;transition:all .3s ease}
+.col.ativa .ev{background:var(--verde);border-color:var(--verde);color:#0E0E0E}
+.slot{min-height:62px}
+.lead-card{background:var(--branco);color:#141414;border-radius:8px;padding:8px 9px;font-size:.78rem;line-height:1.3;position:relative;z-index:2;will-change:transform}
+.lead-card b{display:block;font-weight:600}
+.lead-card small{display:block;color:#5C5A5B;font-size:.68rem;margin-top:2px}
+.lead-card.arrastando{box-shadow:0 10px 24px rgba(0,0,0,.55);rotate:-3deg;transition:rotate .2s ease}
+.fantasma{margin-top:8px;border-radius:8px;background:#262626;padding:9px}
+.fantasma i{display:block;height:6px;border-radius:3px;background:#333}
+.fantasma i+i{width:60%;margin-top:6px}
+
+.ponte{position:relative;height:52px;display:flex;align-items:center;justify-content:center}
+.ponte::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #3A3A3A}
+.ponte span{position:relative;background:var(--grafite);padding:2px 10px;font-size:.75rem;color:var(--texto-2);border:1px solid var(--linha);border-radius:999px}
+.pulso{position:absolute;left:50%;top:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--verde);box-shadow:0 0 12px var(--verde);opacity:0;z-index:2}
+.ponte.ativo .pulso{animation:desce .55s ease-in forwards}
+@keyframes desce{0%{top:0;opacity:1}90%{opacity:1}100%{top:calc(100% - 12px);opacity:0}}
+
+.eventos{list-style:none;display:grid;gap:6px}
+.evento-linha{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--grafite);border:1px solid var(--linha);border-radius:8px;padding:9px 10px;font-size:.8rem;animation:entra .45s ease both;transition:background 1.2s ease,border-color 1.2s ease}
+.evento-linha.nova{background:rgba(58,225,127,.12);border-color:rgba(58,225,127,.5)}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}}
+.ev-nome{width:5.9em;font-weight:700;font-family:var(--display);font-size:.78rem;color:var(--verde);white-space:nowrap}
+.ev-info{line-height:1.3;overflow:hidden}
+.ev-info small,.ev-tempo small{display:block;color:var(--texto-2);font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-tempo{text-align:right;white-space:nowrap;font-size:.75rem}
+.vazio{font-size:.8rem;color:#6E6C6D;padding:10px 0;text-align:center}
+.fluxo-legenda{margin-top:16px;font-size:.98rem;min-height:3.2em;color:var(--branco)}
+.fluxo-nota{margin-top:6px;font-size:.78rem;color:#7C7A7B}
+
+/* passos (sequência real) */
+.passos{margin-top:56px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:passo}
+.passo{border-top:2px solid var(--branco);padding-top:20px}
+.passo::before{counter-increment:passo;content:counter(passo);font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--verde);display:block;line-height:1;margin-bottom:14px}
+.passo p{color:var(--texto-2);margin-top:8px;font-size:.98rem}
+
+/* para quem */
+.perfis{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.perfil{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:36px}
+.perfil.ativo{border-color:var(--verde)}
+.perfil .tag{display:inline-block;font-size:.85rem;font-weight:600;color:var(--verde);margin-bottom:14px}
+.perfil ul{margin-top:18px;padding-left:20px}
+.perfil li{margin-bottom:10px;color:var(--texto-2)}
+.perfil li b{color:var(--branco);font-weight:600}
+
+/* por dentro: espaços para prints */
+.prints{margin-top:48px;display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+.print{border:2px dashed #3A3A3A;border-radius:var(--raio);aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:#6E6C6D;padding:24px;background:var(--grafite)}
+.print img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.print-legenda{margin-top:12px;font-size:.92rem;color:var(--texto-2)}
+
+/* copy por perfil */
+body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display:none !important}
+.proxima{margin-top:44px}
+.ganhos{list-style:none;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ganhos li{background:var(--cartao);border:1px solid var(--linha);border-left:3px solid var(--verde);border-radius:10px;padding:20px 22px;color:var(--texto-2)}
+.ganhos li b{color:var(--branco);font-weight:600}
+body[data-perfil="dono"] .planos{grid-template-columns:1fr;max-width:560px}
+
+/* títulos: só três H2 ganham cor própria */
+.h-destaque{color:var(--verde)}
+
+/* seção 2 em destaque: Arraste o card */
+.secao-como{background:radial-gradient(ellipse 70% 60% at 85% 0%, rgba(58,225,127,.13), transparent 70%), #0F1311;border-top:1px solid rgba(58,225,127,.35);border-bottom:1px solid rgba(58,225,127,.2)}
+.secao-como .painel{background:#0B0D0C}
+
+/* oferta: seção clara, cartão principal escuro que salta */
+.oferta-clara{background:#E6ECEA;color:#141414}
+.oferta-clara .h-destaque{color:#0F8A47}
+.oferta-clara .plano.destaque{background:#0E0E0E;color:var(--branco);border:2px solid var(--verde);box-shadow:0 30px 60px -20px rgba(14,14,14,.55),0 0 0 6px rgba(58,225,127,.12)}
+.oferta-clara .plano.destaque .preco .valor{color:#EEF3F1}
+.oferta-clara .plano.destaque .preco .de{color:#8A8889}
+.oferta-clara .plano:not(.destaque){background:#F1F5F4;color:#141414;border-color:#D3DBD8}
+.oferta-clara .plano:not(.destaque) .limite,.oferta-clara .plano:not(.destaque) .preco-depois,.oferta-clara .plano:not(.destaque) .valor small{color:#5C5F5B}
+.oferta-clara .plano:not(.destaque) li{border-color:#DDE4E1}
+.oferta-clara .plano:not(.destaque) li::before{border-color:#0F8A47}
+.oferta-clara .plano:not(.destaque) .btn-secundario{color:#141414;border-color:#141414}
+.oferta-clara .plano:not(.destaque) .btn-secundario:hover{background:#141414;color:#EEF3F1}
+
+/* botão de compra: brilho que passa + pulso suave */
+.btn-compra{position:relative;overflow:hidden;isolation:isolate;animation:pulso-compra 2.6s ease-in-out infinite}
+.btn-compra::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:brilho-compra 3.4s ease-in-out infinite;z-index:-1}
+.btn-compra:hover{transform:translateY(-2px)}
+@keyframes brilho-compra{0%,55%{left:-70%}100%{left:140%}}
+@keyframes pulso-compra{0%,100%{box-shadow:0 0 0 0 rgba(58,225,127,.5)}50%{box-shadow:0 0 0 10px rgba(58,225,127,0)}}
+@media (prefers-reduced-motion:reduce){.btn-compra,.btn-compra::after{animation:none}}
+
+/* veja por dentro */
+.dentro-bloco{margin-top:40px}
+.dentro-grande{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center;margin-top:48px}
+.dentro-texto h3{font-size:1.35rem}
+.dentro-texto p{margin-top:10px;color:var(--texto-2)}
+.dentro-bloco .dentro-texto{margin-bottom:18px}
+.dentro-grande .dentro-texto{margin-bottom:0}
+.etapas-conexao{margin-top:12px;padding-left:22px;color:var(--texto-2)}
+.etapas-conexao li{padding:3px 0}
+.etapas-conexao li::marker{color:var(--verde);font-family:var(--display);font-weight:800}
+
+/* lupa nos prints do Gerenciador */
+.comparativo.sem-borda{margin-top:0;border-top:0;padding-top:0}
+.zoom{position:relative}
+.zoom .tela img{display:block}
+.zoom-alvo{position:absolute;border:2px solid var(--verde);border-radius:50%;pointer-events:none;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
+.lupa{position:absolute;border-radius:50%;border:3px solid var(--verde);background-color:#EEF3F1;background-repeat:no-repeat;box-shadow:0 14px 34px rgba(0,0,0,.65);pointer-events:none;z-index:3}
+.zoom-linha{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:2}
+.zoom-linha line{stroke:var(--verde);stroke-width:2}
+
+/* selo de garantia animado */
+.selo7{position:relative;width:190px;height:190px;flex:none}
+.selo7 svg{width:100%;height:100%;display:block;overflow:visible}
+.selo7 .seg{fill:none;stroke:#2F2F2F;stroke-width:11;stroke-linecap:round;transition:stroke .35s ease}
+.selo7 .seg.on{stroke:var(--verde)}
+.selo7 .trilho{fill:none;stroke:#1F1F1F;stroke-width:1}
+.selo7-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.selo7-centro b{font-family:var(--display);font-weight:800;font-size:3.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.selo7-centro span{font-size:.78rem;color:var(--texto-2);max-width:7em;line-height:1.25;margin-top:4px}
+.selo7::after{content:"";position:absolute;inset:8px;border-radius:50%;pointer-events:none}
+.selo7.completo::after{animation:onda 1.4s ease-out 1}
+@keyframes onda{0%{box-shadow:0 0 0 0 rgba(58,225,127,.55)}100%{box-shadow:0 0 0 26px rgba(58,225,127,0)}}
+.selo7-check{position:absolute;right:10px;bottom:14px;width:42px;height:42px;border-radius:50%;background:var(--verde);transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.selo7-check::after{content:"";position:absolute;left:14px;top:11px;width:9px;height:16px;border-right:3px solid #0E0E0E;border-bottom:3px solid #0E0E0E;transform:rotate(45deg)}
+.selo7.completo .selo7-check{transform:scale(1)}
+.garantia{grid-template-columns:auto 1fr}
+footer .empresa{display:block;margin-top:2px}
+
+/* prints reais */
+.tela{display:block;margin:0}
+.tela img{width:100%;height:auto;border-radius:10px;border:1px solid var(--linha);background:var(--grafite)}
+.tela figcaption{margin-top:12px;font-size:.92rem;color:var(--texto-2)}
+.tela-grande{margin-top:48px}
+.prints{grid-template-columns:1fr 1fr;align-items:start}
+
+/* comparativo antes x depois */
+.comparativo{margin-top:56px;border-top:1px solid var(--linha);padding-top:40px}
+.lados{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.lado{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:28px;display:flex;flex-direction:column}
+.lado .nicho{font-size:.9rem;color:var(--texto-2)}
+.lado .numero{font-family:var(--display);font-size:clamp(2.2rem,4vw,3rem);font-weight:800;color:var(--verde);margin:10px 0 4px;line-height:1.1;white-space:nowrap}
+.lado .numero small{font-size:1rem;font-weight:500;font-family:var(--corpo);color:var(--texto-2)}
+.lado .numero-antes{color:var(--branco)}
+.lado p{font-size:.95rem;color:var(--texto-2);margin-bottom:20px}
+.lado .tela{margin-top:auto}
+
+/* autoridade e cases */
+.autor{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.foto{aspect-ratio:4/5;border-radius:var(--raio);background:var(--cartao);display:grid;place-items:center;color:#6E6C6D;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.cases{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.case{background:var(--cartao);border:1px solid var(--linha);border-radius:var(--raio);padding:24px}
+.case .nicho{font-size:.85rem;color:var(--texto-2)}
+.case .numero{font-family:var(--display);font-size:1.8rem;font-weight:800;color:var(--verde);margin:10px 0 4px;line-height:1.1}
+.case p{font-size:.92rem;color:var(--texto-2)}
+
+/* oferta */
+.planos{margin-top:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:stretch}
+.plano{border:1px solid var(--linha);border-radius:16px;padding:40px;display:flex;flex-direction:column;background:var(--cartao)}
+.plano.destaque{background:var(--preto);border:2px solid var(--verde)}
+.plano .selo{align-self:flex-start;font-size:.85rem;font-weight:600;background:var(--verde);color:#0E0E0E;padding:5px 12px;border-radius:6px;margin-bottom:18px}
+.plano h3{font-size:1.55rem}
+.plano .limite{color:var(--texto-2);margin-top:4px}
+.preco{margin:28px 0 6px;font-family:var(--display)}
+.preco .de{font-size:1.15rem;text-decoration:line-through;color:var(--texto-2);display:block}
+.preco .valor{font-size:3.8rem;font-weight:800;line-height:1;white-space:nowrap}
+.preco .valor small{font-size:1.05rem;font-weight:500;font-family:var(--corpo);color:var(--texto-2)}
+.preco-depois{font-size:.95rem;color:var(--texto-2)}
+.cupom-status{margin-top:18px;font-size:.95rem;padding:12px 14px;border-radius:8px;background:var(--grafite);border:1px solid var(--linha)}
+.cupom-status b{color:var(--verde)}
+.plano ul{list-style:none;margin:28px 0;flex:1}
+.plano li{padding:9px 0 9px 28px;position:relative;border-bottom:1px solid var(--linha);font-size:.97rem}
+.plano li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:6px;border-left:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(-45deg)}
+.plano .btn{width:100%}
+.escassez{margin-top:14px;font-size:.9rem;color:var(--texto-2);text-align:center}
+
+/* garantia */
+.garantia{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.selo-garantia{width:150px;height:150px;border-radius:50%;border:3px solid var(--verde);display:grid;place-items:center;text-align:center;font-family:var(--display);color:var(--verde);font-weight:700}
+.selo-garantia b{font-size:3rem;line-height:1;display:block;font-weight:800}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--linha)}
+.faq details{border-bottom:1px solid var(--linha);padding:22px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.06rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:1.5rem;line-height:1;color:var(--verde)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:12px;color:var(--texto-2);max-width:68ch}
+
+/* final: o único bloco verde da página */
+.final{text-align:center;background:var(--verde);color:#0E0E0E}
+.final h2{max-width:22ch;margin:0 auto}
+.final .lead{color:#123D24;margin:20px auto 36px;max-width:52ch}
+.final .btn{background:#0E0E0E;color:var(--branco)}
+.final .btn:hover{background:#262626}
+footer{padding:40px 0;font-size:.9rem;color:var(--texto-2);background:var(--preto)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:32px;width:auto}
+
+/* barra fixa do cupom */
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--grafite);border-top:1px solid var(--linha);padding:12px 0;transform:translateY(110%);transition:transform .35s ease;z-index:40}
+.barra.visivel{transform:none}
+.barra.visivel.oculta{transform:translateY(110%)}
+body.com-barra{padding-bottom:84px}
+.barra .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.barra p{font-size:.95rem}
+.barra b{color:var(--verde)}
+.barra .btn{padding:12px 20px;font-size:.92rem;flex:none}
+
+/* ===== modal: perfil + roleta ===== */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.aberto{display:flex}
+.caixa{background:var(--grafite);border:1px solid var(--linha);border-radius:18px;max-width:520px;width:100%;padding:40px 32px 32px;text-align:center;position:relative;max-height:94vh;overflow:auto}
+.caixa .logo-modal{height:36px;width:auto;margin:0 auto 22px}
+.fechar{position:absolute;top:14px;right:16px;background:none;border:0;font-size:1.6rem;line-height:1;color:var(--texto-2);cursor:pointer;width:44px;height:44px}
+.caixa h2{font-size:clamp(1.5rem,4.5vw,2rem)}
+.caixa .sub{color:var(--texto-2);margin-top:10px}
+.escolhas{display:grid;gap:12px;margin-top:28px}
+.escolha{text-align:left;border:1.5px solid var(--linha);background:var(--cartao);border-radius:12px;padding:18px 20px;cursor:pointer;font-family:inherit;color:inherit;transition:border-color .15s ease}
+.escolha:hover,.escolha:focus-visible{border-color:var(--verde);outline:0}
+.escolha b{display:block;font-size:1.08rem;font-family:var(--display)}
+.escolha span{font-size:.92rem;color:var(--texto-2)}
+
+.roda-area{position:relative;width:min(340px,78vw);aspect-ratio:1;margin:28px auto 0}
+.roda-area svg{width:100%;height:100%;display:block}
+#roda{transition:transform 5.2s cubic-bezier(.12,.72,.08,1);transform-box:view-box;transform-origin:100px 100px}
+.ponteiro{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:28px solid var(--branco);z-index:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.miolo{position:absolute;inset:0;margin:auto;width:22%;height:22%;border-radius:50%;background:var(--preto);border:3px solid var(--verde);color:var(--branco);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.95rem;z-index:2}
+.aviso-roleta{font-size:.8rem;color:#7C7A7B;margin-top:16px}
+.ganhou h2 em{font-style:normal;color:var(--verde)}
+.preco-ganho{margin:22px 0;font-family:var(--display)}
+.preco-ganho s{font-size:1.3rem;color:var(--texto-2);margin-right:10px}
+.preco-ganho b{font-size:3.4rem;font-weight:800}
+.codigo{display:inline-block;border:2px dashed var(--verde);border-radius:8px;padding:8px 18px;font-weight:600;letter-spacing:.06em;color:var(--verde);margin-bottom:22px}
+.passo-modal{display:none}
+.passo-modal.ativo{display:block}
+
+/* responsivo */
+@media (max-width:900px){
+  section{padding:72px 0}
+  .faixa ul{grid-template-columns:1fr 1fr}
+  .funil{grid-template-columns:1fr}
+  .etapa{border-right:0;border-bottom:1px solid var(--linha)}
+  .funil-legenda{flex-direction:column;gap:4px}
+  .como-grid,.autor,.planos,.perfis,.prints,.lados,.ganhos,.dentro-grande{grid-template-columns:1fr}
+  .dentro-grande{gap:18px}
+  .proxima{margin-top:32px}
+  .passos{grid-template-columns:1fr 1fr}
+  .cases{grid-template-columns:1fr}
+  .garantia{grid-template-columns:1fr;justify-items:start}
+  .autor .foto{max-width:280px}
+  .selo7{width:160px;height:160px}
+  .selo7-centro b{font-size:3rem}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .logo img{height:38px}
+  .passos{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  .faixa ul{grid-template-columns:1fr;gap:12px}
+  .painel{padding:10px}
+  .colunas{gap:6px}
+  .col{padding:6px;min-height:150px}
+  .col-topo span{font-size:.74rem}
+  .lead-card{padding:7px}
+  .evento-linha{gap:8px;padding:8px}
+  .hero{padding:48px 0 64px}
+  .btn{width:100%}
+  .barra .btn{width:auto}
+  .plano{padding:28px}
+  .preco .valor{font-size:3.2rem}
+  .barra p{font-size:.85rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #roda{transition-duration:1.2s}
+  .barra{transition:none}
+}
+</style>
+</head>
+<body data-perfil="gestor">
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#" class="logo"><img src="logo.png" alt="GRM Growth"></a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <h1>Elimine os curiosos dos anúncios. Anuncie para quem compra, não para quem clica.</h1>
+    <p class="lead so-gestor">Com a técnica <b>Growth API</b>, cada lead que avança no CRM vira um evento para a Meta: agendou, visitou, comprou. A campanha passa a buscar comprador, e você mostra ao cliente quanto cada anúncio vendeu.</p>
+    <p class="lead so-dono">Hoje a Meta só sabe quem clicou e chamou no WhatsApp. Ela não sabe quem comprou de você, então traz mais curioso. Com a técnica <b>Growth API</b>, você mostra para ela quem comprou, e ela passa a trazer gente parecida.</p>
+
+    <div class="video">
+      <!-- Cole aqui o embed do seu vídeo (YouTube, Vimeo, Panda). Exemplo:
+      <iframe src="https://www.youtube.com/embed/ID_DO_VIDEO" allow="autoplay; encrypted-media" allowfullscreen></iframe> -->
+      <p>Vídeo de apresentação</p>
+    </div>
+
+    <div class="proxima">
+      <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona na prática</span></a>
+      <p class="cta-nota">Primeiro mês a partir de R$ 47, com garantia de 7 dias.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao-como" id="como">
+  <div class="wrap como-grid">
+    <div>
+      <h2 class="so-gestor h-destaque">Arraste o card. A Meta recebe o evento.</h2>
+      <h2 class="so-dono h-destaque">Seu vendedor arrasta o card. A Meta aprende quem compra.</h2>
+      <div class="so-gestor">
+        <p class="lead" style="margin-top:20px">Cada coluna do CRM está ligada a um dos 14 eventos padrão da Meta. Quando o lead muda de coluna, o GRM Growth envia o evento pela API de Conversões, junto com o anúncio de origem.</p>
+        <p class="lead" style="margin-top:16px">Você escolhe o evento de otimização que faz sentido para o funil do cliente: <b>Schedule, Purchase</b> ou outro dos 14.</p>
+      </div>
+      <div class="so-dono">
+        <p class="lead" style="margin-top:20px">Funciona como um quadro de tarefas. Cada coluna é uma etapa da venda: chegou, agendou, comprou.</p>
+        <p class="lead" style="margin-top:16px">Quando o vendedor muda o cliente de coluna, a Meta é avisada. Com o tempo, ela entende quem é o seu comprador e passa a mostrar seu anúncio para <b>pessoas parecidas com quem compra</b>.</p>
+      </div>
+    </div>
+    <div class="fluxo" data-fluxo role="img" aria-label="Ilustração: quando o card muda de coluna no CRM, a Meta recebe o evento correspondente no Gerenciador de Eventos">
+      <div class="painel">
+        <div class="painel-topo"><b>CRM do GRM Growth</b></div>
+        <div class="colunas">
+          <div class="col" data-col>
+            <div class="col-topo"><span>Novo lead</span><em class="ev">Lead</em></div>
+            <div class="slot" data-slot>
+              <div class="lead-card" data-card><b>Juliana M.</b><small>Anúncio: lote 300 m²</small></div>
+            </div>
+            <div class="fantasma" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <div class="col" data-col>
+            <div class="col-topo"><span>Agendou</span><em class="ev">Schedule</em></div>
+            <div class="slot" data-slot></div>
+            <div class="fantasma" aria-hidden="true"><i></i><i></i></div>
+          </div>
+          <div class="col" data-col>
+            <div class="col-topo"><span>Comprou</span><em class="ev ev-compra">Purchase</em></div>
+            <div class="slot" data-slot></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ponte" data-ponte aria-hidden="true"><span>API de Conversões</span><i class="pulso"></i></div>
+
+      <div class="painel">
+        <div class="painel-topo"><b>Gerenciador de Eventos da Meta</b><span class="status">Recebendo</span></div>
+        <ul class="eventos" data-eventos></ul>
+        <p class="vazio" data-vazio>Aguardando eventos</p>
+      </div>
+
+      <p class="fluxo-legenda" data-legenda aria-live="polite">O lead preencheu o funil e caiu em Novo lead. A Meta recebe o evento Lead.</p>
+      <p class="fluxo-nota">Ilustração do fluxo. Nomes e valores fictícios.</p>
+    </div>
+  </div>
+  <div class="wrap proxima">
+    <a href="#por-dentro" class="btn btn-primario">Ver o sistema por dentro</a>
+  </div>
+</section>
+
+<section id="por-dentro">
+  <div class="wrap">
+    <h2 class="texto">Veja por dentro</h2>
+    <p class="lead texto so-gestor" style="margin-top:16px">Configuração em minutos, relatório que o cliente entende e CRM que a equipe usa até no celular.</p>
+    <p class="lead texto so-dono" style="margin-top:16px">Você configura em minutos, entende os números sem ajuda e sua equipe usa até no celular.</p>
+
+    <div class="dentro-bloco dentro-grande">
+      <div class="dentro-texto">
+        <h3 class="so-gestor">Relatório feito para o cliente entender fácil</h3>
+        <h3 class="so-dono">Relatório que você entende sem precisar de ninguém</h3>
+        <p>Venda fechada, agendamentos, ticket médio e conversão aparecem em números grandes, puxados direto das colunas do CRM. Dá para exportar em PDF.</p>
+      </div>
+      <figure class="tela">
+        <a href="img/painel.webp" target="_blank" rel="noopener"><img src="img/painel.webp" width="1312" height="775" loading="lazy" alt="Painel do GRM Growth com venda fechada, agendamentos, ticket médio e conversão do funil"></a>
+      </figure>
+    </div>
+
+    <div class="prints">
+      <div class="dentro-bloco">
+        <div class="dentro-texto">
+          <h3>Conexão com o pixel da Meta em 3 etapas, no copia e cola</h3>
+          <ol class="etapas-conexao">
+            <li>Cole o ID do seu pixel.</li>
+            <li>Cole o token da API de Conversões.</li>
+            <li>Cole o parâmetro de URL nos seus anúncios.</li>
+          </ol>
+        </div>
+        <figure class="tela">
+          <a href="img/conexao.webp" target="_blank" rel="noopener"><img src="img/conexao.webp" width="1261" height="650" loading="lazy" alt="Tela de conexão do pixel e da API de Conversões no GRM Growth"></a>
+        </figure>
+      </div>
+      <div class="dentro-bloco">
+        <div class="dentro-texto">
+          <h3>Kanban que funciona no celular e no computador</h3>
+          <p>Cada coluna tem seu evento da Meta, e cada lead chega com o anúncio de origem. O vendedor arrasta o card de onde estiver.</p>
+        </div>
+        <figure class="tela">
+          <a href="img/kanban.webp" target="_blank" rel="noopener"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="CRM do GRM Growth com colunas ligadas a eventos da Meta"></a>
+        </figure>
+      </div>
+    </div>
+    <p class="print-legenda">Dados de leads e clientes borrados para proteger quem está do outro lado. Toque no print para ampliar.</p>
+    <div class="proxima">
+      <a href="#problema" class="btn btn-primario"><span class="so-gestor">Por que a campanha traz curioso</span><span class="so-dono">Entender por que só chega curioso</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-escura" id="problema">
+  <div class="wrap">
+    <h2 class="texto so-gestor">A Meta só enxerga até a mensagem. É para isso que ela otimiza.</h2>
+    <h2 class="texto so-dono">A Meta só enxerga até a mensagem. Por isso ela te manda curioso.</h2>
+    <p class="lead texto so-gestor" style="margin-top:20px">Campanha de mensagem otimiza para conversa iniciada. A venda acontece dentro do WhatsApp, fora do pixel, então o algoritmo nunca recebe o sinal de compra. O resultado é CPL bonito no Gerenciador e cliente reclamando que só chega curioso.</p>
+    <p class="lead texto so-dono" style="margin-top:20px">Quando alguém compra de você pelo WhatsApp, a Meta não fica sabendo. Ela só vê quem clicou e quem mandou mensagem. Então ela traz mais gente que clica e manda mensagem, ou seja, mais curioso.</p>
+
+    <div class="funil" aria-label="O que a Meta enxerga do seu funil">
+      <div class="etapa"><strong>Anúncio</strong><small>impressão e alcance</small></div>
+      <div class="etapa"><strong>Clique</strong><small>tráfego para o link</small></div>
+      <div class="etapa"><strong>WhatsApp</strong><small>a conversa começa</small></div>
+      <div class="etapa oculta"><strong>Visita</strong><small>a Meta não fica sabendo</small></div>
+      <div class="etapa oculta"><strong>Venda</strong><small>a Meta não fica sabendo</small></div>
+    </div>
+    <div class="funil-legenda">
+      <span><b>O que a Meta enxerga hoje</b>, e é para isso que ela otimiza</span>
+      <span><b>O que o GRM Growth passa a mostrar</b></span>
+    </div>
+
+    <div class="proxima">
+      <a href="#resultado" class="btn btn-primario"><span class="so-gestor">Ver o antes e depois</span><span class="so-dono">Ver resultado real</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. RESULTADO: prints do Gerenciador -->
+<section id="resultado">
+  <div class="wrap">
+    <!-- Números somados dos conjuntos que aparecem nos prints (mesma conta de anúncios). -->
+    <div class="comparativo sem-borda">
+      <h2 class="texto so-gestor">Mesma conta de anúncios, dois jeitos de levar o lead ao WhatsApp</h2>
+      <h2 class="texto so-dono">Mesma empresa, antes e depois do funil</h2>
+      <div class="lados">
+        <div class="lado">
+          <span class="nicho so-gestor">Antes: campanha de mensagem direto para o WhatsApp</span>
+          <span class="nicho so-dono">Antes: anúncio que levava direto para o WhatsApp</span>
+          <div class="numero numero-antes">R$ 7,80 <small>por conversa</small></div>
+          <p>4.403 conversas com R$ 34.346 investidos.</p>
+          <div class="zoom" data-zoom data-w="1833" data-h="545" data-cx="1204" data-cy="290" data-r="120"><a class="tela" href="img/whats.webp" target="_blank" rel="noopener"><img src="img/whats.webp" width="1833" height="545" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de mensagem para WhatsApp com custo por conversa"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/whats.webp)"></span></div>
+        </div>
+        <div class="lado">
+          <span class="nicho">Com o funil do GRM Growth antes do WhatsApp</span>
+          <div class="numero">R$ 0,63 <small class="so-gestor">por lead</small><small class="so-dono">por contato</small></div>
+          <p class="so-gestor">3.992 leads com R$ 2.497 investidos, cada um marcado com o anúncio de origem.</p>
+          <p class="so-dono">3.992 contatos com R$ 2.497 investidos, e você sabe de qual anúncio cada um veio.</p>
+          <div class="zoom" data-zoom data-w="1843" data-h="397" data-cx="1234" data-cy="290" data-r="120"><a class="tela" href="img/leads.webp" target="_blank" rel="noopener"><img src="img/leads.webp" width="1843" height="397" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de leads com custo por lead"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/leads.webp)"></span></div>
+        </div>
+      </div>
+      <p class="print-legenda">Prints reais do Gerenciador, em períodos diferentes de 2026. A lupa mostra o custo por resultado de cada print. Toque no print para ampliar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AUTOR -->
+<section class="faixa-escura" id="autor">
+  <div class="wrap">
+    <div class="autor">
+      <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, criador do GRM Growth"></div>
+      <div>
+        <h2>Eu uso nas contas que gerencio todos os dias</h2>
+        <p class="lead texto so-gestor" style="margin-top:20px">Sou o Ramon, gestor de tráfego desde 2022 e dono da Engajamentes. Criei o GRM Growth porque via a mesma cena se repetir: CPL bonito no Gerenciador, venda fraca na empresa e o cliente achando que o anúncio não funciona. Hoje rodo o sistema nas contas de loteamentos e construtoras que atendo.</p>
+        <p class="lead texto so-dono" style="margin-top:20px">Sou o Ramon, gestor de tráfego desde 2022. Criei o GRM Growth porque via empresas pagando anúncio, recebendo um monte de mensagem e vendendo pouco. Hoje uso o sistema nos loteamentos e construtoras que atendo.</p>
+      </div>
+    </div>
+    <div class="proxima">
+      <a href="#passos" class="btn btn-primario">Ver como começar em 4 passos</a>
+    </div>
+  </div>
+</section>
+
+<section id="passos">
+  <div class="wrap">
+    <h2 class="texto so-gestor">Do pixel ao relatório de ROI em quatro passos</h2>
+    <h2 class="texto so-dono">Comece a usar em quatro passos</h2>
+    <div class="passos so-gestor">
+      <div class="passo"><h3>Conecte o pixel</h3><p>Você cola o pixel e o token da API de Conversões. A conexão com a Meta é feita pela plataforma.</p></div>
+      <div class="passo"><h3>O lead entra marcado</h3><p>Antes do WhatsApp, ele passa por um funil curto e recebe o ID da Meta com o anúncio de origem. Depois cai sozinho no CRM.</p></div>
+      <div class="passo"><h3>Atenda e arraste</h3><p>O atendimento segue no WhatsApp do cliente. O vendedor só move o card quando o lead avança.</p></div>
+      <div class="passo"><h3>Mostre o retorno</h3><p>O painel mostra quanto foi investido e quanto voltou em venda, anúncio por anúncio. É o relatório que segura o cliente.</p></div>
+    </div>
+    <div class="passos so-dono">
+      <div class="passo"><h3>Conecte o pixel</h3><p>Você só cola o código do pixel da Meta. Se travar, a gente faz uma chamada com você e configura junto.</p></div>
+      <div class="passo"><h3>O cliente chega identificado</h3><p>Antes de ir para o WhatsApp, ele responde um formulário rápido. Assim você sabe de qual anúncio ele veio.</p></div>
+      <div class="passo"><h3>Atenda como sempre</h3><p>O atendimento continua no seu WhatsApp. É só arrastar o card quando o cliente avançar.</p></div>
+      <div class="passo"><h3>Veja quanto vendeu</h3><p>O painel mostra quanto você gastou em anúncio e quanto voltou em venda.</p></div>
+    </div>
+    <div class="proxima">
+      <a href="#para-voce" class="btn btn-primario"><span class="so-gestor">O que muda para você e seus clientes</span><span class="so-dono">O que muda no seu negócio</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-escura" id="para-voce">
+  <div class="wrap">
+    <div class="so-gestor">
+      <h2 class="texto">Seu cliente não te demite por falta de resultado. Te demite por falta de prova.</h2>
+      <ul class="ganhos">
+        <li><b>Relatório de ROI por anúncio.</b> Você mostra ao cliente quanto cada real investido voltou em venda.</li>
+        <li><b>Campanha otimizada por evento de venda.</b> Você para de ser cobrado por CPL bom e venda ruim.</li>
+        <li><b>Atribuição até a venda.</b> Você sabe qual anúncio vendeu, não só qual gerou mensagem.</li>
+        <li><b>Várias contas no mesmo lugar</b> a partir do plano Gestor.</li>
+      </ul>
+    </div>
+    <div class="so-dono">
+      <h2 class="texto">Pare de pagar a Meta para achar curioso</h2>
+      <ul class="ganhos">
+        <li><b>A Meta passa a buscar quem compra</b>, porque você finalmente mostra para ela quem comprou.</li>
+        <li><b>Você vê qual anúncio vende.</b> Dá para cortar o que só gera conversa.</li>
+        <li><b>Nada muda no seu WhatsApp.</b> Sua equipe atende como sempre atendeu.</li>
+        <li><b>Não precisa entender de tecnologia.</b> Se travar, a gente configura com você numa chamada.</li>
+      </ul>
+    </div>
+    <div class="proxima">
+      <a href="#oferta" class="btn btn-primario">Ver a oferta de lançamento</a>
+    </div>
+  </div>
+</section>
+
+<section class="oferta-clara" id="oferta">
+  <div class="wrap">
+    <h2 class="texto h-destaque">Comece pelo primeiro mês com preço de lançamento</h2>
+    <div class="planos">
+      <div class="plano destaque">
+        <span class="selo">Lançamento</span>
+        <h3>Plano Inicial</h3>
+        <p class="limite">1 conta, até 1 mil leads por mês</p>
+        <div class="preco">
+          <span class="de" data-preco-de hidden>R$ 57</span>
+          <span class="valor" data-preco-valor>R$ 57<small> no 1º mês</small></span>
+        </div>
+        <p class="preco-depois" data-preco-depois>Depois, R$ 97 por mês. Cancele quando quiser.</p>
+        <div class="cupom-status" data-cupom-status>Gire a roleta e concorra a <b>R$ 10 de desconto</b> no primeiro mês.</div>
+        <ul>
+          <li>Growth API com os 14 eventos da Meta</li>
+          <li>CRM com colunas ligadas a eventos</li>
+          <li>Painel de ROI por anúncio</li>
+          <li>Funil de entrada que marca o anúncio de origem</li>
+          <li>Suporte e call individual de configuração</li>
+        </ul>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="inicial">Quero meu primeiro mês</a>
+        <p class="escassez">Condição válida para os 10 primeiros assinantes.</p>
+      </div>
+      <div class="plano so-gestor">
+        <h3>Plano Gestor</h3>
+        <p class="limite">Até 3 contas, até 10 mil leads por mês</p>
+        <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
+        <p class="preco-depois">Para quem gerencia mais de um cliente.</p>
+        <ul>
+          <li>Tudo do plano Inicial</li>
+          <li>Até 3 contas de anúncio</li>
+          <li>Relatório de ROI por cliente</li>
+        </ul>
+        <a href="#" class="btn btn-secundario" data-checkout="gestor">Quero o plano Gestor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-escura" id="garantia">
+  <div class="wrap">
+    <div class="garantia">
+      <div class="selo7" data-selo role="img" aria-label="Garantia de 7 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>7</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
+      <div>
+        <h2 class="h-destaque">Teste sem risco</h2>
+        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 7 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
+      </div>
+    </div>
+    <div class="proxima">
+      <a href="#faq" class="btn btn-primario">Tirar minhas dúvidas</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="texto">Perguntas que todo mundo faz antes de começar</h2>
+    <div class="faq">
+      <details><summary>A Meta já não sabe quem compra de mim?</summary><p>Não. A Meta sabe quem clicou e quem chamou no WhatsApp. A venda acontece dentro da conversa, fora do alcance do pixel. O GRM Growth leva essa informação de volta para ela.</p></details>
+      <details><summary>É complicado de configurar?</summary><p>Você conecta o pixel e a plataforma faz a conexão com a Meta. Se travar em algo, nosso suporte faz uma call individual com você.</p></details>
+      <details><summary>Minha equipe vai ter que atualizar o CRM?</summary><p>Sim, e esse é o único trabalho: arrastar o card quando o lead avança. É exatamente esse movimento que ensina a Meta a trazer gente parecida com quem compra.</p></details>
+      <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth tem CRM próprio, mas também integra com qualquer CRM que exporte os dados das colunas.</p></details>
+      <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
+      <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
+      <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
+      <details><summary>Como funciona o cupom da roleta?</summary><p>É uma ação de lançamento: todos os participantes recebem o cupom de R$ 10, que baixa o primeiro mês do plano Inicial de R$ 57 para R$ 47. O cupom é aplicado automaticamente quando você clica para assinar.</p></details>
+    </div>
+    <div class="proxima">
+      <a href="#final" class="btn btn-primario">Estou pronto para começar</a>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="final">
+  <div class="wrap">
+    <h2 class="so-gestor">Anuncie para quem compra. E prove isso ao seu cliente.</h2>
+    <h2 class="so-dono">Anuncie para quem compra, não para quem clica.</h2>
+    <p class="lead">Conecte o pixel. Arraste o card. A Meta aprende.</p>
+    <a href="#" class="btn" data-checkout="inicial">Quero meu primeiro mês</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="GRM Growth">
+    <span>© 2026 GRM Growth, um produto da Engajamentes.<span class="empresa">CNPJ 49.152.749/0001-43</span></span>
+  </div>
+</footer>
+
+<!-- BARRA FIXA -->
+<div class="barra" data-barra role="region" aria-label="Seu cupom">
+  <div class="wrap">
+    <p data-barra-texto>Cupom <b>GROWTH10</b> ativo: primeiro mês por <b>R$ 47</b></p>
+    <a href="#oferta" class="btn btn-primario" data-barra-btn>Ver oferta</a>
+  </div>
+</div>
+
+<!-- MODAL: PERFIL + ROLETA -->
+<div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="caixa">
+    <button class="fechar" type="button" aria-label="Fechar" data-fechar>×</button>
+
+    <div class="passo-modal ativo" data-passo="perfil">
+      <img class="logo-modal" src="logo.png" alt="GRM Growth">
+      <h2 id="modal-titulo">Antes de começar: quem é você?</h2>
+      <p class="sub">A página se ajusta à sua realidade.</p>
+      <div class="escolhas">
+        <button class="escolha" type="button" data-escolher="gestor"><b>Sou gestor de tráfego</b><span>Rodo anúncios para clientes e preciso provar resultado</span></button>
+        <button class="escolha" type="button" data-escolher="dono"><b>Sou dono de empresa</b><span>Rodo anúncios para o meu negócio e só chega curioso</span></button>
+      </div>
+    </div>
+
+    <div class="passo-modal" data-passo="roleta">
+      <h2>Gire a roleta de lançamento</h2>
+      <p class="sub">Tem R$ 10 de desconto no primeiro mês do GRM Growth esperando por você.</p>
+      <div class="roda-area">
+        <div class="ponteiro" aria-hidden="true"></div>
+        <svg viewBox="0 0 200 200" aria-hidden="true"><g id="roda"></g></svg>
+        <div class="miolo">GRM</div>
+      </div>
+      <button class="btn btn-primario" type="button" data-girar style="margin-top:24px">Girar a roleta</button>
+      <p class="aviso-roleta">Ação de lançamento: todos os participantes recebem o cupom de R$ 10.</p>
+    </div>
+
+    <div class="passo-modal ganhou" data-passo="ganhou">
+      <h2>Você ganhou <em>R$ 10 de desconto</em></h2>
+      <p class="sub">Seu primeiro mês do plano Inicial sai por:</p>
+      <div class="preco-ganho"><s data-g-de>R$ 57</s><b data-g-por>R$ 47</b></div>
+      <div class="codigo" data-g-codigo>GROWTH10</div>
+      <div><button class="btn btn-primario" type="button" data-ir-oferta>Ver minha oferta</button></div>
+      <p class="aviso-roleta">O cupom fica salvo nesta página e vai aplicado quando você clicar para assinar. Condição para os 10 primeiros.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var C = window.GRM_CONFIG;
+  var precoCupom = C.precoPrimeiroMes - C.descontoCupom;
+  var estado = { perfil:null, cupom:false };
+  var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ler(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function gravar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+
+  function evento(nome, dados, custom){
+    if(typeof window.fbq !== 'function') return;
+    if(custom) fbq('trackCustom', nome, dados || {});
+    else fbq('track', nome, dados || {});
+  }
+  function reais(n){ return 'R$ ' + n; }
+  var $ = function(s,el){ return (el||document).querySelector(s); };
+  var $$ = function(s,el){ return Array.prototype.slice.call((el||document).querySelectorAll(s)); };
+
+  // ---------- perfil ----------
+  function aplicarPerfil(p){
+    estado.perfil = p;
+    document.body.dataset.perfil = p;
+  }
+
+  // ---------- preços ----------
+  function aplicarPrecos(){
+    var de = $('[data-preco-de]'), valor = $('[data-preco-valor]'), status = $('[data-cupom-status]');
+    $('[data-preco-depois]').textContent = 'Depois, ' + reais(C.precoDepois) + ' por mês. Cancele quando quiser.';
+    $('[data-g-de]').textContent = reais(C.precoPrimeiroMes);
+    $('[data-g-por]').textContent = reais(precoCupom);
+    $('[data-g-codigo]').textContent = C.cupom;
+    var barraBtn = $('[data-barra-btn]');
+    if(estado.cupom){
+      de.hidden = false; de.textContent = reais(C.precoPrimeiroMes);
+      valor.innerHTML = reais(precoCupom) + '<small> no 1º mês</small>';
+      status.innerHTML = 'Cupom <b>' + C.cupom + '</b> aplicado: você economiza ' + reais(C.descontoCupom) + '.';
+      $('[data-barra-texto]').innerHTML = 'Cupom <b>' + C.cupom + '</b> ativo: primeiro mês por <b>' + reais(precoCupom) + '</b>';
+      barraBtn.textContent = 'Ver oferta';
+      barraBtn.onclick = null;
+    } else {
+      de.hidden = true;
+      valor.innerHTML = reais(C.precoPrimeiroMes) + '<small> no 1º mês</small>';
+      $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(C.descontoCupom) + ' de desconto</b>';
+      barraBtn.textContent = 'Girar a roleta';
+      barraBtn.onclick = function(e){ e.preventDefault(); abrirModal(estado.perfil ? 'roleta' : 'perfil'); };
+    }
+  }
+
+  // ---------- checkout (só nos botões da oferta): leva cupom + UTMs ----------
+  function urlCheckout(tipo){
+    var base = tipo === 'gestor' ? C.checkoutGestor : C.checkoutInicial;
+    var url;
+    try{ url = new URL(base); }catch(e){ return base; }
+    var atual = new URLSearchParams(location.search);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(function(k){
+      if(atual.get(k)) url.searchParams.set(k, atual.get(k));
+    });
+    if(tipo !== 'gestor' && estado.cupom) url.searchParams.set(C.paramCupom, C.cupom);
+    return url.toString();
+  }
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('[data-checkout]');
+    if(!a) return;
+    e.preventDefault();
+    var tipo = a.dataset.checkout;
+    var valor = tipo === 'gestor' ? C.precoGestor : (estado.cupom ? precoCupom : C.precoPrimeiroMes);
+    evento('InitiateCheckout', { value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipo });
+    location.href = urlCheckout(tipo);
+  });
+
+  // ---------- modal ----------
+  var modal = $('[data-modal]');
+  function mostrarPasso(nome){
+    $$('.passo-modal').forEach(function(el){ el.classList.toggle('ativo', el.dataset.passo === nome); });
+    var foco = $('.passo-modal.ativo button', modal);
+    if(foco) setTimeout(function(){ foco.focus(); }, 30);
+  }
+  function abrirModal(passo){ modal.classList.add('aberto'); mostrarPasso(passo); }
+  function fecharModal(){
+    modal.classList.remove('aberto');
+    if(!estado.perfil) aplicarPerfil('gestor');
+    $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
+  }
+  $('[data-fechar]').addEventListener('click', fecharModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) fecharModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('aberto')) fecharModal(); });
+
+  $$('[data-escolher]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var p = b.dataset.escolher;
+      aplicarPerfil(p); gravar('grm_perfil', p);
+      evento('PerfilSelecionado', { perfil: p }, true);
+      if(estado.cupom) fecharModal(); else mostrarPasso('roleta');
+    });
+  });
+
+  // depois de ganhar: fecha o modal e leva para a oferta na própria página
+  $('[data-ir-oferta]').addEventListener('click', function(){
+    fecharModal();
+    var alvo = document.getElementById('oferta');
+    if(alvo) alvo.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth' });
+  });
+
+  // ---------- roleta ----------
+  // 2 fatias de "R$ 10 OFF" e 4 de "Não foi dessa vez". A seta sempre para numa fatia de R$ 10 (índice 0 ou 3).
+  var fatias = [
+    { t:['R$ 10', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
+    { t:['Não foi', 'dessa vez'], cor:'#222222', txt:'#E7E5E6' },
+    { t:['Não foi', 'dessa vez'], cor:'#E7E5E6', txt:'#141414' },
+    { t:['R$ 10', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
+    { t:['Não foi', 'dessa vez'], cor:'#222222', txt:'#E7E5E6' },
+    { t:['Não foi', 'dessa vez'], cor:'#E7E5E6', txt:'#141414' }
+  ];
+  var g = document.getElementById('roda');
+  var n = fatias.length, ang = 360 / n, cx = 100, cy = 100, r = 98;
+  function ponto(a, raio){ var rad = (a - 90) * Math.PI / 180; return [cx + raio * Math.cos(rad), cy + raio * Math.sin(rad)]; }
+  var svgNS = 'http://www.w3.org/2000/svg';
+  var aro = document.createElementNS(svgNS, 'circle');
+  aro.setAttribute('cx', cx); aro.setAttribute('cy', cy); aro.setAttribute('r', r + 1);
+  aro.setAttribute('fill', '#141414');
+  g.appendChild(aro);
+  fatias.forEach(function(f, i){
+    var a0 = i * ang - ang/2, a1 = a0 + ang;
+    var p0 = ponto(a0, r), p1 = ponto(a1, r);
+    var path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', 'M'+cx+','+cy+' L'+p0[0]+','+p0[1]+' A'+r+','+r+' 0 0 1 '+p1[0]+','+p1[1]+' Z');
+    path.setAttribute('fill', f.cor);
+    path.setAttribute('stroke', '#141414'); path.setAttribute('stroke-width', '1.5');
+    g.appendChild(path);
+    var meio = i * ang, pt = ponto(meio, 64);
+    var txt = document.createElementNS(svgNS, 'text');
+    txt.setAttribute('fill', f.txt);
+    txt.setAttribute('font-size', f.premio ? '11' : '8.5');
+    txt.setAttribute('font-weight', '800');
+    txt.setAttribute('font-family', 'Montserrat, sans-serif');
+    txt.setAttribute('text-anchor', 'middle');
+    txt.setAttribute('transform', 'translate(' + pt[0] + ' ' + pt[1] + ') rotate(' + meio + ')');
+    f.t.forEach(function(linha, k){
+      var ts = document.createElementNS(svgNS, 'tspan');
+      ts.setAttribute('x', 0);
+      ts.setAttribute('y', (k === 0 ? -0.15 : 1.05) + 'em');
+      ts.textContent = linha;
+      txt.appendChild(ts);
+    });
+    g.appendChild(txt);
+  });
+
+  var girando = false;
+  $('[data-girar]').addEventListener('click', function(){
+    if(girando) return;
+    girando = true;
+    this.disabled = true; this.textContent = 'Girando...';
+    var voltas = reduzMovimento ? 1 : 6;
+    var premios = fatias.map(function(f, i){ return f.premio ? i : -1; }).filter(function(i){ return i >= 0; });
+    var alvo = premios[Math.floor(Math.random() * premios.length)];
+    var jitter = (Math.random() * 0.5 - 0.25) * ang;
+    var giro = voltas * 360 + (360 - alvo * ang) + jitter;
+    g.style.transform = 'rotate(' + giro + 'deg)';
+    var duracao = reduzMovimento ? 1300 : 5400;
+    setTimeout(function(){
+      estado.cupom = true; gravar('grm_cupom', '1');
+      aplicarPrecos();
+      evento('CupomGanho', { cupom: C.cupom, perfil: estado.perfil }, true);
+      mostrarPasso('ganhou');
+    }, duracao);
+  });
+
+  // ---------- ilustração: card anda no CRM e o evento chega na Meta ----------
+  (function(){
+    var raiz = $('[data-fluxo]');
+    if(!raiz) return;
+    var cols = $$('[data-col]', raiz), slots = $$('[data-slot]', raiz);
+    var card = $('[data-card]', raiz), lista = $('[data-eventos]', raiz);
+    var vazio = $('[data-vazio]', raiz), ponte = $('[data-ponte]', raiz), legenda = $('[data-legenda]', raiz);
+    var etapas = [
+      { ev:'Lead',     info:'Anúncio: lote 300 m²', texto:'O lead preencheu o funil e caiu em Novo lead. A Meta recebe o evento Lead.' },
+      { ev:'Schedule', info:'Anúncio: lote 300 m²', texto:'O vendedor arrastou o card para Agendou. A Meta recebe Schedule, ligado ao mesmo anúncio.' },
+      { ev:'Purchase', info:'Valor: R$ 500,00',     texto:'Venda fechada. A Meta recebe Purchase com o valor e aprende quem compra de você.' }
+    ];
+    var geracao = 0;
+
+    function linha(i){
+      var li = document.createElement('li');
+      li.className = 'evento-linha nova';
+      li.innerHTML = '<span class="ev-nome"></span><span class="ev-info">Juliana M.<small></small></span><span class="ev-tempo">agora<small>Servidor</small></span>';
+      li.querySelector('.ev-nome').textContent = etapas[i].ev;
+      li.querySelector('.ev-info small').textContent = etapas[i].info;
+      return li;
+    }
+    function registrar(i, animar){
+      vazio.hidden = true;
+      $$('.evento-linha', lista).forEach(function(el, k){
+        el.classList.remove('nova');
+        el.querySelector('.ev-tempo').firstChild.nodeValue = 'há ' + ((i - (lista.children.length - 1 - k)) * 3) + ' s';
+      });
+      var li = linha(i);
+      if(!animar){ li.style.animation = 'none'; li.classList.remove('nova'); }
+      lista.insertBefore(li, lista.firstChild);
+      legenda.textContent = etapas[i].texto;
+    }
+    function ativar(i){ cols.forEach(function(c, k){ c.classList.toggle('ativa', k === i); }); }
+    function pulso(){ ponte.classList.remove('ativo'); void ponte.offsetWidth; ponte.classList.add('ativo'); }
+    function mover(i){
+      var a = card.getBoundingClientRect();
+      slots[i].appendChild(card);
+      var b = card.getBoundingClientRect();
+      card.style.transition = 'none';
+      card.style.transform = 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px)';
+      void card.offsetWidth;
+      card.classList.add('arrastando');
+      card.style.transition = 'transform .75s cubic-bezier(.3,.7,.2,1)';
+      card.style.transform = '';
+    }
+    function zerar(){
+      card.style.transition = 'none'; card.style.transform = '';
+      card.classList.remove('arrastando');
+      slots[0].appendChild(card);
+      lista.innerHTML = ''; vazio.hidden = false;
+      ativar(-1);
+      legenda.textContent = etapas[0].texto;
+    }
+    function esperar(ms, g){
+      return new Promise(function(ok, falha){ setTimeout(function(){ g === geracao ? ok() : falha('parou'); }, ms); });
+    }
+    function etapa(i, g){
+      var p = Promise.resolve();
+      if(i > 0){
+        p = p.then(function(){ mover(i); return esperar(780, g); })
+             .then(function(){ card.classList.remove('arrastando'); });
+      }
+      return p.then(function(){ ativar(i); pulso(); return esperar(560, g); })
+              .then(function(){ registrar(i, true); });
+    }
+    function ciclo(g){
+      zerar();
+      return esperar(700, g)
+        .then(function(){ return etapa(0, g); }).then(function(){ return esperar(2400, g); })
+        .then(function(){ return etapa(1, g); }).then(function(){ return esperar(2400, g); })
+        .then(function(){ return etapa(2, g); }).then(function(){ return esperar(3800, g); })
+        .then(function(){ return ciclo(g); });
+    }
+    function estatico(){
+      zerar();
+      slots[2].appendChild(card);
+      ativar(2);
+      [0,1,2].forEach(function(i){ registrar(i, false); });
+    }
+
+    if(reduzMovimento || !('IntersectionObserver' in window)){ estatico(); return; }
+    new IntersectionObserver(function(itens){
+      itens.forEach(function(it){
+        geracao++;
+        if(it.isIntersecting){ ciclo(geracao).catch(function(){}); }
+      });
+    }, { threshold: 0.35 }).observe(raiz);
+  })();
+
+  // ---------- lupa sobre os prints do Gerenciador ----------
+  (function(){
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var zooms = $$('[data-zoom]');
+    function montar(el){
+      var img = el.querySelector('img'), alvo = el.querySelector('.zoom-alvo'), lupa = el.querySelector('.lupa');
+      var linhaSvg = el.querySelector('.zoom-linha');
+      if(!linhaSvg){
+        linhaSvg = document.createElementNS(svgNS, 'svg'); linhaSvg.setAttribute('class', 'zoom-linha');
+        linhaSvg.appendChild(document.createElementNS(svgNS, 'line'));
+        el.appendChild(linhaSvg);
+      }
+      var w = +el.dataset.w, cx = +el.dataset.cx, cy = +el.dataset.cy, r = +el.dataset.r;
+      var W = img.clientWidth, H = img.clientHeight;
+      if(!W || !H) return;
+      var k = W / w;
+      var da = Math.max(r * k, 26), ax = cx * k, ay = cy * k;
+      alvo.style.width = alvo.style.height = da + 'px';
+      alvo.style.left = (ax - da/2) + 'px'; alvo.style.top = (ay - da/2) + 'px';
+      var D = Math.round(Math.min(230, Math.max(140, W * 0.42)));
+      var lx = Math.min(Math.max(ax - D * 0.8, D/2), W - D/2);
+      var ly = H + D * 0.22;
+      var s = D / r;
+      lupa.style.width = lupa.style.height = D + 'px';
+      lupa.style.left = (lx - D/2) + 'px'; lupa.style.top = (ly - D/2) + 'px';
+      lupa.style.backgroundSize = (w * s) + 'px auto';
+      lupa.style.backgroundPosition = (-(cx * s - D/2)) + 'px ' + (-(cy * s - D/2)) + 'px';
+      el.style.paddingBottom = Math.max(0, ly + D/2 - H + 10) + 'px';
+      var dx = lx - ax, dy = ly - ay, dist = Math.sqrt(dx*dx + dy*dy) || 1;
+      var l = linhaSvg.firstChild;
+      linhaSvg.setAttribute('width', W); linhaSvg.setAttribute('height', ly + D/2);
+      l.setAttribute('x1', ax + dx/dist * da/2); l.setAttribute('y1', ay + dy/dist * da/2);
+      l.setAttribute('x2', lx - dx/dist * D/2); l.setAttribute('y2', ly - dy/dist * D/2);
+    }
+    function tudo(){ zooms.forEach(montar); }
+    zooms.forEach(function(el){
+      var img = el.querySelector('img');
+      if(img.complete) montar(el); else img.addEventListener('load', function(){ montar(el); });
+    });
+    if('ResizeObserver' in window){ var ro = new ResizeObserver(tudo); zooms.forEach(function(el){ ro.observe(el.querySelector('img')); }); }
+    else window.addEventListener('resize', tudo);
+  })();
+
+  // ---------- selo de 7 dias ----------
+  (function(){
+    var selo = $('[data-selo]');
+    if(!selo) return;
+    var svg = $('[data-selo-svg]', selo), num = $('[data-selo-num]', selo);
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var trilho = document.createElementNS(svgNS, 'circle');
+    trilho.setAttribute('cx', 80); trilho.setAttribute('cy', 80); trilho.setAttribute('r', 58); trilho.setAttribute('class', 'trilho');
+    svg.appendChild(trilho);
+    var segs = [], R = 70, n = 7, vao = 9;
+    function pt(a){ var rad = (a - 90) * Math.PI / 180; return (80 + R * Math.cos(rad)).toFixed(2) + ' ' + (80 + R * Math.sin(rad)).toFixed(2); }
+    for(var i = 0; i < n; i++){
+      var a0 = i * 360 / n + vao/2, a1 = (i + 1) * 360 / n - vao/2;
+      var path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M ' + pt(a0) + ' A ' + R + ' ' + R + ' 0 0 1 ' + pt(a1));
+      path.setAttribute('class', 'seg');
+      svg.appendChild(path); segs.push(path);
+    }
+    function final(){ segs.forEach(function(sg){ sg.classList.add('on'); }); num.textContent = '7'; selo.classList.add('completo'); }
+    if(reduzMovimento || !('IntersectionObserver' in window)){ final(); return; }
+    num.textContent = '0';
+    var obs = new IntersectionObserver(function(itens){
+      if(!itens[0].isIntersecting) return;
+      obs.disconnect();
+      segs.forEach(function(sg, k){
+        setTimeout(function(){
+          sg.classList.add('on'); num.textContent = String(k + 1);
+          if(k === n - 1) setTimeout(function(){ selo.classList.add('completo'); }, 250);
+        }, 300 + k * 260);
+      });
+    }, { threshold: 0.6 });
+    obs.observe(selo);
+  })();
+
+  // ---------- barra some enquanto a oferta está na tela ----------
+  (function(){
+    var oferta = document.getElementById('oferta'), barra = $('[data-barra]');
+    if(!oferta || !barra || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function(it){ barra.classList.toggle('oculta', it[0].isIntersecting); }, { threshold: 0.15 }).observe(oferta);
+  })();
+
+  // ---------- início ----------
+  // abrir a página com #reset no fim do link apaga perfil e cupom salvos (para testar de novo)
+  if(location.hash === '#reset'){
+    try{ localStorage.removeItem('grm_perfil'); localStorage.removeItem('grm_cupom'); }catch(e){}
+    try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  }
+  var perfilSalvo = ler('grm_perfil'), cupomSalvo = ler('grm_cupom') === '1';
+  estado.cupom = cupomSalvo;
+  aplicarPrecos();
+  evento('ViewContent', { content_name: 'Página GRM Growth' });
+  if(perfilSalvo){ aplicarPerfil(perfilSalvo); }
+  if(perfilSalvo && cupomSalvo){
+    $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
+  } else if(perfilSalvo){
+    abrirModal('roleta');
+  } else {
+    abrirModal('perfil');
+  }
+})();
+</script>
+</body>
+</html>
