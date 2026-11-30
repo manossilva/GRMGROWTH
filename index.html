@@ -29,7 +29,7 @@ window.GRM_CONFIG = {
   garantiaDias: 14,
   pixelId: "2687470005057757", // ID do pixel da Meta
   ga4Id: "G-F27EWGK586",  // Google Analytics 4
-  clarityId: "",          // Microsoft Clarity
+  clarityId: "zlijw3ik1v", // Microsoft Clarity
   // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
   // Deixe src vazio para mostrar o espaço reservado.
   videos: {
@@ -319,15 +319,61 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 @media (prefers-reduced-motion:reduce){.player.chamando .player-play,.player.chamando .player-play::after{animation:none}}
 
 /* popup de compra */
-.caixa-compra .compra-topo{font-size:.9rem;color:var(--verde);font-weight:600}
-.caixa-compra h2{margin-top:8px}
-.caixa-compra .preco-ganho small{display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2);margin-top:6px}
-.garantia-compra{display:flex;gap:14px;align-items:center;text-align:left;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:14px;margin:4px 0 22px}
-.garantia-compra b.selo-mini{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--verde);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--verde);line-height:1;font-size:1.25rem}
-.garantia-compra b.selo-mini small{display:block;font-size:.6rem;font-weight:700}
-.garantia-compra p{font-size:.92rem;color:var(--texto-2)}
+.caixa.caixa-compra{max-width:460px;padding:26px 22px 18px;text-align:left;background:linear-gradient(180deg,#1E241F 0%,var(--grafite) 38%);border-color:rgba(58,225,127,.28)}
+.compra-cabeca{padding-right:28px}
+.caixa-compra .fechar{z-index:5}
+.compra-topo{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--verde)}
+.compra-topo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(58,225,127,.18)}
+.caixa-compra h2{margin-top:10px;font-size:clamp(1.45rem,5.4vw,1.85rem);line-height:1.15}
+.compra-sub{margin-top:8px;color:var(--texto-2);font-size:.95rem}
+.recibo{margin:20px 0 16px;background:#161616;border:1px solid var(--linha);border-radius:12px;padding:6px 16px}
+.recibo-linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #242424;font-size:.92rem}
+.recibo-linha dt{color:var(--texto-2)}
+.recibo-linha dd{text-align:right;font-weight:600;white-space:nowrap}
+.recibo-linha dd small{display:block;font-weight:400;font-size:.78rem;color:var(--texto-2);white-space:normal}
+.recibo-linha .corte{text-decoration:line-through;color:#7C7A7B;font-weight:500}
+.recibo-linha .ganho{color:var(--verde)}
+.recibo-total{border-bottom:0;border-top:1px dashed #3A3A3A;margin-top:4px;padding:14px 0 10px}
+.recibo-total dt{color:var(--branco);font-weight:600;white-space:nowrap}
+.recibo-total dd{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--branco)}
+.recibo-total dd small{font-family:var(--corpo);margin-top:6px}
+.garantia-compra{display:flex;gap:14px;align-items:center;background:rgba(58,225,127,.07);border:1px solid rgba(58,225,127,.25);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.garantia-compra p{font-size:.9rem;color:var(--texto-2)}
 .garantia-compra p strong{color:var(--branco)}
+.anel14{position:relative;flex:none;width:64px;height:64px}
+.anel14 svg{width:100%;height:100%;transform:rotate(-90deg)}
+.anel-trilho{fill:none;stroke:#2A2A2A;stroke-width:5}
+.anel-progresso{fill:none;stroke:var(--verde);stroke-width:5;stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176}
+.anel14.anima .anel-progresso{animation:anel-desenha 1.2s .35s cubic-bezier(.4,0,.2,1) forwards}
+.anel14.pronto .anel-progresso{stroke-dashoffset:0}
+@keyframes anel-desenha{to{stroke-dashoffset:0}}
+.anel-centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.anel-centro b{font-family:var(--display);font-weight:800;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.anel-centro small{font-size:.62rem;color:var(--texto-2);margin-top:2px}
+.anel-check{position:absolute;right:-4px;bottom:-2px;width:22px;height:22px;border-radius:50%;background:var(--verde);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.anel-check::after{content:"";position:absolute;left:7px;top:4px;width:5px;height:10px;border-right:2.5px solid #0E0E0E;border-bottom:2.5px solid #0E0E0E;transform:rotate(45deg)}
+.anel14.pronto .anel-check{transform:scale(1)}
 .caixa-compra .btn{width:100%}
+.compra-seguro{margin-top:10px;font-size:.8rem;color:#7C7A7B;text-align:center}
+.modal.aberto .caixa-compra > *{animation:compra-sobe .45s ease both}
+.modal.aberto .caixa-compra > :nth-child(3){animation-delay:.06s}
+.modal.aberto .caixa-compra > :nth-child(4){animation-delay:.12s}
+.modal.aberto .caixa-compra > :nth-child(5){animation-delay:.18s}
+.modal.aberto .caixa-compra > :nth-child(6){animation-delay:.24s}
+@keyframes compra-sobe{from{opacity:0;transform:translateY(10px)}}
+.compra-seguro{text-align:center}
+@media (max-width:560px){
+  .caixa.caixa-compra{padding:22px 18px 14px}
+  .caixa-compra h2{font-size:1.4rem}
+  .compra-sub{font-size:.88rem}
+  .recibo{margin:14px 0 12px;padding:2px 14px}
+  .recibo-linha{padding:8px 0;font-size:.86rem}
+  .recibo-total dd{font-size:1.9rem}
+  .garantia-compra{padding:10px 12px;margin-bottom:14px}
+  .anel14{width:54px;height:54px}
+  .garantia-compra p{font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){.modal.aberto .caixa-compra > *{animation:none}.anel14.anima .anel-progresso{animation:none;stroke-dashoffset:0}}
 .selo-sutil{background:transparent !important;color:#0F8A47 !important;border:1.5px solid #0F8A47}
 
 /* aviso de cookies (LGPD) */
@@ -923,17 +969,22 @@ body.com-barra{padding-bottom:84px}
 <div class="modal" data-modal-compra role="dialog" aria-modal="true" aria-labelledby="compra-titulo">
   <div class="caixa caixa-compra">
     <button class="fechar" type="button" aria-label="Fechar" data-fechar-compra>×</button>
-    <img class="logo-modal" src="logo.png" alt="GRM Growth">
-    <p class="compra-topo" data-compra-topo>Você está entre os 100 primeiros</p>
-    <h2 id="compra-titulo" data-compra-titulo>Desconto extra liberado</h2>
-    <p class="sub" data-compra-sub>Seu primeiro mês sai por:</p>
-    <div class="preco-ganho"><s data-compra-de>R$ 97</s><b data-compra-por>R$ 47</b><small data-compra-depois>no 1º mês, depois R$ 97 por mês</small></div>
+    <div class="compra-cabeca">
+      <p class="compra-topo" data-compra-topo>Você está entre os 100 primeiros</p>
+      <h2 id="compra-titulo" data-compra-titulo>Seu primeiro mês sai por R$ 47</h2>
+      <p class="compra-sub" data-compra-sub></p>
+    </div>
+    <dl class="recibo" data-recibo></dl>
     <div class="garantia-compra">
-      <b class="selo-mini">14<small>DIAS</small></b>
-      <p><strong>14 dias de garantia.</strong> Se não gostar, devolvemos 100% do valor, sem perguntas.</p>
+      <div class="anel14" data-anel aria-hidden="true">
+        <svg viewBox="0 0 64 64"><circle class="anel-trilho" cx="32" cy="32" r="28"/><circle class="anel-progresso" cx="32" cy="32" r="28"/></svg>
+        <span class="anel-centro"><b data-anel-num>14</b><small>dias</small></span>
+        <i class="anel-check"></i>
+      </div>
+      <p><strong>14 dias de garantia.</strong> Testou e não gostou? Devolvemos 100% do valor, sem perguntas.</p>
     </div>
     <a href="#" class="btn btn-primario btn-compra" data-ir-pagamento>Ir para o pagamento</a>
-    <p class="aviso-roleta">Pagamento seguro pela Kiwify.</p>
+    <p class="compra-seguro">Pagamento seguro pela Kiwify, no Pix ou no cartão.</p>
   </div>
 </div>
 
@@ -1000,18 +1051,61 @@ body.com-barra{padding-bottom:84px}
     return url.toString();
   }
   var modalCompra = $('[data-modal-compra]'), tipoCompra = 'mensal';
+  function linhaRecibo(rotulo, valor, classe, nota, total){
+    var d = document.createElement('div'); d.className = 'recibo-linha' + (total ? ' recibo-total' : '');
+    var dt = document.createElement('dt'); dt.textContent = rotulo;
+    var dd = document.createElement('dd');
+    var v = document.createElement('span'); v.textContent = valor; if(classe) v.className = classe;
+    dd.appendChild(v);
+    if(nota){ var sm = document.createElement('small'); sm.textContent = nota; dd.appendChild(sm); }
+    d.appendChild(dt); d.appendChild(dd);
+    return d;
+  }
+  function animarAnel(){
+    var anel = $('[data-anel]'), num = $('[data-anel-num]'), total = C.garantiaDias || 14;
+    anel.classList.remove('anima', 'pronto');
+    if(reduzMovimento){ anel.classList.add('pronto'); num.textContent = total; return; }
+    void anel.offsetWidth;
+    anel.classList.add('anima');
+    num.textContent = '0';
+    var inicio = null;
+    function passo(t){
+      if(!inicio) inicio = t;
+      var p = Math.min(1, Math.max(0, (t - inicio - 350) / 1200));
+      num.textContent = Math.round(p * total);
+      if(p < 1) requestAnimationFrame(passo); else anel.classList.add('pronto');
+    }
+    requestAnimationFrame(passo);
+  }
   function abrirCompra(tipo){
     tipoCompra = tipo;
-    var anual = tipo === 'anual';
-    $('[data-compra-topo]').textContent = anual ? 'Plano anual' : 'Você está entre os ' + C.vagas + ' primeiros';
-    $('[data-compra-titulo]').textContent = anual ? '12 meses de GRM Growth' : 'Desconto extra liberado';
-    $('[data-compra-sub]').textContent = anual ? 'À vista, sai a R$ ' + C.anualPorMes + ' por mês. Ou ' + C.parcelaAnual + ' no cartão.' : 'Seu primeiro mês sai por:';
-    $('[data-compra-de]').textContent = anual ? '' : reais(C.precoLancamento);
-    $('[data-compra-por]').textContent = anual ? reais(C.precoAnual) : reais(C.precoPrimeiroMes);
-    $('[data-compra-depois]').textContent = anual ? 'por ano' : 'no 1º mês, depois ' + reais(C.precoLancamento) + ' por mês';
+    var anual = tipo === 'anual', gestor = estado.perfil !== 'dono';
+    var recibo = $('[data-recibo]');
+    recibo.innerHTML = '';
+    if(anual){
+      $('[data-compra-topo]').textContent = gestor ? 'Plano anual, ideal para gestor' : 'Plano anual, a maior economia';
+      $('[data-compra-titulo]').textContent = '12 meses por ' + reais(C.precoAnual);
+      $('[data-compra-sub]').textContent = gestor ? 'Prove o ROI de até 3 clientes o ano inteiro.' : 'Um ano anunciando para quem compra, pagando uma vez só.';
+      recibo.appendChild(linhaRecibo('Plano anual', '3 contas', '', 'até 10 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('12 meses no mensal', 'R$ 1.114', 'corte'));
+      recibo.appendChild(linhaRecibo('No cartão', C.parcelaAnual));
+      recibo.appendChild(linhaRecibo('À vista', reais(C.precoAnual), '', 'sai a R$ ' + C.anualPorMes + ' por mês', true));
+    } else {
+      $('[data-compra-topo]').textContent = 'Você está entre os ' + C.vagas + ' primeiros';
+      $('[data-compra-titulo]').textContent = 'Seu primeiro mês sai por ' + reais(C.precoPrimeiroMes);
+      $('[data-compra-sub]').textContent = gestor ? 'Comece hoje a mostrar ao seu cliente quanto cada anúncio vendeu.' : 'Comece hoje a anunciar para quem compra, não para quem clica.';
+      recibo.appendChild(linhaRecibo('Plano mensal', '1 conta', '', 'até 1 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('Preço cheio', reais(C.precoCheio) + '/mês', 'corte'));
+      if(estado.cupom) recibo.appendChild(linhaRecibo('Desconto da roleta', '− ' + reais(C.precoCheio - C.precoLancamento) + '/mês', 'ganho'));
+      else recibo.appendChild(linhaRecibo('Preço de lançamento', reais(C.precoLancamento) + '/mês', 'ganho'));
+      recibo.appendChild(linhaRecibo('Bônus ' + C.vagas + ' primeiros', '1º mês por ' + reais(C.precoPrimeiroMes), 'ganho'));
+      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.precoPrimeiroMes), '', 'depois ' + reais(C.precoLancamento) + ' por mês, cancele quando quiser', true));
+    }
+    modalCompra.classList.remove('aberto'); void modalCompra.offsetWidth;
     modalCompra.classList.add('aberto');
-    setTimeout(function(){ $('[data-ir-pagamento]').focus(); }, 30);
-    evento(anual ? 'PopupAnual' : 'PopupCemPrimeiros', { plano: tipo }, true);
+    animarAnel();
+    setTimeout(function(){ $('[data-ir-pagamento]').focus({ preventScroll: true }); }, 30);
+    evento(anual ? 'PopupAnual' : 'PopupCemPrimeiros', { plano: tipo, perfil: estado.perfil }, true);
   }
   function fecharCompra(){ modalCompra.classList.remove('aberto'); }
   document.addEventListener('click', function(e){
