@@ -59,6 +59,16 @@ window.GRM_CONFIG = {
     gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
   }
   var ligado = false;
+  // Pixel no navegador + API de Conversões no servidor, com o mesmo event_id (a Meta não conta duas vezes)
+  window.grmMeta = function(nome, dados, custom){
+    if(typeof window.fbq !== 'function') return;
+    var id = 'grm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+    fbq(custom ? 'trackCustom' : 'track', nome, dados || {}, { eventID: id });
+    try{
+      fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {} }) }).catch(function(){});
+    }catch(e){}
+  };
   window.grmConsentir = function(sim){
     try{ localStorage.setItem('grm_consent', sim ? 'sim' : 'nao'); }catch(e){}
     if(!sim || ligado) return;
@@ -71,7 +81,7 @@ window.GRM_CONFIG = {
       t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
       document,'script','https://connect.facebook.net/en_US/fbevents.js');
       fbq('init', C.pixelId);
-      fbq('track', 'PageView');
+      window.grmMeta('PageView');
     }
     if(C.clarityId){
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -1006,9 +1016,7 @@ body.com-barra{padding-bottom:84px}
     if(typeof window.gtag === 'function') gtag('event', nomesGA[nome] || nome, dados || {});
     // Clarity: marca a gravação com o evento, para filtrar quem clicou em comprar, girou a roleta etc.
     if(typeof window.clarity === 'function') window.clarity('event', nomesGA[nome] || nome);
-    if(typeof window.fbq !== 'function') return;
-    if(custom) fbq('trackCustom', nome, dados || {});
-    else fbq('track', nome, dados || {});
+    if(window.grmMeta) window.grmMeta(nome, dados, custom);
   }
   function reais(n){ return 'R$ ' + n; }
   var $ = function(s,el){ return (el||document).querySelector(s); };
@@ -1143,7 +1151,7 @@ body.com-barra{padding-bottom:84px}
   var escolhaCookies = null;
   try{ escolhaCookies = localStorage.getItem('grm_consent'); }catch(e){}
   if(!escolhaCookies) avisoCookies.classList.add('visivel');
-  $('[data-cookies-sim]').addEventListener('click', function(){ window.grmConsentir(true); avisoCookies.classList.remove('visivel'); });
+  $('[data-cookies-sim]').addEventListener('click', function(){ window.grmConsentir(true); if(window.grmMeta) window.grmMeta('ViewContent', { content_name: 'Página GRM Growth' }); avisoCookies.classList.remove('visivel'); });
   $('[data-cookies-nao]').addEventListener('click', function(){ window.grmConsentir(false); avisoCookies.classList.remove('visivel'); });
   $('[data-abrir-cookies]').addEventListener('click', function(){ avisoCookies.classList.add('visivel'); });
 
@@ -1379,7 +1387,7 @@ body.com-barra{padding-bottom:84px}
         if(pct >= m - 0.5 && !enviados[m]){
           enviados[m] = true;
           if(typeof window.gtag === 'function') gtag('event', 'video_progresso', { video: nomeVideo, percentual: m, segundo: Math.round(v.currentTime) });
-          if([25,50,75,100].indexOf(m) >= 0 && typeof window.fbq === 'function') fbq('trackCustom', 'VideoProgresso', { video: nomeVideo, percentual: m });
+          if([25,50,75,100].indexOf(m) >= 0 && window.grmMeta) window.grmMeta('VideoProgresso', { video: nomeVideo, percentual: m }, true);
         }
       });
     });
