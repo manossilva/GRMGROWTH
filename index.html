@@ -17,15 +17,20 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutMensal: "https://pay.kiwify.com.br/nxtUFay",
-  checkoutAnual:  "https://pay.kiwify.com.br/THd3Ndd",
-  precoCheio: 197,        // mensal depois do lançamento
-  precoLancamento: 97,    // mensal liberado na roleta
-  precoPrimeiroMes: 47,   // 1º mês dos 100 primeiros (já é o valor do link mensal)
+  checkoutEssencial: "",  // 1 conta: R$ 47 no 1º mês e R$ 59,90 depois. Cole o link aqui; vazio = plano escondido
+  checkoutPro: "https://pay.kiwify.com.br/akeLZQ0",    // 3 contas, R$ 97/mês
+  checkoutAnual: "https://pay.kiwify.com.br/L25qSKV",  // 3 contas, R$ 958/ano
+  essencialCheio: 97,        // Essencial: preço mostrado na página
+  essencialPrimeiroMes: 47,  // Essencial: 1º mês dos 100 primeiros
+  essencialDepois: "59,90",  // Essencial: a partir do 2º mês
+  precoCheio: 197,           // Pro depois do lançamento
+  precoLancamento: 97,       // Pro liberado na roleta
   vagas: 100,
-  precoAnual: 497,
-  anualPorMes: "41,42",
-  parcelaAnual: "12x de R$ 51,40",
+  precoAnual: 958,
+  anualPorMes: "79,83",
+  parcelaAnual: "12x de R$ 99,08",
+  proAno: "1.164",           // 12 meses do Pro (12 x 97)
+  anualEconomia: 206,
   garantiaPagina: 7,     // garantia mostrada na página
   garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
   pixelId: "2687470005057757", // ID do pixel da Meta
@@ -400,6 +405,34 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 footer .links-legais{display:flex;gap:16px;flex-wrap:wrap}
 footer .links-legais a,footer .links-legais button{color:var(--texto-2);font:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
 
+/* oferta com 3 planos */
+.planos.planos-3{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.plano[hidden],.preco .de[hidden]{display:none}
+.planos.planos-3.sem-essencial{grid-template-columns:1fr 1fr}
+.planos-3 .plano{padding:32px 28px}
+.planos-3 .preco .valor{font-size:3.2rem}
+.preco-teaser{margin-top:14px;font-size:.92rem;font-weight:600;color:#0F8A47}
+
+/* print real do Gerenciador de Eventos (só as colunas de evento, integração e total) */
+.dentro-meta{margin-top:40px}
+.meta-print{display:block;position:relative;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--linha)}
+.meta-fatias{display:flex;transform-origin:0 0;width:max-content}
+.meta-fatias i{display:block;height:542px;width:calc(var(--w) * 1px);background-image:url('img/Captura_de_Tela_2026-11-30__s_10.54.20.png');background-repeat:no-repeat;background-size:1362px 562px;background-position:calc(var(--x) * -1px) -14px;border-right:1px solid #E5E7EB}
+.meta-fatias i:last-child{border-right:0}
+
+/* vitrine do relatório */
+.relatorio-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.relatorio-itens{list-style:none;margin-top:28px;counter-reset:rel;display:grid;gap:10px}
+.relatorio-itens li{counter-increment:rel;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:baseline;color:var(--texto-2);font-size:.98rem}
+.relatorio-itens li::before{content:counter(rel,decimal-leading-zero);font-family:var(--display);font-weight:800;color:var(--verde);font-size:.95rem}
+.relatorio-itens li b{color:var(--branco);font-weight:600}
+.folha-prev{position:relative;display:block;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.55);border:1px solid #2E2E2E;text-decoration:none}
+.folha-prev iframe{position:absolute;left:0;top:0;width:794px;height:1123px;border:0;transform-origin:0 0;pointer-events:none;background:#fff}
+.folha-prev .abrir{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.folha-prev::after{content:"";position:absolute;inset:auto 0 0 0;height:38%;background:linear-gradient(transparent,rgba(20,20,20,.55));pointer-events:none}
+.folha-prev .abrir{z-index:2}
+.relatorio-nota{margin-top:12px;font-size:.85rem;color:var(--texto-2)}
+
 /* lupa nos prints do Gerenciador */
 .comparativo.sem-borda{margin-top:0;border-top:0;padding-top:0}
 .zoom{position:relative}
@@ -547,6 +580,9 @@ body.com-barra{padding-bottom:84px}
   .como-grid,.autor,.planos,.perfis,.prints,.lados,.ganhos,.dentro-grande{grid-template-columns:1fr}
   .dentro-grande{gap:18px}
   .numeros-autor{grid-template-columns:1fr;gap:16px}
+  .planos.planos-3,.planos.planos-3.sem-essencial{grid-template-columns:1fr}
+  .planos-3 .destaque{order:-1}
+  .relatorio-grid{grid-template-columns:1fr;gap:28px}
   .hero{padding:24px 0 56px}
   .hero-grid{grid-template-columns:1fr;grid-template-areas:"titulo" "player" "texto";row-gap:20px}
   .hero-titulo{font-size:clamp(2.1rem,9.5vw,3rem);max-width:none}
@@ -710,6 +746,15 @@ body.com-barra{padding-bottom:84px}
         </figure>
       </div>
     </div>
+    <div class="dentro-bloco dentro-meta">
+      <div class="dentro-texto">
+        <h3>Eventos chegando na Meta pela API de Conversões</h3>
+        <p>Print real do Gerenciador de Eventos: visualizações, checkouts, leads, agendamentos e as compras fechadas no WhatsApp.</p>
+      </div>
+      <a class="meta-print" href="img/Captura_de_Tela_2026-11-30__s_10.54.20.png" target="_blank" rel="noopener" data-meta-print aria-label="Abrir o print do Gerenciador de Eventos">
+        <span class="meta-fatias" aria-hidden="true"><i style="--x:20;--w:200"></i><i style="--x:795;--w:135"></i><i style="--x:1156;--w:146"></i></span>
+      </a>
+    </div>
     <p class="print-legenda">Dados de leads e clientes borrados para proteger quem está do outro lado. Toque no print para ampliar.</p>
     <div class="proxima">
       <a href="#problema" class="btn btn-primario"><span class="so-gestor">Por que a campanha traz curioso</span><span class="so-dono">Entender por que só chega curioso</span></a>
@@ -787,30 +832,38 @@ body.com-barra{padding-bottom:84px}
       </div>
     </div>
     <div class="proxima">
-      <a href="#passos" class="btn btn-primario">Ver como começar em 4 passos</a>
+      <a href="#relatorio" class="btn btn-primario"><span class="so-gestor">Ver o relatório que o cliente recebe</span><span class="so-dono">Ver o relatório de vendas</span></a>
     </div>
   </div>
 </section>
 
-<section id="passos">
-  <div class="wrap">
-    <h2 class="texto so-gestor">Do pixel ao relatório de ROI em quatro passos</h2>
-    <h2 class="texto so-dono">Comece a usar em quatro passos</h2>
-    <div class="passos so-gestor">
-      <div class="passo"><h3>Conecte o pixel</h3><p>Cole o pixel e o token da API de Conversões.</p></div>
-      <div class="passo"><h3>O lead entra marcado</h3><p>Um funil curto marca o anúncio de origem. O lead cai sozinho no CRM.</p></div>
-      <div class="passo"><h3>Atenda e arraste</h3><p>O atendimento segue no WhatsApp. O vendedor só arrasta o card.</p></div>
-      <div class="passo"><h3>Mostre o retorno</h3><p>Investimento e venda por anúncio, num relatório que segura o cliente.</p></div>
+<section id="relatorio">
+  <div class="wrap relatorio-grid">
+    <div>
+      <h2 class="texto so-gestor">O relatório que você manda para o cliente</h2>
+      <h2 class="texto so-dono">O relatório que mostra quanto cada anúncio vendeu</h2>
+      <p class="lead texto so-gestor" style="margin-top:18px">Um clique e sai o PDF com faturamento, funil e vendas por anúncio. É a prova que segura o cliente.</p>
+      <p class="lead texto so-dono" style="margin-top:18px">Um clique e sai o PDF com faturamento, funil e vendas por anúncio e por vendedor.</p>
+      <ol class="relatorio-itens">
+        <li><span><b>Resumo executivo:</b> faturamento, ticket médio, conversão e agendamentos</span></li>
+        <li><span><b>Funil de conversão,</b> etapa por etapa do CRM</span></li>
+        <li><span><b>Vendas por categoria</b> e produto</span></li>
+        <li><span><b>Leads, agendamentos e vendas por anúncio</b> da Meta</span></li>
+        <li><span><b>Desempenho por vendedor</b></span></li>
+        <li><span><b>Recompra</b> e receita recorrente</span></li>
+        <li><span><b>Histórico de vendas</b> com os dados do cliente protegidos</span></li>
+      </ol>
     </div>
-    <div class="passos so-dono">
-      <div class="passo"><h3>Conecte o pixel</h3><p>Cole o código do pixel. Se travar, a gente configura com você.</p></div>
-      <div class="passo"><h3>O cliente chega identificado</h3><p>Um formulário rápido mostra de qual anúncio ele veio.</p></div>
-      <div class="passo"><h3>Atenda como sempre</h3><p>O atendimento segue no seu WhatsApp. É só arrastar o card.</p></div>
-      <div class="passo"><h3>Veja quanto vendeu</h3><p>Quanto você gastou e quanto voltou em venda.</p></div>
+    <div>
+      <a class="folha-prev" href="relatorio-exemplo.html" target="_blank" rel="noopener" data-folha aria-label="Abrir o relatório de exemplo completo">
+        <iframe src="relatorio-exemplo.html#folha" loading="lazy" tabindex="-1" aria-hidden="true" title="Prévia do relatório"></iframe>
+        <span class="btn btn-primario abrir">Ver relatório completo</span>
+      </a>
+      <p class="relatorio-nota">Exemplo com dados fictícios, no formato exato do relatório real.</p>
     </div>
-    <div class="proxima">
-      <a href="#depoimentos" class="btn btn-primario" data-link-depoimentos>Ver quem já usa</a>
-    </div>
+  </div>
+  <div class="wrap proxima">
+    <a href="#depoimentos" class="btn btn-primario" data-link-depoimentos>Ver quem já usa</a>
   </div>
 </section>
 
@@ -832,40 +885,49 @@ body.com-barra{padding-bottom:84px}
 <section class="oferta-clara" id="oferta">
   <div class="wrap">
     <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
-    <div class="planos">
-      <div class="plano destaque">
+    <div class="planos planos-3" data-planos>
+      <div class="plano destaque" data-plano="essencial">
         <span class="selo">Lançamento</span>
-        <h3>Plano mensal</h3>
-        <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Cancele quando quiser.</p>
-        <div class="preco">
-          <span class="de" data-preco-de hidden>R$ 197</span>
-          <span class="valor" data-preco-valor>R$ 197<small> /mês</small></span>
-        </div>
-        <p class="preco-depois" data-preco-depois>Preço depois do lançamento.</p>
-        <div class="cupom-status" data-cupom-status>Gire a roleta e ganhe <b>R$ 100 de desconto</b> por mês.</div>
+        <h3>Plano Essencial</h3>
+        <p class="limite">1 conta de anúncio, até 1 mil leads por mês.</p>
+        <div class="preco"><span class="valor">R$ 97<small> /mês</small></span></div>
+        <p class="preco-teaser">Clique em assinar e veja o desconto dos 100 primeiros.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
           <li>CRM com colunas ligadas a eventos</li>
-          <li>Painel de ROI por anúncio</li>
-          <li>Funil de entrada que marca o anúncio de origem</li>
-          <li>Suporte e call individual de configuração</li>
+          <li>Relatório de vendas por anúncio</li>
+          <li>Suporte e call de configuração</li>
         </ul>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="mensal">Quero o plano mensal</a>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero o Essencial</a>
         <p class="escassez">Condição de lançamento para os 100 primeiros assinantes.</p>
       </div>
       <div class="plano">
-        <span class="selo selo-sutil"><span class="so-gestor">Ideal para gestor</span><span class="so-dono">Maior economia</span></span>
-        <h3>Plano anual</h3>
-        <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
-        <div class="preco"><span class="valor">R$ 497<small> /ano</small></span></div>
-        <p class="preco-depois">À vista sai a R$ 41,42 por mês. Ou 12x de R$ 51,40 no cartão.</p>
+        <span class="selo selo-sutil"><span class="so-gestor">Ideal para gestor</span><span class="so-dono">Para mais de uma conta</span></span>
+        <h3>Plano Pro</h3>
+        <p class="limite">3 contas de anúncio, até 10 mil leads por mês. Cancele quando quiser.</p>
+        <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
+        <p class="preco-teaser" data-cupom-status>Gire a roleta e ganhe R$ 100 de desconto por mês.</p>
         <ul>
-          <li>Tudo do plano mensal</li>
-          <li>3 contas de anúncio e até 10 mil leads por mês</li>
-          <li>12 meses de acesso, pagando uma vez só</li>
-          <li>12 meses no plano mensal somam R$ 1.114</li>
+          <li>Growth API com os 14 eventos da Meta</li>
+          <li>CRM com colunas ligadas a eventos</li>
+          <li>3 contas e até 10 mil leads por mês</li>
+          <li>Relatório para cada cliente</li>
+          <li>Suporte e call individual de configuração</li>
         </ul>
-        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o plano anual</a>
+        <a href="#" class="btn btn-secundario" data-checkout="pro">Quero o plano Pro</a>
+      </div>
+      <div class="plano">
+        <span class="selo selo-sutil">Maior economia</span>
+        <h3>Plano Pro anual</h3>
+        <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
+        <div class="preco"><span class="valor">R$ 958<small> /ano</small></span></div>
+        <p class="preco-depois">À vista sai a R$ 79,83 por mês. Ou 12x de R$ 99,08 no cartão.</p>
+        <ul>
+          <li>Tudo do plano Pro</li>
+          <li>12 meses de acesso, pagando uma vez só</li>
+          <li>R$ 206 a menos que 12 meses do Pro</li>
+        </ul>
+        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o Pro anual</a>
       </div>
     </div>
   </div>
@@ -897,7 +959,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês, e o plano mensal sai de R$ 197 por R$ 97. Os 100 primeiros assinantes ainda pagam R$ 47 no primeiro mês.</p></details>
+      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês no plano Pro, que sai de R$ 197 por R$ 97. No plano Essencial, os 100 primeiros pagam R$ 47 no primeiro mês e R$ 59,90 nos seguintes.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -911,7 +973,7 @@ body.com-barra{padding-bottom:84px}
     <h2 class="so-gestor">Anuncie para quem compra. E prove isso ao seu cliente.</h2>
     <h2 class="so-dono">Anuncie para quem compra, não para quem clica.</h2>
     <p class="lead">Conecte o pixel. Arraste o card. A Meta aprende.</p>
-    <a href="#" class="btn" data-checkout="mensal">Quero começar agora</a>
+    <a href="#" class="btn" data-checkout="pro">Quero começar agora</a>
   </div>
 </section>
 
@@ -937,7 +999,7 @@ body.com-barra{padding-bottom:84px}
 <!-- BARRA FIXA -->
 <div class="barra" data-barra role="region" aria-label="Seu desconto">
   <div class="wrap">
-    <p data-barra-texto>Desconto ativo: plano mensal por <b>R$ 97</b></p>
+    <p data-barra-texto>Desconto de <b>R$ 100 por mês</b> liberado no plano Pro</p>
     <a href="#oferta" class="btn btn-primario" data-barra-btn>Ver oferta</a>
   </div>
 </div>
@@ -959,7 +1021,7 @@ body.com-barra{padding-bottom:84px}
 
     <div class="passo-modal" data-passo="roleta">
       <h2>Gire a roleta de lançamento</h2>
-      <p class="sub">Tem R$ 100 de desconto por mês no GRM Growth esperando por você.</p>
+      <p class="sub">Tem R$ 100 de desconto por mês no plano Pro esperando por você.</p>
       <div class="roda-area">
         <div class="ponteiro" aria-hidden="true"></div>
         <svg viewBox="0 0 200 200" aria-hidden="true"><g id="roda"></g></svg>
@@ -971,8 +1033,8 @@ body.com-barra{padding-bottom:84px}
 
     <div class="passo-modal ganhou" data-passo="ganhou">
       <h2>Você ganhou <em>R$ 100 de desconto</em></h2>
-      <p class="sub">Seu plano mensal sai por:</p>
-      <div class="preco-ganho"><s data-g-de>R$ 197</s><b data-g-por>R$ 97</b><small style="display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2)">por mês</small></div>
+      <p class="sub">por mês no plano Pro. O valor com desconto aparece quando você clicar em assinar.</p>
+      <div class="preco-ganho"><b style="font-size:2.6rem;white-space:nowrap">R$ 100 OFF</b><small style="display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2)">todo mês</small></div>
       <div><button class="btn btn-primario" type="button" data-ir-video>Assistir à apresentação</button></div>
       <p class="aviso-roleta">O desconto fica salvo nesta página. Ação de lançamento: todos os participantes recebem.</p>
     </div>
@@ -1031,24 +1093,15 @@ body.com-barra{padding-bottom:84px}
 
   // ---------- preços ----------
   function aplicarPrecos(){
-    var de = $('[data-preco-de]'), valor = $('[data-preco-valor]'), status = $('[data-cupom-status]'), depois = $('[data-preco-depois]');
-    var barraBtn = $('[data-barra-btn]');
-    $('[data-g-de]').textContent = reais(C.precoCheio);
-    $('[data-g-por]').textContent = reais(C.precoLancamento);
+    var status = $('[data-cupom-status]'), barraBtn = $('[data-barra-btn]');
     var desconto = C.precoCheio - C.precoLancamento;
     if(estado.cupom){
-      de.hidden = false; de.textContent = reais(C.precoCheio);
-      valor.innerHTML = reais(C.precoLancamento) + '<small> /mês</small>';
-      depois.textContent = 'Preço de lançamento, liberado na roleta.';
-      status.innerHTML = 'Desconto de <b>' + reais(desconto) + ' por mês</b> ativo.';
-      $('[data-barra-texto]').innerHTML = 'Desconto ativo: plano mensal por <b>' + reais(C.precoLancamento) + '</b>';
+      if(status) status.textContent = 'Desconto de R$ ' + desconto + ' por mês liberado. Ele aparece quando você clicar em assinar.';
+      $('[data-barra-texto]').innerHTML = 'Desconto de <b>' + reais(desconto) + ' por mês</b> liberado no plano Pro';
       barraBtn.textContent = 'Ver oferta';
       barraBtn.onclick = null;
     } else {
-      de.hidden = true;
-      valor.innerHTML = reais(C.precoCheio) + '<small> /mês</small>';
-      depois.textContent = 'Preço depois do lançamento.';
-      status.innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b> por mês.';
+      if(status) status.textContent = 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto por mês.';
       $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b>';
       barraBtn.textContent = 'Girar a roleta';
       barraBtn.onclick = function(e){ e.preventDefault(); abrirModal(estado.perfil ? 'roleta' : 'perfil'); };
@@ -1057,7 +1110,7 @@ body.com-barra{padding-bottom:84px}
 
   // ---------- checkout: popup dos 100 primeiros + garantia, depois Kiwify com UTMs ----------
   function urlCheckout(tipo){
-    var base = tipo === 'anual' ? C.checkoutAnual : C.checkoutMensal;
+    var base = { essencial: C.checkoutEssencial, pro: C.checkoutPro, anual: C.checkoutAnual }[tipo] || C.checkoutPro;
     var url;
     try{ url = new URL(base); }catch(e){ return base; }
     var atual = new URLSearchParams(location.search);
@@ -1066,7 +1119,7 @@ body.com-barra{padding-bottom:84px}
     });
     return url.toString();
   }
-  var modalCompra = $('[data-modal-compra]'), tipoCompra = 'mensal';
+  var modalCompra = $('[data-modal-compra]'), tipoCompra = 'pro';
   function linhaRecibo(rotulo, valor, classe, nota, total){
     var d = document.createElement('div'); d.className = 'recibo-linha' + (total ? ' recibo-total' : '');
     var dt = document.createElement('dt'); dt.textContent = rotulo;
@@ -1096,27 +1149,36 @@ body.com-barra{padding-bottom:84px}
   }
   function abrirCompra(tipo){
     tipoCompra = tipo;
-    var anual = tipo === 'anual', gestor = estado.perfil !== 'dono';
+    var gestor = estado.perfil !== 'dono';
     var recibo = $('[data-recibo]');
     recibo.innerHTML = '';
-    if(anual){
-      $('[data-compra-topo]').textContent = gestor ? 'Plano anual, ideal para gestor' : 'Plano anual, a maior economia';
+    if(tipo === 'anual'){
+      $('[data-compra-topo]').textContent = 'Plano Pro anual, a maior economia';
       $('[data-compra-titulo]').textContent = '12 meses por ' + reais(C.precoAnual);
       $('[data-compra-sub]').textContent = gestor ? 'Prove o ROI de até 3 clientes o ano inteiro.' : 'Um ano anunciando para quem compra, pagando uma vez só.';
-      recibo.appendChild(linhaRecibo('Plano anual', '3 contas', '', 'até 10 mil leads por mês'));
-      recibo.appendChild(linhaRecibo('12 meses no mensal', 'R$ 1.114', 'corte'));
+      recibo.appendChild(linhaRecibo('Plano Pro anual', '3 contas', '', 'até 10 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('12 meses do Pro', 'R$ ' + C.proAno, 'corte'));
+      recibo.appendChild(linhaRecibo('Economia', '− ' + reais(C.anualEconomia), 'ganho'));
       recibo.appendChild(linhaRecibo('No cartão', C.parcelaAnual));
       recibo.appendChild(linhaRecibo('À vista', reais(C.precoAnual), '', 'sai a R$ ' + C.anualPorMes + ' por mês', true));
-    } else {
+    } else if(tipo === 'essencial'){
       $('[data-compra-topo]').textContent = 'Você está entre os ' + C.vagas + ' primeiros';
-      $('[data-compra-titulo]').textContent = 'Seu primeiro mês sai por ' + reais(C.precoPrimeiroMes);
+      $('[data-compra-titulo]').textContent = 'Seu primeiro mês sai por ' + reais(C.essencialPrimeiroMes);
       $('[data-compra-sub]').textContent = gestor ? 'Comece hoje a mostrar ao seu cliente quanto cada anúncio vendeu.' : 'Comece hoje a anunciar para quem compra, não para quem clica.';
-      recibo.appendChild(linhaRecibo('Plano mensal', '1 conta', '', 'até 1 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('Plano Essencial', '1 conta', '', 'até 1 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('Preço cheio', reais(C.essencialCheio) + '/mês', 'corte'));
+      recibo.appendChild(linhaRecibo('Bônus ' + C.vagas + ' primeiros', '1º mês por ' + reais(C.essencialPrimeiroMes), 'ganho'));
+      recibo.appendChild(linhaRecibo('A partir do 2º mês', 'R$ ' + C.essencialDepois + '/mês', 'ganho'));
+      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.essencialPrimeiroMes), '', 'depois R$ ' + C.essencialDepois + ' por mês, cancele quando quiser', true));
+    } else {
+      $('[data-compra-topo]').textContent = estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento';
+      $('[data-compra-titulo]').textContent = 'Plano Pro por ' + reais(C.precoLancamento) + ' por mês';
+      $('[data-compra-sub]').textContent = gestor ? 'Prove o ROI de até 3 clientes, com relatório para cada um.' : 'Até 3 contas de anúncio e 10 mil leads por mês.';
+      recibo.appendChild(linhaRecibo('Plano Pro', '3 contas', '', 'até 10 mil leads por mês'));
       recibo.appendChild(linhaRecibo('Preço cheio', reais(C.precoCheio) + '/mês', 'corte'));
       if(estado.cupom) recibo.appendChild(linhaRecibo('Desconto da roleta', '− ' + reais(C.precoCheio - C.precoLancamento) + '/mês', 'ganho'));
       else recibo.appendChild(linhaRecibo('Preço de lançamento', reais(C.precoLancamento) + '/mês', 'ganho'));
-      recibo.appendChild(linhaRecibo('Bônus ' + C.vagas + ' primeiros', '1º mês por ' + reais(C.precoPrimeiroMes), 'ganho'));
-      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.precoPrimeiroMes), '', 'depois ' + reais(C.precoLancamento) + ' por mês, cancele quando quiser', true));
+      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.precoLancamento), '', 'por mês, cancele quando quiser', true));
     }
     // link real para a Kiwify: o GA4 acrescenta o parâmetro _gl no toque/clique (linker)
     $('[data-ir-pagamento]').href = urlCheckout(tipo);
@@ -1124,7 +1186,7 @@ body.com-barra{padding-bottom:84px}
     modalCompra.classList.add('aberto');
     animarAnel();
     setTimeout(function(){ $('[data-ir-pagamento]').focus({ preventScroll: true }); }, 30);
-    evento(anual ? 'PopupAnual' : 'PopupCemPrimeiros', { plano: tipo, perfil: estado.perfil }, true);
+    evento({ anual: 'PopupAnual', essencial: 'PopupCemPrimeiros', pro: 'PopupPro' }[tipo], { plano: tipo, perfil: estado.perfil }, true);
   }
   function fecharCompra(){ modalCompra.classList.remove('aberto'); }
   document.addEventListener('click', function(e){
@@ -1135,7 +1197,7 @@ body.com-barra{padding-bottom:84px}
   });
   $('[data-ir-pagamento]').addEventListener('click', function(e){
     e.preventDefault();
-    var valor = tipoCompra === 'anual' ? C.precoAnual : C.precoPrimeiroMes;
+    var valor = { anual: C.precoAnual, essencial: C.essencialPrimeiroMes, pro: C.precoLancamento }[tipoCompra];
     evento('InitiateCheckout', {
       value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipoCompra,
       items: [{ item_id: 'grm-growth-' + tipoCompra, item_name: 'GRM Growth ' + tipoCompra, price: valor, quantity: 1 }]
@@ -1147,6 +1209,40 @@ body.com-barra{padding-bottom:84px}
   $('[data-fechar-compra]').addEventListener('click', fecharCompra);
   modalCompra.addEventListener('click', function(e){ if(e.target === modalCompra) fecharCompra(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecharCompra(); });
+
+  // ---------- Essencial só aparece quando tiver link ----------
+  if(!C.checkoutEssencial){
+    var cardEss = $('[data-plano="essencial"]');
+    if(cardEss) cardEss.hidden = true;
+    var gradePlanos = $('[data-planos]');
+    if(gradePlanos) gradePlanos.classList.add('sem-essencial');
+  }
+
+  // ---------- print da Meta em escala ----------
+  (function(){
+    var caixa = $('[data-meta-print]'); if(!caixa) return;
+    var fatias = caixa.querySelector('.meta-fatias');
+    function ajustar(){
+      var k = Math.min(1.4, caixa.clientWidth / 481);
+      fatias.style.transform = 'scale(' + k + ')';
+      caixa.style.height = Math.round(542 * k) + 'px';
+    }
+    ajustar();
+    if('ResizeObserver' in window) new ResizeObserver(ajustar).observe(caixa); else window.addEventListener('resize', ajustar);
+  })();
+
+  // ---------- prévia do relatório (folha A4 em escala) ----------
+  (function(){
+    var folha = $('[data-folha]'); if(!folha) return;
+    var quadro = folha.querySelector('iframe');
+    function ajustar(){
+      var k = folha.clientWidth / 794;
+      quadro.style.transform = 'scale(' + k + ')';
+      folha.style.height = Math.round(1123 * k * 0.62) + 'px';
+    }
+    ajustar();
+    if('ResizeObserver' in window) new ResizeObserver(ajustar).observe(folha); else window.addEventListener('resize', ajustar);
+  })();
 
   // ---------- aviso de cookies ----------
   var avisoCookies = $('[data-cookies]');
@@ -1237,9 +1333,54 @@ body.com-barra{padding-bottom:84px}
   });
 
   var girando = false;
+  // som baixo: cliques a cada fatia e um acorde curto no prêmio (o volume máximo fica bem abaixo do volume do aparelho)
+  var somCtx = null, somSaida = null;
+  function prepararSom(){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      if(!somCtx){ somCtx = new AC(); somSaida = somCtx.createGain(); somSaida.gain.value = 0.12; somSaida.connect(somCtx.destination); }
+      if(somCtx.state === 'suspended') somCtx.resume();
+    }catch(e){ somCtx = null; }
+  }
+  function tom(freq, inicio, duracao, volume, tipo){
+    if(!somCtx) return;
+    var t0 = somCtx.currentTime + (inicio || 0);
+    var o = somCtx.createOscillator(), gnh = somCtx.createGain();
+    o.type = tipo || 'triangle'; o.frequency.value = freq;
+    gnh.gain.setValueAtTime(0.0001, t0);
+    gnh.gain.exponentialRampToValueAtTime(volume, t0 + 0.005);
+    gnh.gain.exponentialRampToValueAtTime(0.0001, t0 + duracao);
+    o.connect(gnh); gnh.connect(somSaida);
+    o.start(t0); o.stop(t0 + duracao + 0.02);
+  }
+  function clique(){ tom(1400, 0, 0.045, 0.35, 'square'); }
+  function somPremio(){ tom(784, 0, 0.35, 0.4); tom(988, 0.09, 0.35, 0.4); tom(1319, 0.18, 0.5, 0.35); }
+  function anguloAtual(){
+    var m = getComputedStyle(g).transform;
+    if(!m || m === 'none') return 0;
+    var v = m.match(/matrix\(([^)]+)\)/); if(!v) return 0;
+    var n = v[1].split(',').map(parseFloat);
+    return Math.atan2(n[1], n[0]) * 180 / Math.PI;
+  }
+  function acompanharCliques(fim){
+    if(!somCtx) return;
+    var ultimo = anguloAtual(), total = 0, fatiaAnterior = 0;
+    function passo(){
+      var agora = anguloAtual(), d = agora - ultimo;
+      if(d < -180) d += 360; if(d > 180) d -= 360;
+      total += d; ultimo = agora;
+      var fatia = Math.floor((total + ang / 2) / ang);
+      if(fatia !== fatiaAnterior){ fatiaAnterior = fatia; clique(); }
+      if(performance.now() < fim) requestAnimationFrame(passo);
+    }
+    requestAnimationFrame(passo);
+  }
+
   $('[data-girar]').addEventListener('click', function(){
     if(girando) return;
     girando = true;
+    prepararSom();
     this.disabled = true; this.textContent = 'Girando...';
     var voltas = reduzMovimento ? 1 : 6;
     var premios = fatias.map(function(f, i){ return f.premio ? i : -1; }).filter(function(i){ return i >= 0; });
@@ -1248,7 +1389,9 @@ body.com-barra{padding-bottom:84px}
     var giro = voltas * 360 + (360 - alvo * ang) + jitter;
     g.style.transform = 'rotate(' + giro + 'deg)';
     var duracao = reduzMovimento ? 1300 : 5400;
+    acompanharCliques(performance.now() + duracao);
     setTimeout(function(){
+      somPremio();
       estado.cupom = true; gravar('grm_cupom', '1');
       aplicarPrecos();
       evento('DescontoRoleta', { desconto: C.precoCheio - C.precoLancamento, perfil: estado.perfil }, true);

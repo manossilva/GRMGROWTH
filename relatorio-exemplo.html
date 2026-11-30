@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=820">
+<meta name="robots" content="noindex">
+<title>Relatório de exemplo — GRM Growth</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--escuro:#111827;--verde:#0F5F45;--verde-2:#10B981;--linha:#E5E7EB;--suave:#F6F8FB;--texto:#111827;--texto-2:#6B7280;--azul:#3B82F6;--roxo:#8B5CF6;--laranja:#F59E0B;--ciano:#06B6D4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#2B2F36;font-family:"Inter",system-ui,sans-serif;color:var(--texto);-webkit-font-smoothing:antialiased}
+.barra-ferramentas{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:#141414;color:#E7E5E6;font-size:14px}
+.barra-ferramentas a,.barra-ferramentas button{color:#E7E5E6;font:inherit}
+.barra-ferramentas button{background:#3AE17F;color:#0E0E0E;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.aviso{max-width:794px;margin:16px auto 0;background:#FEF3C7;color:#78350F;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:500}
+.folha{position:relative;width:794px;min-height:1123px;margin:16px auto;background:#fff;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.folha::after{content:"EXEMPLO";position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-28deg);font-size:150px;font-weight:800;color:rgba(17,24,39,.045);pointer-events:none;letter-spacing:.05em}
+.capa{background:var(--escuro);color:#fff;padding:26px 40px 22px;border-top:6px solid var(--verde)}
+.etiquetas{display:flex;gap:8px}
+.etiquetas span{font-size:9px;font-weight:700;padding:5px 12px;border-radius:5px;background:#1F2937;color:#D1D5DB;letter-spacing:.03em}
+.etiquetas span:first-child{background:var(--verde-2);color:#062E22}
+.capa h1{font-size:25px;font-weight:800;margin-top:14px}
+.capa p{color:#9CA3AF;font-size:11px;margin-top:4px}
+.borrado{filter:blur(6px);user-select:none}
+.periodo{margin-top:16px;display:flex;justify-content:space-between;border:1px solid #1F6F55;background:#0B1F1A;border-radius:8px;padding:10px 14px;font-size:10px}
+.periodo b{color:var(--verde-2)}
+.periodo span{color:#9CA3AF}
+.corpo{padding:22px 40px 60px}
+.secao{margin-top:22px}
+.secao-topo{display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--linha);padding-bottom:10px;margin-bottom:14px}
+.num{flex:none;width:26px;height:26px;border-radius:6px;background:var(--verde);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center}
+.secao-topo h2{font-size:14px;font-weight:700}
+.secao-topo p{font-size:9.5px;color:var(--texto-2);margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpi{border:1px solid var(--linha);border-top:4px solid var(--verde);border-radius:8px;padding:12px;background:var(--suave)}
+.kpi:nth-child(2){border-top-color:var(--azul)}.kpi:nth-child(3){border-top-color:var(--roxo)}.kpi:nth-child(4){border-top-color:var(--laranja)}
+.kpi small{display:block;font-size:8px;font-weight:600;color:var(--texto-2);letter-spacing:.03em}
+.kpi b{display:block;font-size:16px;font-weight:800;margin:8px 0 6px}
+.kpi span{font-size:8.5px;color:var(--texto-2)}
+.etapa{display:grid;grid-template-columns:170px 1fr 110px;align-items:center;gap:14px;border:1px solid var(--linha);border-radius:8px;padding:10px 12px;margin-bottom:7px;font-size:9.5px;font-weight:600}
+.etapa i{display:block;height:7px;border-radius:4px;background:#E5E7EB;overflow:hidden}
+.etapa i em{display:block;height:100%;background:var(--ciano);border-radius:4px}
+.etapa:first-child i em{background:var(--azul)}
+.etapa span{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:9px}
+thead th{background:var(--escuro);color:#fff;font-size:8px;font-weight:700;padding:10px 8px;text-align:right;letter-spacing:.02em}
+thead th:first-child{text-align:left;border-radius:6px 0 0 6px}
+thead th:last-child{border-radius:0 6px 6px 0}
+tbody td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--linha)}
+tbody td:first-child{text-align:left;font-weight:600}
+td small{display:block;font-weight:400;color:var(--texto-2);font-size:8px;margin-top:2px}
+.receita{font-weight:700;color:var(--verde)}
+.detalhe td{background:var(--suave);text-align:left;font-size:8px;color:#374151;padding:6px 8px 10px}
+.pilula{display:inline-block;background:var(--azul);color:#fff;font-size:7px;font-weight:700;border-radius:4px;padding:2px 7px;margin-right:6px}
+.pilula.verde{background:var(--verde-2)}
+.ltv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ltv div{border:1px solid var(--linha);border-radius:8px;padding:12px;background:var(--suave)}
+.ltv small{display:block;font-size:8px;font-weight:600;color:var(--texto-2)}
+.ltv b{display:block;font-size:13px;color:var(--verde-2);margin-top:8px}
+.rodape{position:absolute;left:40px;right:40px;bottom:20px;display:flex;justify-content:space-between;border-top:1px solid var(--linha);padding-top:8px;font-size:8px;color:var(--texto-2)}
+.rodape b{color:var(--texto)}
+.topo-p2{background:var(--escuro);color:#fff;display:flex;justify-content:space-between;padding:14px 40px;font-size:9px;font-weight:700;border-bottom:3px solid var(--verde)}
+.topo-p2 span{color:#9CA3AF;font-weight:500}
+.mais{font-size:8.5px;color:var(--texto-2);margin-top:8px}
+@media print{
+  body{background:#fff}
+  .barra-ferramentas,.aviso{display:none}
+  .folha{margin:0;box-shadow:none;page-break-after:always}
+  @page{size:A4;margin:0}
+}
+.embutido body{background:#fff}
+.embutido .barra-ferramentas,.embutido .aviso{display:none}
+.embutido .folha{margin:0;box-shadow:none}
+</style>
+<script>if(window.self !== window.top) document.documentElement.classList.add('embutido');</script>
+</head>
+<body>
+<div class="barra-ferramentas">
+  <a href="index.html#relatorio">Voltar para a página</a>
+  <button type="button" onclick="window.print()">Salvar em PDF</button>
+</div>
+<p class="aviso">Relatório de exemplo com dados fictícios, para mostrar tudo o que o GRM Growth exporta. Os dados dos clientes ficam protegidos, como no relatório real.</p>
+
+<!-- PÁGINA 1 -->
+<section class="folha">
+  <div class="capa">
+    <div class="etiquetas"><span>RELATÓRIO EXECUTIVO DE DESEMPENHO</span><span>IMOBILIÁRIO, LOTEAMENTOS</span></div>
+    <h1><span class="borrado">Loteamento Exemplo</span></h1>
+    <p>Análise Executiva de Vendas, Conversão Comercial, Tráfego Pago e Fidelização</p>
+    <div class="periodo"><b>PERÍODO ANALISADO: 01/11/2026 A 30/11/2026</b><span>Emitido em: 30/11/2026, 09:28</span></div>
+  </div>
+  <div class="corpo">
+    <div class="secao">
+      <div class="secao-topo"><span class="num">01</span><div><h2>Resumo Executivo &amp; Indicadores-Chave (KPIs)</h2><p>Visão consolidada do faturamento fechado, ticket médio, agendamentos e taxa de conversão no período</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><small>FATURAMENTO FECHADO</small><b>R$ 1.148.000</b><span>14 vendas realizadas</span></div>
+        <div class="kpi"><small>TICKET MÉDIO</small><b>R$ 82.000</b><span>Média por negócio fechado</span></div>
+        <div class="kpi"><small>CONVERSÃO DO FUNIL</small><b>4,6%</b><span>14 de 302 leads</span></div>
+        <div class="kpi"><small>SERVIÇOS AGENDADOS</small><b>61 visitas</b><span>Pipeline em aberto</span></div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">02</span><div><h2>Funil de Conversão Comercial</h2><p>Progressão dos leads desde a captação até o fechamento de vendas</p></div></div>
+      <div class="etapa">1. Novo lead<i><em style="width:20.9%"></em></i><span>63 leads (20,9%)</span></div>
+      <div class="etapa">2. Em atendimento<i><em style="width:28.5%"></em></i><span>86 leads (28,5%)</span></div>
+      <div class="etapa">3. Qualificado<i><em style="width:22.2%"></em></i><span>67 leads (22,2%)</span></div>
+      <div class="etapa">4. Visita agendada<i><em style="width:10.6%"></em></i><span>32 leads (10,6%)</span></div>
+      <div class="etapa">5. Não responde<i><em style="width:13.2%"></em></i><span>40 leads (13,2%)</span></div>
+      <div class="etapa">6. Venda<i><em style="width:4.6%"></em></i><span>14 leads (4,6%)</span></div>
+    </div>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">03</span><div><h2>Desempenho por Categoria, Produtos &amp; Serviços</h2><p>Participação no faturamento e volume de procura por especialidade ou categoria</p></div></div>
+      <table>
+        <thead><tr><th>CATEGORIA / ESPECIALIDADE</th><th>PROCURA (LEADS)</th><th>VENDAS</th><th>PARTICIPAÇÃO</th><th>RECEITA GERADA</th></tr></thead>
+        <tbody>
+          <tr><td>LOTE 300 M²</td><td>168</td><td>8</td><td>50,2%</td><td class="receita">R$ 576.000</td></tr>
+          <tr><td>LOTE 450 M²</td><td>94</td><td>4</td><td>34,1%</td><td class="receita">R$ 392.000</td></tr>
+          <tr><td>CASA PRONTA</td><td>40</td><td>2</td><td>15,7%</td><td class="receita">R$ 180.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">04</span><div><h2>Inteligência de Tráfego Pago &amp; Desempenho por Anúncio (Meta Ads)</h2><p>Métricas quantitativas do funil de conversão (Leads, Agendamentos, Vendas e Faturamento) gerados por anúncio</p></div></div>
+      <table>
+        <thead><tr><th>ANÚNCIO / CAMPANHA</th><th>LEADS</th><th>ATENDIMENTO</th><th>AGENDADOS</th><th>VENDAS</th><th>CONV. %</th><th>RECEITA</th></tr></thead>
+        <tbody>
+          <tr><td>Vídeo da obra | Lote 300 m²<small>Campanha: Vendas | Lotes</small></td><td>124</td><td>92</td><td>27</td><td>7</td><td>5,6%</td><td class="receita">R$ 548.000</td></tr>
+          <tr class="detalhe"><td colspan="7"><span class="pilula">FUNIL</span>124 Leads | 92 Atendimento | 27 Agendados (21,8%) | 7 Vendas (5,6%) | Ticket Médio: R$ 78.286</td></tr>
+          <tr><td>Carrossel condições | Entrada facilitada<small>Campanha: Vendas | Lotes</small></td><td>88</td><td>61</td><td>17</td><td>4</td><td>4,5%</td><td class="receita">R$ 340.000</td></tr>
+          <tr class="detalhe"><td colspan="7"><span class="pilula">FUNIL</span>88 Leads | 61 Atendimento | 17 Agendados (19,3%) | 4 Vendas (4,5%) | Ticket Médio: R$ 85.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="rodape"><b>GRM GROWTH - Relatório Executivo de Resultados</b><span>Página 1 de 2</span></div>
+</section>
+
+<!-- PÁGINA 2 -->
+<section class="folha">
+  <div class="topo-p2">GRM GROWTH - RELATÓRIO DE DESEMPENHO COMERCIAL<span>Período: 01/11/2026 a 30/11/2026</span></div>
+  <div class="corpo">
+    <table>
+      <tbody>
+        <tr><td>Depoimento morador<small>Campanha: Vendas | Casas</small></td><td>54</td><td>38</td><td>11</td><td>2</td><td>3,7%</td><td class="receita">R$ 162.000</td></tr>
+        <tr class="detalhe"><td colspan="7"><span class="pilula">FUNIL</span>54 Leads | 38 Atendimento | 11 Agendados (20,4%) | 2 Vendas (3,7%) | Ticket Médio: R$ 81.000</td></tr>
+        <tr><td>Tour de drone | Lote 450 m²<small>Campanha: Vendas | Lotes</small></td><td>36</td><td>23</td><td>6</td><td>1</td><td>2,8%</td><td class="receita">R$ 98.000</td></tr>
+        <tr class="detalhe"><td colspan="7"><span class="pilula">FUNIL</span>36 Leads | 23 Atendimento | 6 Agendados (16,7%) | 1 Venda (2,8%) | Ticket Médio: R$ 98.000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">05</span><div><h2>Desempenho Comercial por Vendedor &amp; Modelos de Kanban</h2><p>Distribuição de leads, atendimentos, agendamentos, vendas e faturamento individualizado por vendedor/equipe</p></div></div>
+      <table>
+        <thead><tr><th>VENDEDOR / EQUIPE</th><th>LEADS</th><th>ATENDIMENTO</th><th>AGENDADOS</th><th>VENDAS</th><th>CONV. %</th><th>RECEITA</th></tr></thead>
+        <tbody>
+          <tr><td>Ana P.</td><td>121</td><td>90</td><td>26</td><td>7</td><td>5,8%</td><td class="receita">R$ 592.000</td></tr>
+          <tr class="detalhe"><td colspan="7"><span class="pilula verde">VENDEDOR</span>Ticket Médio: R$ 84.571 | Taxa Agendamento: 21,5% | Part. VGV: 51,6%</td></tr>
+          <tr><td>Bruno S.</td><td>103</td><td>72</td><td>21</td><td>4</td><td>3,9%</td><td class="receita">R$ 314.000</td></tr>
+          <tr class="detalhe"><td colspan="7"><span class="pilula verde">VENDEDOR</span>Ticket Médio: R$ 78.500 | Taxa Agendamento: 20,4% | Part. VGV: 27,4%</td></tr>
+          <tr><td>Carla M.</td><td>78</td><td>52</td><td>14</td><td>3</td><td>3,8%</td><td class="receita">R$ 242.000</td></tr>
+          <tr class="detalhe"><td colspan="7"><span class="pilula verde">VENDEDOR</span>Ticket Médio: R$ 80.667 | Taxa Agendamento: 17,9% | Part. VGV: 21,1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">06</span><div><h2>Vendas Recorrentes &amp; Fidelização de Clientes (LTV)</h2><p>Indicadores de recompra, receita recorrente e retenção da carteira de clientes</p></div></div>
+      <div class="ltv">
+        <div><small>CLIENTES RECOMPRADORES</small><b>2 clientes fiéis</b></div>
+        <div><small>RECEITA RECORRENTE</small><b>R$ 170.000</b></div>
+        <div><small>TOTAL DE RECOMPRAS</small><b>2 recompras (Ticket: R$ 85.000)</b></div>
+      </div>
+    </div>
+
+    <div class="secao">
+      <div class="secao-topo"><span class="num">07</span><div><h2>Relação Analítica de Vendas Fechadas &amp; Histórico de Compras</h2><p>Histórico analítico de fechamentos com proteção de dados pessoais (foco em categorias, itens e faturamento)</p></div></div>
+      <table>
+        <thead><tr><th>CLIENTE / REGISTRO</th><th>CATEGORIA / PRODUTOS</th><th>ANÚNCIO / ORIGEM</th><th>DATA</th><th>VALOR</th></tr></thead>
+        <tbody>
+          <tr><td>M***<small>(79) *****-4821 | ID #a91f02</small></td><td>LOTE 300 M²</td><td>Vídeo da obra</td><td>28/11/2026</td><td class="receita">R$ 72.000</td></tr>
+          <tr><td>J***<small>(79) *****-1037 | ID #3c7d11</small></td><td>CASA PRONTA</td><td>Depoimento morador</td><td>26/11/2026</td><td class="receita">R$ 90.000</td></tr>
+          <tr><td>R***<small>(75) *****-6640 | ID #b20e94</small></td><td>LOTE 450 M²</td><td>Carrossel condições</td><td>24/11/2026</td><td class="receita">R$ 98.000</td></tr>
+          <tr><td>A***<small>(79) *****-2290 | ID #e14a6c</small></td><td>LOTE 300 M²</td><td>Vídeo da obra</td><td>21/11/2026</td><td class="receita">R$ 72.000</td></tr>
+          <tr><td>F***<small>(71) *****-8813 | ID #5f0b37</small></td><td>LOTE 450 M²</td><td>Tour de drone</td><td>17/11/2026</td><td class="receita">R$ 98.000</td></tr>
+          <tr><td>L***<small>(79) *****-3375 | ID #c86d20</small></td><td>LOTE 300 M²</td><td>Carrossel condições</td><td>12/11/2026</td><td class="receita">R$ 72.000</td></tr>
+        </tbody>
+      </table>
+      <p class="mais">E mais 8 vendas no período.</p>
+    </div>
+  </div>
+  <div class="rodape"><b>GRM GROWTH - Relatório Executivo de Resultados</b><span>Página 2 de 2</span></div>
+</section>
+</body>
+</html>
