@@ -77,6 +77,8 @@ window.GRM_CONFIG = {
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", C.clarityId);
+      // avisa o Clarity que o visitante aceitou os cookies
+      window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
     }
   };
   var salvo = null;
@@ -1002,6 +1004,8 @@ body.com-barra{padding-bottom:84px}
   var nomesGA = { InitiateCheckout: 'begin_checkout' };
   function evento(nome, dados, custom){
     if(typeof window.gtag === 'function') gtag('event', nomesGA[nome] || nome, dados || {});
+    // Clarity: marca a gravação com o evento, para filtrar quem clicou em comprar, girou a roleta etc.
+    if(typeof window.clarity === 'function') window.clarity('event', nomesGA[nome] || nome);
     if(typeof window.fbq !== 'function') return;
     if(custom) fbq('trackCustom', nome, dados || {});
     else fbq('track', nome, dados || {});
@@ -1166,6 +1170,7 @@ body.com-barra{padding-bottom:84px}
       var p = b.dataset.escolher;
       aplicarPerfil(p); gravar('grm_perfil', p);
       evento('PerfilSelecionado', { perfil: p }, true);
+      if(typeof window.clarity === 'function') window.clarity('set', 'perfil', p);
       if(estado.cupom) fecharModal(); else mostrarPasso('roleta');
     });
   });
