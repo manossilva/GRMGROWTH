@@ -13,23 +13,23 @@
 
 <!--
   ===== CONFIGURAÇÃO (edite só este bloco) =====
-  checkoutInicial: link do checkout Kiwify do plano com a oferta de lançamento
-  checkoutGestor:  link do checkout do plano Gestor
-  cupom:           código criado na Kiwify (desconto fixo de R$ 10)
-  paramCupom:      nome do parâmetro de cupom na URL da Kiwify (confirme na Kiwify)
-  pixelId:         ID do pixel da Meta (deixe vazio se o pixel já estiver instalado por outro meio)
+  Preços aqui são só o que a página MOSTRA. O valor cobrado é o que está configurado em cada link da Kiwify.
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutInicial: "https://pay.kiwify.com.br/SEU-LINK-INICIAL",
-  checkoutGestor:  "https://pay.kiwify.com.br/SEU-LINK-GESTOR",
-  cupom: "GROWTH10",
-  paramCupom: "coupon",
-  precoPrimeiroMes: 57,
-  descontoCupom: 10,
-  precoDepois: 97,
-  precoGestor: 197,
-  pixelId: "",
+  checkoutMensal: "https://pay.kiwify.com.br/nxtUFay",
+  checkoutAnual:  "https://pay.kiwify.com.br/THd3Ndd",
+  precoCheio: 197,        // mensal depois do lançamento
+  precoLancamento: 97,    // mensal liberado na roleta
+  precoPrimeiroMes: 47,   // 1º mês dos 100 primeiros (já é o valor do link mensal)
+  vagas: 100,
+  precoAnual: 497,
+  anualPorMes: "41,42",
+  parcelaAnual: "12x de R$ 51,40",
+  garantiaDias: 14,
+  pixelId: "",            // ID do pixel da Meta
+  ga4Id: "G-F27EWGK586",  // Google Analytics 4
+  clarityId: "",          // Microsoft Clarity
   // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
   // Deixe src vazio para mostrar o espaço reservado.
   videos: {
@@ -43,18 +43,44 @@ window.GRM_CONFIG = {
 };
 </script>
 
-<!-- Pixel da Meta (carrega só se pixelId estiver preenchido) -->
+<!-- LGPD: medição só roda completa depois do consentimento -->
 <script>
 (function(){
-  var id = window.GRM_CONFIG.pixelId;
-  if(!id) return;
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-  document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', id);
-  fbq('track', 'PageView');
+  var C = window.GRM_CONFIG;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  if(C.ga4Id){
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4Id;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', C.ga4Id);
+  }
+  var ligado = false;
+  window.grmConsentir = function(sim){
+    try{ localStorage.setItem('grm_consent', sim ? 'sim' : 'nao'); }catch(e){}
+    if(!sim || ligado) return;
+    ligado = true;
+    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    if(C.pixelId){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', C.pixelId);
+      fbq('track', 'PageView');
+    }
+    if(C.clarityId){
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", C.clarityId);
+    }
+  };
+  var salvo = null;
+  try{ salvo = localStorage.getItem('grm_consent'); }catch(e){}
+  if(salvo === 'sim') window.grmConsentir(true);
 })();
 </script>
 
@@ -202,7 +228,6 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .ganhos{list-style:none;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ganhos li{background:var(--cartao);border:1px solid var(--linha);border-left:3px solid var(--verde);border-radius:10px;padding:20px 22px;color:var(--texto-2)}
 .ganhos li b{color:var(--branco);font-weight:600}
-body[data-perfil="dono"] .planos{grid-template-columns:1fr;max-width:560px}
 
 /* títulos: só três H2 ganham cor própria */
 .h-destaque{color:var(--verde)}
@@ -292,6 +317,28 @@ body[data-perfil="dono"] .planos{grid-template-columns:1fr;max-width:560px}
 .carrossel-pontos i{width:8px;height:8px;border-radius:50%;background:#444;transition:background .2s ease,width .2s ease}
 .carrossel-pontos i.on{background:var(--verde);width:22px;border-radius:4px}
 @media (prefers-reduced-motion:reduce){.player.chamando .player-play,.player.chamando .player-play::after{animation:none}}
+
+/* popup de compra */
+.caixa-compra .compra-topo{font-size:.9rem;color:var(--verde);font-weight:600}
+.caixa-compra h2{margin-top:8px}
+.caixa-compra .preco-ganho small{display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2);margin-top:6px}
+.garantia-compra{display:flex;gap:14px;align-items:center;text-align:left;background:var(--cartao);border:1px solid var(--linha);border-radius:12px;padding:14px;margin:4px 0 22px}
+.garantia-compra b.selo-mini{flex:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--verde);display:grid;place-items:center;font-family:var(--display);font-weight:800;color:var(--verde);line-height:1;font-size:1.25rem}
+.garantia-compra b.selo-mini small{display:block;font-size:.6rem;font-weight:700}
+.garantia-compra p{font-size:.92rem;color:var(--texto-2)}
+.garantia-compra p strong{color:var(--branco)}
+.caixa-compra .btn{width:100%}
+.selo-sutil{background:transparent !important;color:#0F8A47 !important;border:1.5px solid #0F8A47}
+
+/* aviso de cookies (LGPD) */
+.cookies{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:16px;z-index:90;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.cookies.visivel{display:block}
+.cookies p{font-size:.88rem;color:var(--texto-2)}
+.cookies p a{color:var(--branco)}
+.cookies-botoes{display:flex;gap:10px;margin-top:12px}
+.cookies-botoes .btn{flex:1;padding:12px 16px;font-size:.92rem;width:auto}
+footer .links-legais{display:flex;gap:16px;flex-wrap:wrap}
+footer .links-legais a,footer .links-legais button{color:var(--texto-2);font:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;padding:0}
 
 /* lupa nos prints do Gerenciador */
 .comparativo.sem-borda{margin-top:0;border-top:0;padding-top:0}
@@ -510,7 +557,7 @@ body.com-barra{padding-bottom:84px}
       <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
       <div class="proxima">
         <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona</span></a>
-        <p class="cta-nota">Primeiro mês a partir de R$ 47, com garantia de 7 dias.</p>
+        <p class="cta-nota">Garantia de 14 dias: 100% do dinheiro de volta, sem perguntas.</p>
       </div>
     </div>
   </div>
@@ -724,18 +771,18 @@ body.com-barra{padding-bottom:84px}
 
 <section class="oferta-clara" id="oferta">
   <div class="wrap">
-    <h2 class="texto h-destaque">Comece pelo primeiro mês com preço de lançamento</h2>
+    <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
     <div class="planos">
       <div class="plano destaque">
         <span class="selo">Lançamento</span>
-        <h3>Plano Inicial</h3>
-        <p class="limite">1 conta, até 1 mil leads por mês</p>
+        <h3>Plano mensal</h3>
+        <p class="limite">Tudo liberado. Cancele quando quiser.</p>
         <div class="preco">
-          <span class="de" data-preco-de hidden>R$ 57</span>
-          <span class="valor" data-preco-valor>R$ 57<small> no 1º mês</small></span>
+          <span class="de" data-preco-de hidden>R$ 197</span>
+          <span class="valor" data-preco-valor>R$ 197<small> /mês</small></span>
         </div>
-        <p class="preco-depois" data-preco-depois>Depois, R$ 97 por mês. Cancele quando quiser.</p>
-        <div class="cupom-status" data-cupom-status>Gire a roleta e concorra a <b>R$ 10 de desconto</b> no primeiro mês.</div>
+        <p class="preco-depois" data-preco-depois>Preço depois do lançamento.</p>
+        <div class="cupom-status" data-cupom-status>Gire a roleta e ganhe <b>R$ 100 de desconto</b> por mês.</div>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
           <li>CRM com colunas ligadas a eventos</li>
@@ -743,20 +790,21 @@ body.com-barra{padding-bottom:84px}
           <li>Funil de entrada que marca o anúncio de origem</li>
           <li>Suporte e call individual de configuração</li>
         </ul>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="inicial">Quero meu primeiro mês</a>
-        <p class="escassez">Condição válida para os 10 primeiros assinantes.</p>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="mensal">Quero o plano mensal</a>
+        <p class="escassez">Condição de lançamento para os 100 primeiros assinantes.</p>
       </div>
-      <div class="plano so-gestor">
-        <h3>Plano Gestor</h3>
-        <p class="limite">Até 3 contas, até 10 mil leads por mês</p>
-        <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
-        <p class="preco-depois">Para quem gerencia mais de um cliente.</p>
+      <div class="plano">
+        <span class="selo selo-sutil">Maior economia</span>
+        <h3>Plano anual</h3>
+        <p class="limite">12 meses, pagando uma vez só.</p>
+        <div class="preco"><span class="valor">R$ 497<small> /ano</small></span></div>
+        <p class="preco-depois">À vista sai a R$ 41,42 por mês. Ou 12x de R$ 51,40 no cartão.</p>
         <ul>
-          <li>Tudo do plano Inicial</li>
-          <li>Até 3 contas de anúncio</li>
-          <li>Relatório de ROI por cliente</li>
+          <li>Tudo do plano mensal</li>
+          <li>12 meses de acesso</li>
+          <li>12 meses no plano mensal somam R$ 1.114</li>
         </ul>
-        <a href="#" class="btn btn-secundario" data-checkout="gestor">Quero o plano Gestor</a>
+        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o plano anual</a>
       </div>
     </div>
   </div>
@@ -765,10 +813,10 @@ body.com-barra{padding-bottom:84px}
 <section class="faixa-escura" id="garantia">
   <div class="wrap">
     <div class="garantia">
-      <div class="selo7" data-selo role="img" aria-label="Garantia de 7 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>7</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
+      <div class="selo7" data-selo role="img" aria-label="Garantia de 14 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>14</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
       <div>
         <h2 class="h-destaque">Teste sem risco</h2>
-        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 7 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
+        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 14 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
       </div>
     </div>
     <div class="proxima">
@@ -788,7 +836,8 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o cupom da roleta?</summary><p>É uma ação de lançamento: todos os participantes recebem o cupom de R$ 10, que baixa o primeiro mês do plano Inicial de R$ 57 para R$ 47. O cupom é aplicado automaticamente quando você clica para assinar.</p></details>
+      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês, e o plano mensal sai de R$ 197 por R$ 97. Os 100 primeiros assinantes ainda pagam R$ 47 no primeiro mês.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 14 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
       <a href="#final" class="btn btn-primario">Estou pronto para começar</a>
@@ -801,7 +850,7 @@ body.com-barra{padding-bottom:84px}
     <h2 class="so-gestor">Anuncie para quem compra. E prove isso ao seu cliente.</h2>
     <h2 class="so-dono">Anuncie para quem compra, não para quem clica.</h2>
     <p class="lead">Conecte o pixel. Arraste o card. A Meta aprende.</p>
-    <a href="#" class="btn" data-checkout="inicial">Quero meu primeiro mês</a>
+    <a href="#" class="btn" data-checkout="mensal">Quero começar agora</a>
   </div>
 </section>
 
@@ -811,13 +860,23 @@ body.com-barra{padding-bottom:84px}
   <div class="wrap">
     <img src="logo.png" alt="GRM Growth">
     <span>© 2026 GRM Growth, um produto da Engajamentes.<span class="empresa">CNPJ 49.152.749/0001-43</span></span>
+    <span class="links-legais"><a href="privacidade.html">Política de privacidade</a><button type="button" data-abrir-cookies>Preferências de cookies</button></span>
   </div>
 </footer>
 
+<!-- AVISO DE COOKIES (LGPD) -->
+<div class="cookies" data-cookies role="dialog" aria-label="Aviso de cookies">
+  <p>Usamos cookies para medir nossos anúncios e melhorar esta página. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</p>
+  <div class="cookies-botoes">
+    <button type="button" class="btn btn-primario" data-cookies-sim>Aceitar</button>
+    <button type="button" class="btn btn-secundario" data-cookies-nao>Recusar</button>
+  </div>
+</div>
+
 <!-- BARRA FIXA -->
-<div class="barra" data-barra role="region" aria-label="Seu cupom">
+<div class="barra" data-barra role="region" aria-label="Seu desconto">
   <div class="wrap">
-    <p data-barra-texto>Cupom <b>GROWTH10</b> ativo: primeiro mês por <b>R$ 47</b></p>
+    <p data-barra-texto>Desconto ativo: plano mensal por <b>R$ 97</b></p>
     <a href="#oferta" class="btn btn-primario" data-barra-btn>Ver oferta</a>
   </div>
 </div>
@@ -839,31 +898,47 @@ body.com-barra{padding-bottom:84px}
 
     <div class="passo-modal" data-passo="roleta">
       <h2>Gire a roleta de lançamento</h2>
-      <p class="sub">Tem R$ 10 de desconto no primeiro mês do GRM Growth esperando por você.</p>
+      <p class="sub">Tem R$ 100 de desconto por mês no GRM Growth esperando por você.</p>
       <div class="roda-area">
         <div class="ponteiro" aria-hidden="true"></div>
         <svg viewBox="0 0 200 200" aria-hidden="true"><g id="roda"></g></svg>
         <div class="miolo">GRM</div>
       </div>
       <button class="btn btn-primario" type="button" data-girar style="margin-top:24px">Girar a roleta</button>
-      <p class="aviso-roleta">Ação de lançamento: todos os participantes recebem o cupom de R$ 10.</p>
+      <p class="aviso-roleta">Ação de lançamento: todos os participantes recebem o desconto de R$ 100.</p>
     </div>
 
     <div class="passo-modal ganhou" data-passo="ganhou">
-      <h2>Você ganhou <em>R$ 10 de desconto</em></h2>
-      <p class="sub">Seu primeiro mês do plano Inicial sai por:</p>
-      <div class="preco-ganho"><s data-g-de>R$ 57</s><b data-g-por>R$ 47</b></div>
-      <div class="codigo" data-g-codigo>GROWTH10</div>
+      <h2>Você ganhou <em>R$ 100 de desconto</em></h2>
+      <p class="sub">Seu plano mensal sai por:</p>
+      <div class="preco-ganho"><s data-g-de>R$ 197</s><b data-g-por>R$ 97</b><small style="display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2)">por mês</small></div>
       <div><button class="btn btn-primario" type="button" data-ir-video>Assistir à apresentação</button></div>
-      <p class="aviso-roleta">O cupom fica salvo nesta página e vai aplicado quando você clicar para assinar. Condição para os 10 primeiros.</p>
+      <p class="aviso-roleta">O desconto fica salvo nesta página. Ação de lançamento: todos os participantes recebem.</p>
     </div>
+  </div>
+</div>
+
+<!-- POPUP DE COMPRA -->
+<div class="modal" data-modal-compra role="dialog" aria-modal="true" aria-labelledby="compra-titulo">
+  <div class="caixa caixa-compra">
+    <button class="fechar" type="button" aria-label="Fechar" data-fechar-compra>×</button>
+    <img class="logo-modal" src="logo.png" alt="GRM Growth">
+    <p class="compra-topo" data-compra-topo>Você está entre os 100 primeiros</p>
+    <h2 id="compra-titulo" data-compra-titulo>Desconto extra liberado</h2>
+    <p class="sub" data-compra-sub>Seu primeiro mês sai por:</p>
+    <div class="preco-ganho"><s data-compra-de>R$ 97</s><b data-compra-por>R$ 47</b><small data-compra-depois>no 1º mês, depois R$ 97 por mês</small></div>
+    <div class="garantia-compra">
+      <b class="selo-mini">14<small>DIAS</small></b>
+      <p><strong>14 dias de garantia.</strong> Se não gostar, devolvemos 100% do valor, sem perguntas.</p>
+    </div>
+    <a href="#" class="btn btn-primario btn-compra" data-ir-pagamento>Ir para o pagamento</a>
+    <p class="aviso-roleta">Pagamento seguro pela Kiwify.</p>
   </div>
 </div>
 
 <script>
 (function(){
   var C = window.GRM_CONFIG;
-  var precoCupom = C.precoPrimeiroMes - C.descontoCupom;
   var estado = { perfil:null, cupom:false };
   var reduzMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -871,6 +946,7 @@ body.com-barra{padding-bottom:84px}
   function gravar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
   function evento(nome, dados, custom){
+    if(typeof window.gtag === 'function') gtag('event', nome, dados || {});
     if(typeof window.fbq !== 'function') return;
     if(custom) fbq('trackCustom', nome, dados || {});
     else fbq('track', nome, dados || {});
@@ -887,49 +963,81 @@ body.com-barra{padding-bottom:84px}
 
   // ---------- preços ----------
   function aplicarPrecos(){
-    var de = $('[data-preco-de]'), valor = $('[data-preco-valor]'), status = $('[data-cupom-status]');
-    $('[data-preco-depois]').textContent = 'Depois, ' + reais(C.precoDepois) + ' por mês. Cancele quando quiser.';
-    $('[data-g-de]').textContent = reais(C.precoPrimeiroMes);
-    $('[data-g-por]').textContent = reais(precoCupom);
-    $('[data-g-codigo]').textContent = C.cupom;
+    var de = $('[data-preco-de]'), valor = $('[data-preco-valor]'), status = $('[data-cupom-status]'), depois = $('[data-preco-depois]');
     var barraBtn = $('[data-barra-btn]');
+    $('[data-g-de]').textContent = reais(C.precoCheio);
+    $('[data-g-por]').textContent = reais(C.precoLancamento);
+    var desconto = C.precoCheio - C.precoLancamento;
     if(estado.cupom){
-      de.hidden = false; de.textContent = reais(C.precoPrimeiroMes);
-      valor.innerHTML = reais(precoCupom) + '<small> no 1º mês</small>';
-      status.innerHTML = 'Cupom <b>' + C.cupom + '</b> aplicado: você economiza ' + reais(C.descontoCupom) + '.';
-      $('[data-barra-texto]').innerHTML = 'Cupom <b>' + C.cupom + '</b> ativo: primeiro mês por <b>' + reais(precoCupom) + '</b>';
+      de.hidden = false; de.textContent = reais(C.precoCheio);
+      valor.innerHTML = reais(C.precoLancamento) + '<small> /mês</small>';
+      depois.textContent = 'Preço de lançamento, liberado na roleta.';
+      status.innerHTML = 'Desconto de <b>' + reais(desconto) + ' por mês</b> ativo.';
+      $('[data-barra-texto]').innerHTML = 'Desconto ativo: plano mensal por <b>' + reais(C.precoLancamento) + '</b>';
       barraBtn.textContent = 'Ver oferta';
       barraBtn.onclick = null;
     } else {
       de.hidden = true;
-      valor.innerHTML = reais(C.precoPrimeiroMes) + '<small> no 1º mês</small>';
-      $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(C.descontoCupom) + ' de desconto</b>';
+      valor.innerHTML = reais(C.precoCheio) + '<small> /mês</small>';
+      depois.textContent = 'Preço depois do lançamento.';
+      status.innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b> por mês.';
+      $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b>';
       barraBtn.textContent = 'Girar a roleta';
       barraBtn.onclick = function(e){ e.preventDefault(); abrirModal(estado.perfil ? 'roleta' : 'perfil'); };
     }
   }
 
-  // ---------- checkout (só nos botões da oferta): leva cupom + UTMs ----------
+  // ---------- checkout: popup dos 100 primeiros + garantia, depois Kiwify com UTMs ----------
   function urlCheckout(tipo){
-    var base = tipo === 'gestor' ? C.checkoutGestor : C.checkoutInicial;
+    var base = tipo === 'anual' ? C.checkoutAnual : C.checkoutMensal;
     var url;
     try{ url = new URL(base); }catch(e){ return base; }
     var atual = new URLSearchParams(location.search);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'].forEach(function(k){
       if(atual.get(k)) url.searchParams.set(k, atual.get(k));
     });
-    if(tipo !== 'gestor' && estado.cupom) url.searchParams.set(C.paramCupom, C.cupom);
     return url.toString();
   }
+  var modalCompra = $('[data-modal-compra]'), tipoCompra = 'mensal';
+  function abrirCompra(tipo){
+    tipoCompra = tipo;
+    var anual = tipo === 'anual';
+    $('[data-compra-topo]').textContent = anual ? 'Plano anual' : 'Você está entre os ' + C.vagas + ' primeiros';
+    $('[data-compra-titulo]').textContent = anual ? '12 meses de GRM Growth' : 'Desconto extra liberado';
+    $('[data-compra-sub]').textContent = anual ? 'À vista, sai a R$ ' + C.anualPorMes + ' por mês. Ou ' + C.parcelaAnual + ' no cartão.' : 'Seu primeiro mês sai por:';
+    $('[data-compra-de]').textContent = anual ? '' : reais(C.precoLancamento);
+    $('[data-compra-por]').textContent = anual ? reais(C.precoAnual) : reais(C.precoPrimeiroMes);
+    $('[data-compra-depois]').textContent = anual ? 'por ano' : 'no 1º mês, depois ' + reais(C.precoLancamento) + ' por mês';
+    modalCompra.classList.add('aberto');
+    setTimeout(function(){ $('[data-ir-pagamento]').focus(); }, 30);
+    evento(anual ? 'PopupAnual' : 'PopupCemPrimeiros', { plano: tipo }, true);
+  }
+  function fecharCompra(){ modalCompra.classList.remove('aberto'); }
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-checkout]');
     if(!a) return;
     e.preventDefault();
-    var tipo = a.dataset.checkout;
-    var valor = tipo === 'gestor' ? C.precoGestor : (estado.cupom ? precoCupom : C.precoPrimeiroMes);
-    evento('InitiateCheckout', { value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipo });
-    location.href = urlCheckout(tipo);
+    abrirCompra(a.dataset.checkout);
   });
+  $('[data-ir-pagamento]').addEventListener('click', function(e){
+    e.preventDefault();
+    var valor = tipoCompra === 'anual' ? C.precoAnual : C.precoPrimeiroMes;
+    evento('InitiateCheckout', { value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipoCompra });
+    var destino = urlCheckout(tipoCompra);
+    setTimeout(function(){ location.href = destino; }, 150);
+  });
+  $('[data-fechar-compra]').addEventListener('click', fecharCompra);
+  modalCompra.addEventListener('click', function(e){ if(e.target === modalCompra) fecharCompra(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') fecharCompra(); });
+
+  // ---------- aviso de cookies ----------
+  var avisoCookies = $('[data-cookies]');
+  var escolhaCookies = null;
+  try{ escolhaCookies = localStorage.getItem('grm_consent'); }catch(e){}
+  if(!escolhaCookies) avisoCookies.classList.add('visivel');
+  $('[data-cookies-sim]').addEventListener('click', function(){ window.grmConsentir(true); avisoCookies.classList.remove('visivel'); });
+  $('[data-cookies-nao]').addEventListener('click', function(){ window.grmConsentir(false); avisoCookies.classList.remove('visivel'); });
+  $('[data-abrir-cookies]').addEventListener('click', function(){ avisoCookies.classList.add('visivel'); });
 
   // ---------- modal ----------
   var modal = $('[data-modal]');
@@ -968,10 +1076,10 @@ body.com-barra{padding-bottom:84px}
   // ---------- roleta ----------
   // 2 fatias de "R$ 10 OFF" e 4 de "Não foi dessa vez". A seta sempre para numa fatia de R$ 10 (índice 0 ou 3).
   var fatias = [
-    { t:['R$ 10', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
+    { t:['R$ 100', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
     { t:['Não foi', 'dessa vez'], cor:'#222222', txt:'#E7E5E6' },
     { t:['Não foi', 'dessa vez'], cor:'#E7E5E6', txt:'#141414' },
-    { t:['R$ 10', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
+    { t:['R$ 100', 'OFF'], cor:'#3AE17F', txt:'#0E0E0E', premio:true },
     { t:['Não foi', 'dessa vez'], cor:'#222222', txt:'#E7E5E6' },
     { t:['Não foi', 'dessa vez'], cor:'#E7E5E6', txt:'#141414' }
   ];
@@ -1024,7 +1132,7 @@ body.com-barra{padding-bottom:84px}
     setTimeout(function(){
       estado.cupom = true; gravar('grm_cupom', '1');
       aplicarPrecos();
-      evento('CupomGanho', { cupom: C.cupom, perfil: estado.perfil }, true);
+      evento('DescontoRoleta', { desconto: C.precoCheio - C.precoLancamento, perfil: estado.perfil }, true);
       mostrarPasso('ganhou');
     }, duracao);
   });
@@ -1147,7 +1255,27 @@ body.com-barra{padding-bottom:84px}
     bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; });
     v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
     v.addEventListener('pause', function(){ el.classList.remove('tocando'); bPausa.innerHTML = ICONES.play; });
-    v.addEventListener('timeupdate', function(){ if(v.duration) barra.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    var nomeVideo = el.dataset.player || (cfg && cfg.nome ? 'depoimento ' + cfg.nome : 'depoimento');
+    var marcos = [10,20,25,30,40,50,60,70,75,80,90,100], enviados = {}, maxSeg = 0;
+    function parou(){
+      if(!maxSeg || typeof window.gtag !== 'function') return;
+      gtag('event', 'video_parou', { video: nomeVideo, segundo: Math.round(maxSeg), percentual: v.duration ? Math.round(maxSeg / v.duration * 100) : 0, transport_type: 'beacon' });
+    }
+    v.addEventListener('timeupdate', function(){
+      if(!v.duration) return;
+      barra.style.width = (v.currentTime / v.duration * 100) + '%';
+      if(v.currentTime > maxSeg) maxSeg = v.currentTime;
+      var pct = v.currentTime / v.duration * 100;
+      marcos.forEach(function(m){
+        if(pct >= m - 0.5 && !enviados[m]){
+          enviados[m] = true;
+          if(typeof window.gtag === 'function') gtag('event', 'video_progresso', { video: nomeVideo, percentual: m, segundo: Math.round(v.currentTime) });
+          if([25,50,75,100].indexOf(m) >= 0 && typeof window.fbq === 'function') fbq('trackCustom', 'VideoProgresso', { video: nomeVideo, percentual: m });
+        }
+      });
+    });
+    v.addEventListener('pause', parou);
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden' && !v.paused) parou(); });
     players.push(v);
   }
   var videosCfg = C.videos || {};
@@ -1242,7 +1370,7 @@ body.com-barra{padding-bottom:84px}
     var trilho = document.createElementNS(svgNS, 'circle');
     trilho.setAttribute('cx', 80); trilho.setAttribute('cy', 80); trilho.setAttribute('r', 58); trilho.setAttribute('class', 'trilho');
     svg.appendChild(trilho);
-    var segs = [], R = 70, n = 7, vao = 9;
+    var segs = [], R = 70, n = C.garantiaDias || 14, vao = 7;
     function pt(a){ var rad = (a - 90) * Math.PI / 180; return (80 + R * Math.cos(rad)).toFixed(2) + ' ' + (80 + R * Math.sin(rad)).toFixed(2); }
     for(var i = 0; i < n; i++){
       var a0 = i * 360 / n + vao/2, a1 = (i + 1) * 360 / n - vao/2;
@@ -1251,7 +1379,7 @@ body.com-barra{padding-bottom:84px}
       path.setAttribute('class', 'seg');
       svg.appendChild(path); segs.push(path);
     }
-    function final(){ segs.forEach(function(sg){ sg.classList.add('on'); }); num.textContent = '7'; selo.classList.add('completo'); }
+    function final(){ segs.forEach(function(sg){ sg.classList.add('on'); }); num.textContent = String(n); selo.classList.add('completo'); }
     if(reduzMovimento || !('IntersectionObserver' in window)){ final(); return; }
     num.textContent = '0';
     var obs = new IntersectionObserver(function(itens){
@@ -1261,7 +1389,7 @@ body.com-barra{padding-bottom:84px}
         setTimeout(function(){
           sg.classList.add('on'); num.textContent = String(k + 1);
           if(k === n - 1) setTimeout(function(){ selo.classList.add('completo'); }, 250);
-        }, 300 + k * 260);
+        }, 300 + k * 150);
       });
     }, { threshold: 0.6 });
     obs.observe(selo);
@@ -1273,6 +1401,18 @@ body.com-barra{padding-bottom:84px}
     if(!oferta || !barra || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(function(it){ barra.classList.toggle('oculta', it[0].isIntersecting); }, { threshold: 0.15 }).observe(oferta);
   })();
+
+  // ---------- seções vistas ----------
+  if('IntersectionObserver' in window){
+    var vistas = {};
+    var obsSecoes = new IntersectionObserver(function(itens){
+      itens.forEach(function(it){
+        var id = it.target.id;
+        if(it.isIntersecting && !vistas[id]){ vistas[id] = true; if(typeof window.gtag === 'function') gtag('event', 'secao_vista', { secao: id }); }
+      });
+    }, { threshold: 0.35 });
+    $$('main section[id]').forEach(function(sec){ obsSecoes.observe(sec); });
+  }
 
   // ---------- início ----------
   // abrir a página com #reset no fim do link apaga perfil e cupom salvos (para testar de novo)
