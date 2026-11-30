@@ -26,7 +26,8 @@ window.GRM_CONFIG = {
   precoAnual: 497,
   anualPorMes: "41,42",
   parcelaAnual: "12x de R$ 51,40",
-  garantiaDias: 14,
+  garantiaPagina: 7,     // garantia mostrada na página
+  garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
   pixelId: "2687470005057757", // ID do pixel da Meta
   ga4Id: "G-F27EWGK586",  // Google Analytics 4
   clarityId: "zlijw3ik1v", // Microsoft Clarity
@@ -616,7 +617,7 @@ body.com-barra{padding-bottom:84px}
       <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
       <div class="proxima">
         <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona</span></a>
-        <p class="cta-nota">Garantia de 14 dias: 100% do dinheiro de volta, sem perguntas.</p>
+        <p class="cta-nota">Garantia de 7 dias: 100% do dinheiro de volta, sem perguntas.</p>
       </div>
     </div>
   </div>
@@ -873,10 +874,10 @@ body.com-barra{padding-bottom:84px}
 <section class="faixa-escura" id="garantia">
   <div class="wrap">
     <div class="garantia">
-      <div class="selo7" data-selo role="img" aria-label="Garantia de 14 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>14</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
+      <div class="selo7" data-selo role="img" aria-label="Garantia de 7 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>7</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
       <div>
         <h2 class="h-destaque">Teste sem risco</h2>
-        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 14 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
+        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 7 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
       </div>
     </div>
     <div class="proxima">
@@ -897,7 +898,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
       <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês, e o plano mensal sai de R$ 197 por R$ 97. Os 100 primeiros assinantes ainda pagam R$ 47 no primeiro mês.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 14 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
       <a href="#final" class="btn btn-primario">Estou pronto para começar</a>
@@ -994,7 +995,7 @@ body.com-barra{padding-bottom:84px}
         <span class="anel-centro"><b data-anel-num>14</b><small>dias</small></span>
         <i class="anel-check"></i>
       </div>
-      <p><strong>14 dias de garantia.</strong> Testou e não gostou? Devolvemos 100% do valor, sem perguntas.</p>
+      <p><strong>Garantia dobrada: 14 dias.</strong> Na página eram 7. Testou e não gostou? Devolvemos 100% do valor, sem perguntas.</p>
     </div>
     <a href="#" class="btn btn-primario btn-compra" data-ir-pagamento>Ir para o pagamento</a>
     <p class="compra-seguro">Pagamento seguro pela Kiwify, no Pix ou no cartão.</p>
@@ -1082,12 +1083,13 @@ body.com-barra{padding-bottom:84px}
     if(reduzMovimento){ anel.classList.add('pronto'); num.textContent = total; return; }
     void anel.offsetWidth;
     anel.classList.add('anima');
-    num.textContent = '0';
+    var de = C.garantiaPagina || 0;
+    num.textContent = String(de);
     var inicio = null;
     function passo(t){
       if(!inicio) inicio = t;
       var p = Math.min(1, Math.max(0, (t - inicio - 350) / 1200));
-      num.textContent = Math.round(p * total);
+      num.textContent = Math.round(de + p * (total - de));
       if(p < 1) requestAnimationFrame(passo); else anel.classList.add('pronto');
     }
     requestAnimationFrame(passo);
@@ -1487,7 +1489,7 @@ body.com-barra{padding-bottom:84px}
     var trilho = document.createElementNS(svgNS, 'circle');
     trilho.setAttribute('cx', 80); trilho.setAttribute('cy', 80); trilho.setAttribute('r', 58); trilho.setAttribute('class', 'trilho');
     svg.appendChild(trilho);
-    var segs = [], R = 70, n = C.garantiaDias || 14, vao = 7;
+    var segs = [], R = 70, n = C.garantiaPagina || 7, vao = 9;
     function pt(a){ var rad = (a - 90) * Math.PI / 180; return (80 + R * Math.cos(rad)).toFixed(2) + ' ' + (80 + R * Math.sin(rad)).toFixed(2); }
     for(var i = 0; i < n; i++){
       var a0 = i * 360 / n + vao/2, a1 = (i + 1) * 360 / n - vao/2;
