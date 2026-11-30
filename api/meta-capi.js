@@ -5,7 +5,7 @@
 const PIXEL_ID = process.env.META_PIXEL_ID || '2687470005057757';
 const VERSAO = process.env.META_API_VERSION || 'v26.0';
 const PERMITIDOS = ['PageView', 'ViewContent', 'InitiateCheckout', 'PerfilSelecionado', 'DescontoRoleta',
-  'VideoPlay', 'VideoProgresso', 'PopupCemPrimeiros', 'PopupAnual'];
+  'VideoPlay', 'VideoProgresso', 'PopupCemPrimeiros', 'PopupPro', 'PopupAnual'];
 
 function lerCookie(cabecalho, nome) {
   const m = (cabecalho || '').match(new RegExp('(?:^|;\\s*)' + nome + '=([^;]+)'));
