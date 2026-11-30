@@ -55,7 +55,8 @@ window.GRM_CONFIG = {
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4Id;
     document.head.appendChild(s);
     gtag('js', new Date());
-    gtag('config', C.ga4Id);
+    // linker: leva o mesmo visitante (e a origem do anúncio) até o checkout da Kiwify
+    gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
   }
   var ligado = false;
   window.grmConsentir = function(sim){
@@ -997,8 +998,10 @@ body.com-barra{padding-bottom:84px}
   function ler(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function gravar(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 
+  // Nomes da Meta -> nomes padrão do GA4 (o funil do GA4 usa os nomes padrão)
+  var nomesGA = { InitiateCheckout: 'begin_checkout' };
   function evento(nome, dados, custom){
-    if(typeof window.gtag === 'function') gtag('event', nome, dados || {});
+    if(typeof window.gtag === 'function') gtag('event', nomesGA[nome] || nome, dados || {});
     if(typeof window.fbq !== 'function') return;
     if(custom) fbq('trackCustom', nome, dados || {});
     else fbq('track', nome, dados || {});
@@ -1101,6 +1104,8 @@ body.com-barra{padding-bottom:84px}
       recibo.appendChild(linhaRecibo('Bônus ' + C.vagas + ' primeiros', '1º mês por ' + reais(C.precoPrimeiroMes), 'ganho'));
       recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.precoPrimeiroMes), '', 'depois ' + reais(C.precoLancamento) + ' por mês, cancele quando quiser', true));
     }
+    // link real para a Kiwify: o GA4 acrescenta o parâmetro _gl no toque/clique (linker)
+    $('[data-ir-pagamento]').href = urlCheckout(tipo);
     modalCompra.classList.remove('aberto'); void modalCompra.offsetWidth;
     modalCompra.classList.add('aberto');
     animarAnel();
@@ -1117,8 +1122,12 @@ body.com-barra{padding-bottom:84px}
   $('[data-ir-pagamento]').addEventListener('click', function(e){
     e.preventDefault();
     var valor = tipoCompra === 'anual' ? C.precoAnual : C.precoPrimeiroMes;
-    evento('InitiateCheckout', { value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipoCompra });
-    var destino = urlCheckout(tipoCompra);
+    evento('InitiateCheckout', {
+      value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipoCompra,
+      items: [{ item_id: 'grm-growth-' + tipoCompra, item_name: 'GRM Growth ' + tipoCompra, price: valor, quantity: 1 }]
+    });
+    // this.href já vem com o _gl do GA4 (decorado no mousedown/toque); se não vier, monta de novo
+    var destino = (this.href && this.href.indexOf('kiwify') > -1) ? this.href : urlCheckout(tipoCompra);
     setTimeout(function(){ location.href = destino; }, 150);
   });
   $('[data-fechar-compra]').addEventListener('click', fecharCompra);
