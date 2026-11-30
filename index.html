@@ -39,11 +39,10 @@ window.GRM_CONFIG = {
   // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
   // Deixe src vazio para mostrar o espaço reservado.
   videos: {
-    apresentacao: { src: "", poster: "" },
+    apresentacao: { src: "video/vsl.mp4", poster: "video/vsl.webp" },
     depoimentos: [
-      { src: "", poster: "", nome: "Cliente 1", negocio: "Imobiliária" },
-      { src: "", poster: "", nome: "Cliente 2", negocio: "Construtora" },
-      { src: "", poster: "", nome: "Cliente 3", negocio: "Loteamento" }
+      { src: "video/depo-matheus.mp4", poster: "video/depo-matheus.webp", nome: "Matheus", negocio: "Construtora Virtus" },
+      { src: "video/depo-danillo.mp4", poster: "video/depo-danillo.webp", nome: "Danillo", negocio: "Trat Fisioterapia" }
     ]
   }
 };
@@ -329,6 +328,7 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .depo figcaption{margin-top:12px}
 .depo figcaption b{display:block;font-family:var(--display);font-weight:700}
 .depo figcaption span{font-size:.9rem;color:var(--texto-2)}
+.carrossel-nav[hidden]{display:none}
 .carrossel-nav{margin-top:20px;display:flex;align-items:center;gap:14px}
 .carrossel-seta{width:44px;height:44px;border-radius:50%;border:1px solid #444;background:transparent;color:var(--branco);cursor:pointer;display:grid;place-items:center}
 .carrossel-seta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2}
@@ -1354,7 +1354,13 @@ body.com-barra{padding-bottom:84px}
     o.start(t0); o.stop(t0 + duracao + 0.02);
   }
   function clique(){ tom(1400, 0, 0.045, 0.35, 'square'); }
-  function somPremio(){ tom(784, 0, 0.35, 0.4); tom(988, 0.09, 0.35, 0.4); tom(1319, 0.18, 0.5, 0.35); }
+  function somPremio(){
+    // vinheta de prêmio: arpejo subindo, acorde final e brilho
+    [523, 659, 784, 1047].forEach(function(f, i){ tom(f, i * 0.08, 0.22, 0.45); });
+    [1047, 1319, 1568].forEach(function(f){ tom(f, 0.34, 0.9, 0.32); });
+    tom(523, 0.34, 0.9, 0.3, 'sine');
+    [2093, 2637, 3136, 2637, 3136, 4186].forEach(function(f, i){ tom(f, 0.42 + i * 0.06, 0.18, 0.12, 'sine'); });
+  }
   function anguloAtual(){
     var m = getComputedStyle(g).transform;
     if(!m || m === 'none') return 0;
@@ -1574,6 +1580,14 @@ body.com-barra{padding-bottom:84px}
     $('[data-proximo]').addEventListener('click', function(){ ir(atual() + 1); });
     trilho.addEventListener('keydown', function(e){ if(e.key === 'ArrowRight'){ e.preventDefault(); ir(atual() + 1); } if(e.key === 'ArrowLeft'){ e.preventDefault(); ir(atual() - 1); } });
     trilho.addEventListener('scroll', function(){ window.requestAnimationFrame(marcar); }, { passive: true });
+    var nav = $('.carrossel-nav');
+    function ajustar(){
+      trilho.classList.remove('cabe');
+      var cabe = trilho.scrollWidth <= trilho.clientWidth + 2;
+      trilho.classList.toggle('cabe', cabe);
+      if(nav) nav.hidden = cabe;
+    }
+    window.addEventListener('resize', ajustar); ajustar();
     marcar();
   })();
 
