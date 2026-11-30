@@ -17,12 +17,12 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutEssencial: "",  // 1 conta: R$ 47 no 1º mês e R$ 59,90 depois. Cole o link aqui; vazio = plano escondido
-  checkoutPro: "https://pay.kiwify.com.br/akeLZQ0",    // 3 contas, R$ 97/mês
-  checkoutAnual: "https://pay.kiwify.com.br/L25qSKV",  // 3 contas, R$ 958/ano
-  essencialCheio: 97,        // Essencial: preço mostrado na página
-  essencialPrimeiroMes: 47,  // Essencial: 1º mês dos 100 primeiros
-  essencialDepois: "59,90",  // Essencial: a partir do 2º mês
+  checkoutEssencial: "https://pay.kiwify.com.br/vrCCmCQ",  // Plano Basic: 1 conta, R$ 47,90/mês
+  checkoutPro: "https://pay.kiwify.com.br/xd9rASS",    // 3 contas, R$ 97/mês
+  checkoutAnual: "https://pay.kiwify.com.br/KDaf97Z",  // 3 contas, R$ 958/ano
+  essencialCheio: "59,90",      // Basic: preço mostrado na página
+  essencialLancamento: "47,90", // Basic: preço de lançamento, revelado no clique
+  essencialValor: 47.90,        // Basic: valor numérico para Meta/GA4
   precoCheio: 197,           // Pro depois do lançamento
   precoLancamento: 97,       // Pro liberado na roleta
   vagas: 100,
@@ -581,6 +581,7 @@ body.com-barra{padding-bottom:84px}
   .dentro-grande{gap:18px}
   .numeros-autor{grid-template-columns:1fr;gap:16px}
   .planos.planos-3,.planos.planos-3.sem-essencial{grid-template-columns:1fr}
+  .planos-3 .plano.destaque{order:-1}
   .planos-3 .destaque{order:-1}
   .relatorio-grid{grid-template-columns:1fr;gap:28px}
   .hero{padding:24px 0 56px}
@@ -822,8 +823,7 @@ body.com-barra{padding-bottom:84px}
       <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, sócio do GRM Growth responsável pelo marketing"></div>
       <div>
         <h2>Nasceu dentro de uma imobiliária. Hoje funciona para qualquer negócio.</h2>
-        <p class="lead texto" style="margin-top:20px">Começou como ferramenta interna da GRM, no imobiliário. O Gleydson, sócio e desenvolvedor, levou 8 meses para construir. Testado nas contas dos nossos clientes, agora serve qualquer negócio que vende pelo WhatsApp.</p>
-        <p class="lead texto" style="margin-top:16px">Eu sou o Ramon, o sócio que cuida do marketing e roda as campanhas com o sistema.</p>
+        <p class="lead texto" style="margin-top:20px">Criado pelo Gleydson para a GRM e testado nas contas dos nossos clientes. Eu sou o Ramon, o sócio que roda as campanhas com ele.</p>
         <div class="numeros-autor">
           <div><b>+R$ 100 mil</b><span>investidos em Meta Ads nas contas de clientes</span></div>
           <div><b>R$ 100 mil em 7 dias</b><span class="so-gestor">em vendas no imobiliário, o nosso 6 em 7</span><span class="so-dono">em vendas no mercado imobiliário</span></div>
@@ -886,20 +886,33 @@ body.com-barra{padding-bottom:84px}
   <div class="wrap">
     <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
     <div class="planos planos-3" data-planos>
+      <div class="plano">
+        <span class="selo selo-sutil">Maior economia</span>
+        <h3>Plano Pro anual</h3>
+        <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
+        <div class="preco"><span class="valor">R$ 958<small> /ano</small></span></div>
+        <p class="preco-depois">À vista sai a R$ 79,83 por mês. Ou 12x de R$ 99,08 no cartão.</p>
+        <ul>
+          <li>Tudo do plano Pro</li>
+          <li>12 meses de acesso, pagando uma vez só</li>
+          <li>R$ 206 a menos que 12 meses do Pro</li>
+        </ul>
+        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o Pro anual</a>
+      </div>
       <div class="plano destaque" data-plano="essencial">
         <span class="selo">Lançamento</span>
-        <h3>Plano Essencial</h3>
-        <p class="limite">1 conta de anúncio, até 1 mil leads por mês.</p>
-        <div class="preco"><span class="valor">R$ 97<small> /mês</small></span></div>
-        <p class="preco-teaser">Clique em assinar e veja o desconto dos 100 primeiros.</p>
+        <h3>Plano Basic</h3>
+        <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Cancele quando quiser.</p>
+        <div class="preco"><span class="valor">R$ 59,90<small> /mês</small></span></div>
+        <p class="preco-teaser">Clique em assinar e veja o preço de lançamento.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
           <li>CRM com colunas ligadas a eventos</li>
           <li>Relatório de vendas por anúncio</li>
           <li>Suporte e call de configuração</li>
         </ul>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero o Essencial</a>
-        <p class="escassez">Condição de lançamento para os 100 primeiros assinantes.</p>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero o Basic</a>
+        <p class="escassez">Preço de lançamento para os 100 primeiros assinantes.</p>
       </div>
       <div class="plano">
         <span class="selo selo-sutil"><span class="so-gestor">Ideal para gestor</span><span class="so-dono">Para mais de uma conta</span></span>
@@ -915,19 +928,6 @@ body.com-barra{padding-bottom:84px}
           <li>Suporte e call individual de configuração</li>
         </ul>
         <a href="#" class="btn btn-secundario" data-checkout="pro">Quero o plano Pro</a>
-      </div>
-      <div class="plano">
-        <span class="selo selo-sutil">Maior economia</span>
-        <h3>Plano Pro anual</h3>
-        <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
-        <div class="preco"><span class="valor">R$ 958<small> /ano</small></span></div>
-        <p class="preco-depois">À vista sai a R$ 79,83 por mês. Ou 12x de R$ 99,08 no cartão.</p>
-        <ul>
-          <li>Tudo do plano Pro</li>
-          <li>12 meses de acesso, pagando uma vez só</li>
-          <li>R$ 206 a menos que 12 meses do Pro</li>
-        </ul>
-        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o Pro anual</a>
       </div>
     </div>
   </div>
@@ -959,7 +959,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês no plano Pro, que sai de R$ 197 por R$ 97. No plano Essencial, os 100 primeiros pagam R$ 47 no primeiro mês e R$ 59,90 nos seguintes.</p></details>
+      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês no plano Pro, que sai de R$ 197 por R$ 97. No plano Basic, os 100 primeiros pagam R$ 47,90 por mês em vez de R$ 59,90.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -1163,13 +1163,12 @@ body.com-barra{padding-bottom:84px}
       recibo.appendChild(linhaRecibo('À vista', reais(C.precoAnual), '', 'sai a R$ ' + C.anualPorMes + ' por mês', true));
     } else if(tipo === 'essencial'){
       $('[data-compra-topo]').textContent = 'Você está entre os ' + C.vagas + ' primeiros';
-      $('[data-compra-titulo]').textContent = 'Seu primeiro mês sai por ' + reais(C.essencialPrimeiroMes);
+      $('[data-compra-titulo]').textContent = 'Plano Basic por R$ ' + C.essencialLancamento + ' por mês';
       $('[data-compra-sub]').textContent = gestor ? 'Comece hoje a mostrar ao seu cliente quanto cada anúncio vendeu.' : 'Comece hoje a anunciar para quem compra, não para quem clica.';
-      recibo.appendChild(linhaRecibo('Plano Essencial', '1 conta', '', 'até 1 mil leads por mês'));
-      recibo.appendChild(linhaRecibo('Preço cheio', reais(C.essencialCheio) + '/mês', 'corte'));
-      recibo.appendChild(linhaRecibo('Bônus ' + C.vagas + ' primeiros', '1º mês por ' + reais(C.essencialPrimeiroMes), 'ganho'));
-      recibo.appendChild(linhaRecibo('A partir do 2º mês', 'R$ ' + C.essencialDepois + '/mês', 'ganho'));
-      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.essencialPrimeiroMes), '', 'depois R$ ' + C.essencialDepois + ' por mês, cancele quando quiser', true));
+      recibo.appendChild(linhaRecibo('Plano Basic', '1 conta', '', 'até 1 mil leads por mês'));
+      recibo.appendChild(linhaRecibo('Preço cheio', 'R$ ' + C.essencialCheio + '/mês', 'corte'));
+      recibo.appendChild(linhaRecibo('Lançamento ' + C.vagas + ' primeiros', 'R$ ' + C.essencialLancamento + '/mês', 'ganho'));
+      recibo.appendChild(linhaRecibo('Hoje você paga', 'R$ ' + C.essencialLancamento, '', 'por mês, cancele quando quiser', true));
     } else {
       $('[data-compra-topo]').textContent = estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento';
       $('[data-compra-titulo]').textContent = 'Plano Pro por ' + reais(C.precoLancamento) + ' por mês';
@@ -1197,7 +1196,7 @@ body.com-barra{padding-bottom:84px}
   });
   $('[data-ir-pagamento]').addEventListener('click', function(e){
     e.preventDefault();
-    var valor = { anual: C.precoAnual, essencial: C.essencialPrimeiroMes, pro: C.precoLancamento }[tipoCompra];
+    var valor = { anual: C.precoAnual, essencial: C.essencialValor, pro: C.precoLancamento }[tipoCompra];
     evento('InitiateCheckout', {
       value: valor, currency: 'BRL', content_name: 'GRM Growth ' + tipoCompra,
       items: [{ item_id: 'grm-growth-' + tipoCompra, item_name: 'GRM Growth ' + tipoCompra, price: valor, quantity: 1 }]
@@ -1339,7 +1338,7 @@ body.com-barra{padding-bottom:84px}
     try{
       var AC = window.AudioContext || window.webkitAudioContext;
       if(!AC) return;
-      if(!somCtx){ somCtx = new AC(); somSaida = somCtx.createGain(); somSaida.gain.value = 0.12; somSaida.connect(somCtx.destination); }
+      if(!somCtx){ somCtx = new AC(); somSaida = somCtx.createGain(); somSaida.gain.value = 0.4; somSaida.connect(somCtx.destination); }
       if(somCtx.state === 'suspended') somCtx.resume();
     }catch(e){ somCtx = null; }
   }
