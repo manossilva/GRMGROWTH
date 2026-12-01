@@ -394,6 +394,28 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 @media (prefers-reduced-motion:reduce){.modal.aberto .caixa-compra > *{animation:none}.anel14.anima .anel-progresso{animation:none;stroke-dashoffset:0}}
 .selo-sutil{background:transparent !important;color:#0F8A47 !important;border:1.5px solid #0F8A47}
 
+/* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
+.visor{position:fixed;inset:0;z-index:120;background:#0E0E0E;display:none;flex-direction:column}
+.visor.aberto{display:flex}
+.visor-topo{flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--linha);background:#141414}
+.visor-titulo{flex:1;font-family:var(--display);font-weight:700;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.visor-btn{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--linha);background:var(--cartao);color:var(--branco);font:700 1.3rem/1 var(--display);display:grid;place-items:center;cursor:pointer}
+.visor-btn:disabled{opacity:.35;cursor:default}
+.visor-btn.fechar-visor{background:var(--verde);color:#0E0E0E;border-color:var(--verde)}
+.visor-zoom{display:flex;align-items:center;gap:6px}
+.visor-zoom[hidden]{display:none}
+.visor-pct{min-width:3.2em;text-align:center;font-size:.85rem;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.visor-corpo{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px}
+.visor-conteudo{margin:0 auto;width:max-content}
+.visor-conteudo img{display:block;max-width:none;border-radius:8px;background:#fff}
+.visor-conteudo iframe{display:block;border:0;background:#fff;border-radius:8px}
+.visor.pagina .visor-corpo{padding:0;overflow:hidden}
+.visor.pagina .visor-conteudo{width:100%;height:100%}
+.visor.pagina iframe{width:100%;height:100%;border-radius:0}
+.visor-dica{flex:none;text-align:center;font-size:.8rem;color:var(--texto-2);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.visor-dica[hidden]{display:none}
+.folha-prev,.meta-print,.zoom .tela,.tela-print{cursor:zoom-in}
+
 /* aviso de cookies (LGPD) */
 .cookies{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:16px;z-index:90;display:none;box-shadow:0 12px 40px rgba(0,0,0,.5)}
 .cookies.visivel{display:block}
@@ -718,7 +740,7 @@ body.com-barra{padding-bottom:84px}
         <p>Vendas, agendamentos, ticket médio e conversão em números grandes. Exporta em PDF.</p>
       </div>
       <figure class="tela">
-        <a href="img/painel.webp" target="_blank" rel="noopener"><img src="img/painel.webp" width="1312" height="775" loading="lazy" alt="Painel do GRM Growth com venda fechada, agendamentos, ticket médio e conversão do funil"></a>
+        <a href="img/painel.webp"><img src="img/painel.webp" width="1312" height="775" loading="lazy" alt="Painel do GRM Growth com venda fechada, agendamentos, ticket médio e conversão do funil"></a>
       </figure>
     </div>
 
@@ -733,7 +755,7 @@ body.com-barra{padding-bottom:84px}
           </ol>
         </div>
         <figure class="tela">
-          <a href="img/conexao.webp" target="_blank" rel="noopener"><img src="img/conexao.webp" width="1261" height="650" loading="lazy" alt="Tela de conexão do pixel e da API de Conversões no GRM Growth"></a>
+          <a href="img/conexao.webp"><img src="img/conexao.webp" width="1261" height="650" loading="lazy" alt="Tela de conexão do pixel e da API de Conversões no GRM Growth"></a>
         </figure>
       </div>
       <div class="dentro-bloco">
@@ -742,7 +764,7 @@ body.com-barra{padding-bottom:84px}
           <p>O vendedor arrasta o card de onde estiver.</p>
         </div>
         <figure class="tela">
-          <a href="img/kanban.webp" target="_blank" rel="noopener"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="CRM do GRM Growth com colunas ligadas a eventos da Meta"></a>
+          <a href="img/kanban.webp"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="CRM do GRM Growth com colunas ligadas a eventos da Meta"></a>
         </figure>
       </div>
     </div>
@@ -751,7 +773,7 @@ body.com-barra{padding-bottom:84px}
         <h3>Eventos chegando na Meta pela API de Conversões</h3>
         <p>Print real do Gerenciador de Eventos: visualizações, checkouts, leads, agendamentos e as compras fechadas no WhatsApp.</p>
       </div>
-      <a class="meta-print" href="img/Captura_de_Tela_2026-11-30__s_10.54.20.png" target="_blank" rel="noopener" data-meta-print aria-label="Abrir o print do Gerenciador de Eventos">
+      <a class="meta-print" href="img/Captura_de_Tela_2026-11-30__s_10.54.20.png" data-meta-print aria-label="Abrir o print do Gerenciador de Eventos">
         <span class="meta-fatias" aria-hidden="true"><i style="--x:20;--w:200"></i><i style="--x:795;--w:135"></i><i style="--x:1156;--w:146"></i></span>
       </a>
     </div>
@@ -800,14 +822,14 @@ body.com-barra{padding-bottom:84px}
           <span class="nicho so-dono">Antes: anúncio que levava direto para o WhatsApp</span>
           <div class="numero numero-antes">R$ 7,80 <small>por conversa</small></div>
           <p>4.403 conversas com R$ 34.346 investidos.</p>
-          <div class="zoom" data-zoom data-w="1833" data-h="545" data-cx="1204" data-cy="290" data-r="120"><a class="tela" href="img/whats.webp" target="_blank" rel="noopener"><img src="img/whats.webp" width="1833" height="545" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de mensagem para WhatsApp com custo por conversa"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/whats.webp)"></span></div>
+          <div class="zoom" data-zoom data-w="1833" data-h="545" data-cx="1204" data-cy="290" data-r="120"><a class="tela" href="img/whats.webp"><img src="img/whats.webp" width="1833" height="545" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de mensagem para WhatsApp com custo por conversa"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/whats.webp)"></span></div>
         </div>
         <div class="lado">
           <span class="nicho">Com o funil do GRM Growth antes do WhatsApp</span>
           <div class="numero">R$ 0,63 <small class="so-gestor">por lead</small><small class="so-dono">por contato</small></div>
           <p class="so-gestor">3.992 leads com R$ 2.497 investidos, cada um marcado com o anúncio de origem.</p>
           <p class="so-dono">3.992 contatos com R$ 2.497 investidos, e você sabe de qual anúncio cada um veio.</p>
-          <div class="zoom" data-zoom data-w="1843" data-h="397" data-cx="1234" data-cy="290" data-r="120"><a class="tela" href="img/leads.webp" target="_blank" rel="noopener"><img src="img/leads.webp" width="1843" height="397" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de leads com custo por lead"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/leads.webp)"></span></div>
+          <div class="zoom" data-zoom data-w="1843" data-h="397" data-cx="1234" data-cy="290" data-r="120"><a class="tela" href="img/leads.webp"><img src="img/leads.webp" width="1843" height="397" loading="lazy" alt="Gerenciador de Anúncios: conjuntos de leads com custo por lead"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/leads.webp)"></span></div>
         </div>
       </div>
       <p class="print-legenda">Prints reais do Gerenciador, em períodos diferentes de 2026. A lupa mostra o custo por resultado de cada print. Toque no print para ampliar.</p>
@@ -854,7 +876,7 @@ body.com-barra{padding-bottom:84px}
       </ol>
     </div>
     <div>
-      <a class="folha-prev" href="relatorio-exemplo.html" target="_blank" rel="noopener" data-folha aria-label="Abrir o relatório de exemplo completo">
+      <a class="folha-prev" href="relatorio-exemplo.html" data-folha aria-label="Abrir o relatório de exemplo completo">
         <iframe src="relatorio-exemplo.html#folha" loading="lazy" tabindex="-1" aria-hidden="true" title="Prévia do relatório"></iframe>
         <span class="btn btn-primario abrir">Ver relatório completo</span>
       </a>
@@ -1003,6 +1025,20 @@ body.com-barra{padding-bottom:84px}
 </div>
 
 <!-- MODAL: PERFIL + ROLETA -->
+<div class="visor" data-visor role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
+  <div class="visor-topo">
+    <span class="visor-titulo" id="visor-titulo" data-visor-titulo></span>
+    <div class="visor-zoom" data-visor-zoom>
+      <button type="button" class="visor-btn" data-visor-menos aria-label="Diminuir">−</button>
+      <span class="visor-pct" data-visor-pct>100%</span>
+      <button type="button" class="visor-btn" data-visor-mais aria-label="Ampliar">+</button>
+    </div>
+    <button type="button" class="visor-btn fechar-visor" data-visor-fechar aria-label="Fechar e voltar para a página">×</button>
+  </div>
+  <div class="visor-corpo" data-visor-corpo><div class="visor-conteudo" data-visor-conteudo></div></div>
+  <p class="visor-dica" data-visor-dica>Use o + para ampliar e arraste para ver os detalhes.</p>
+</div>
+
 <div class="modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
   <div class="caixa">
     <button class="fechar" type="button" aria-label="Fechar" data-fechar>×</button>
@@ -1230,6 +1266,106 @@ body.com-barra{padding-bottom:84px}
     ajustar();
     if('ResizeObserver' in window) new ResizeObserver(ajustar).observe(folha); else window.addEventListener('resize', ajustar);
   })();
+
+  // ---------- visor: abre prints, relatório e política dentro da página ----------
+  var abrirVisor = (function(){
+    var visor = $('[data-visor]'), corpo = $('[data-visor-corpo]'), conteudo = $('[data-visor-conteudo]');
+    var titulo = $('[data-visor-titulo]'), pct = $('[data-visor-pct]'), zoomBox = $('[data-visor-zoom]'), dica = $('[data-visor-dica]');
+    var bMenos = $('[data-visor-menos]'), bMais = $('[data-visor-mais]');
+    var baseW = 0, baseH = 0, k = 1, kMin = 1, kMax = 3, comHistorico = false, ultimoFoco = null, foco = null;
+    function aplicar(manterCentro){
+      var cx = 0, cy = 0;
+      if(manterCentro){ cx = (corpo.scrollLeft + corpo.clientWidth / 2) / (conteudo.offsetWidth || 1); cy = (corpo.scrollTop + corpo.clientHeight / 2) / (conteudo.offsetHeight || 1); }
+      var alvo = conteudo.firstElementChild; if(!alvo) return;
+      alvo.style.width = Math.round(baseW * k) + 'px';
+      alvo.style.height = Math.round(baseH * k) + 'px';
+      if(alvo.tagName === 'IFRAME'){
+        try{ alvo.contentDocument.documentElement.style.zoom = k; }catch(e){}
+      }
+      pct.textContent = Math.round(k / kMin * 100) + '%';
+      bMenos.disabled = k <= kMin + 0.001; bMais.disabled = k >= kMax - 0.001;
+      if(manterCentro){ corpo.scrollLeft = cx * conteudo.offsetWidth - corpo.clientWidth / 2; corpo.scrollTop = cy * conteudo.offsetHeight - corpo.clientHeight / 2; }
+    }
+    function encaixar(){
+      var livre = corpo.clientWidth - 24;
+      kMin = Math.min(1, livre / baseW);
+      kMax = Math.max(kMin * 3, 1.5);
+      k = kMin;
+      // print largo no celular: já abre ampliado, centrado no ponto que importa
+      if(conteudo.firstElementChild && conteudo.firstElementChild.tagName === 'IMG' && baseH * kMin < corpo.clientHeight * 0.4){
+        k = Math.min(kMax, Math.max(kMin, (corpo.clientHeight * 0.55) / baseH));
+      }
+      aplicar(false);
+      if(k > kMin){
+        var fx = foco ? foco.x : baseW / 2, fy = foco ? foco.y : baseH / 2;
+        corpo.scrollLeft = fx * k + 12 - corpo.clientWidth / 2;
+        corpo.scrollTop = fy * k + 12 - corpo.clientHeight / 2;
+      }
+    }
+    function mudar(fator){ k = Math.max(kMin, Math.min(kMax, k * fator)); aplicar(true); }
+    bMais.addEventListener('click', function(){ mudar(1.5); });
+    bMenos.addEventListener('click', function(){ mudar(1 / 1.5); });
+    function fechar(daHistoria){
+      if(!visor.classList.contains('aberto')) return;
+      visor.classList.remove('aberto', 'pagina');
+      conteudo.innerHTML = '';
+      document.documentElement.style.overflow = ''; document.body.style.overflow = '';
+      if(comHistorico && !daHistoria){ comHistorico = false; history.back(); }
+      comHistorico = false;
+      if(ultimoFoco) try{ ultimoFoco.focus(); }catch(e){}
+    }
+    $('[data-visor-fechar]').addEventListener('click', function(){ fechar(false); });
+    window.addEventListener('popstate', function(){ if(visor.classList.contains('aberto')) fechar(true); });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && visor.classList.contains('aberto')) fechar(false); });
+    window.addEventListener('resize', function(){ if(visor.classList.contains('aberto') && !visor.classList.contains('pagina') && baseW) encaixar(); });
+    return function(o){
+      ultimoFoco = document.activeElement;
+      conteudo.innerHTML = ''; baseW = baseH = 0; foco = o.foco || null;
+      titulo.textContent = o.titulo || '';
+      visor.classList.toggle('pagina', o.tipo === 'pagina');
+      zoomBox.hidden = o.tipo === 'pagina'; dica.hidden = o.tipo === 'pagina';
+      visor.classList.add('aberto');
+      document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
+      try{ history.pushState({ grmVisor: 1 }, ''); comHistorico = true; }catch(e){}
+      corpo.scrollTop = 0; corpo.scrollLeft = 0;
+      if(o.tipo === 'imagem'){
+        var img = new Image(); img.alt = o.titulo || '';
+        img.onload = function(){ baseW = img.naturalWidth; baseH = img.naturalHeight; encaixar(); };
+        img.src = o.src; conteudo.appendChild(img);
+        if(img.complete && img.naturalWidth){ baseW = img.naturalWidth; baseH = img.naturalHeight; encaixar(); }
+      } else if(o.tipo === 'relatorio'){
+        var f = document.createElement('iframe'); f.title = o.titulo || 'Relatório'; f.setAttribute('scrolling', 'no');
+        baseW = 794; baseH = 1123 * 2;
+        f.onload = function(){
+          try{ var d = f.contentDocument; d.documentElement.style.zoom = 1; baseH = d.documentElement.scrollHeight; }catch(e){}
+          encaixar();
+        };
+        f.src = o.src; conteudo.appendChild(f); encaixar();
+      } else {
+        var pg = document.createElement('iframe'); pg.title = o.titulo || ''; pg.src = o.src; conteudo.appendChild(pg);
+      }
+      if(typeof window.gtag === 'function') gtag('event', 'abriu_visor', { conteudo: o.titulo || o.src });
+      if(typeof window.clarity === 'function') window.clarity('event', 'abriu_visor');
+      $('[data-visor-fechar]').focus();
+    };
+  })();
+
+  // links que antes abriam outra aba agora abrem no visor
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a'); if(!a || e.defaultPrevented) return;
+    var href = a.getAttribute('href') || '';
+    if(a.matches('[data-folha]') || /relatorio-exemplo\.html/.test(href)){
+      e.preventDefault(); abrirVisor({ tipo: 'relatorio', src: 'relatorio-exemplo.html', titulo: 'Relatório de exemplo' }); return;
+    }
+    if(/privacidade\.html/.test(href)){
+      e.preventDefault(); abrirVisor({ tipo: 'pagina', src: 'privacidade.html', titulo: 'Política de privacidade' }); return;
+    }
+    if(/\.(webp|png|jpe?g)$/i.test(href)){
+      e.preventDefault();
+      var im = a.querySelector('img'), z = a.closest('[data-zoom]');
+      abrirVisor({ tipo: 'imagem', src: href, foco: z ? { x: +z.dataset.cx, y: +z.dataset.cy } : null, titulo: a.getAttribute('aria-label') ? a.getAttribute('aria-label').replace(/^Abrir (o )?/, '') : (im ? im.alt : '') });
+    }
+  });
 
   // ---------- aviso de cookies ----------
   var avisoCookies = $('[data-cookies]');
