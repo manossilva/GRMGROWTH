@@ -33,6 +33,7 @@ window.GRM_CONFIG = {
   anualEconomia: 206,
   garantiaPagina: 7,     // garantia mostrada na página
   garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
+  perfilPadrao: "gestor",      // texto da página sem ?perfil= no link ("gestor" ou "dono")
   pixelId: "2687470005057757", // ID do pixel da Meta
   ga4Id: "G-F27EWGK586",  // Google Analytics 4
   clarityId: "zlijw3ik1v", // Microsoft Clarity
@@ -48,13 +49,16 @@ window.GRM_CONFIG = {
 };
 </script>
 
-<!-- LGPD: medição só roda completa depois do consentimento -->
+<!-- Medição: liga assim que a pessoa entra (base legal: legítimo interesse, com aviso e opção de desativar na política de privacidade) -->
 <script>
 (function(){
   var C = window.GRM_CONFIG;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
-  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  var desativado = false;
+  try{ desativado = localStorage.getItem('grm_optout') === '1'; }catch(e){}
+  var st = desativado ? 'denied' : 'granted';
+  gtag('consent', 'default', { analytics_storage: st, ad_storage: st, ad_user_data: st, ad_personalization: st });
   if(C.ga4Id){
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4Id;
@@ -75,10 +79,8 @@ window.GRM_CONFIG = {
     }catch(e){}
   };
   window.grmConsentir = function(sim){
-    try{ localStorage.setItem('grm_consent', sim ? 'sim' : 'nao'); }catch(e){}
     if(!sim || ligado) return;
     ligado = true;
-    gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     if(C.pixelId){
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -92,13 +94,10 @@ window.GRM_CONFIG = {
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", C.clarityId);
-      // avisa o Clarity que o visitante aceitou os cookies
       window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
     }
   };
-  var salvo = null;
-  try{ salvo = localStorage.getItem('grm_consent'); }catch(e){}
-  if(salvo === 'sim') window.grmConsentir(true);
+  if(!desativado) window.grmConsentir(true);
 })();
 </script>
 
@@ -983,16 +982,15 @@ body.com-barra{padding-bottom:84px}
   <div class="wrap">
     <img src="logo.png" alt="GRM Growth">
     <span>© 2026 GRM Growth, um produto da Engajamentes.<span class="empresa">CNPJ 49.152.749/0001-43</span></span>
-    <span class="links-legais"><a href="privacidade.html">Política de privacidade</a><button type="button" data-abrir-cookies>Preferências de cookies</button></span>
+    <span class="links-legais"><a href="privacidade.html">Política de privacidade</a></span>
   </div>
 </footer>
 
 <!-- AVISO DE COOKIES (LGPD) -->
 <div class="cookies" data-cookies role="dialog" aria-label="Aviso de cookies">
-  <p>Usamos cookies para medir nossos anúncios e melhorar esta página. Saiba mais na <a href="privacidade.html">política de privacidade</a>.</p>
+  <p>Usamos cookies para medir nossos anúncios e melhorar esta página. Veja como desativar na <a href="privacidade.html">política de privacidade</a>.</p>
   <div class="cookies-botoes">
-    <button type="button" class="btn btn-primario" data-cookies-sim>Aceitar</button>
-    <button type="button" class="btn btn-secundario" data-cookies-nao>Recusar</button>
+    <button type="button" class="btn btn-primario" data-cookies-ok>Entendi</button>
   </div>
 </div>
 
@@ -1009,18 +1007,8 @@ body.com-barra{padding-bottom:84px}
   <div class="caixa">
     <button class="fechar" type="button" aria-label="Fechar" data-fechar>×</button>
 
-    <div class="passo-modal ativo" data-passo="perfil">
-      <img class="logo-modal" src="logo.png" alt="GRM Growth">
-      <h2 id="modal-titulo">Antes de começar: quem é você?</h2>
-      <p class="sub">A página se ajusta à sua realidade.</p>
-      <div class="escolhas">
-        <button class="escolha" type="button" data-escolher="gestor"><b>Sou gestor de tráfego</b><span>Rodo anúncios para clientes e preciso provar resultado</span></button>
-        <button class="escolha" type="button" data-escolher="dono"><b>Sou dono de empresa</b><span>Rodo anúncios para o meu negócio e só chega curioso</span></button>
-      </div>
-    </div>
-
-    <div class="passo-modal" data-passo="roleta">
-      <h2>Gire a roleta de lançamento</h2>
+    <div class="passo-modal ativo" data-passo="roleta">
+      <h2 id="modal-titulo">Gire a roleta de lançamento</h2>
       <p class="sub">Tem R$ 100 de desconto por mês no plano Pro esperando por você.</p>
       <div class="roda-area">
         <div class="ponteiro" aria-hidden="true"></div>
@@ -1104,7 +1092,7 @@ body.com-barra{padding-bottom:84px}
       if(status) status.textContent = 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto por mês.';
       $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b>';
       barraBtn.textContent = 'Girar a roleta';
-      barraBtn.onclick = function(e){ e.preventDefault(); abrirModal(estado.perfil ? 'roleta' : 'perfil'); };
+      barraBtn.onclick = function(e){ e.preventDefault(); abrirModal('roleta'); };
     }
   }
 
@@ -1245,12 +1233,8 @@ body.com-barra{padding-bottom:84px}
 
   // ---------- aviso de cookies ----------
   var avisoCookies = $('[data-cookies]');
-  var escolhaCookies = null;
-  try{ escolhaCookies = localStorage.getItem('grm_consent'); }catch(e){}
-  if(!escolhaCookies) avisoCookies.classList.add('visivel');
-  $('[data-cookies-sim]').addEventListener('click', function(){ window.grmConsentir(true); if(window.grmMeta) window.grmMeta('ViewContent', { content_name: 'Página GRM Growth' }); avisoCookies.classList.remove('visivel'); });
-  $('[data-cookies-nao]').addEventListener('click', function(){ window.grmConsentir(false); avisoCookies.classList.remove('visivel'); });
-  $('[data-abrir-cookies]').addEventListener('click', function(){ avisoCookies.classList.add('visivel'); });
+  if(!ler('grm_aviso')) avisoCookies.classList.add('visivel');
+  $('[data-cookies-ok]').addEventListener('click', function(){ gravar('grm_aviso', '1'); avisoCookies.classList.remove('visivel'); });
 
   // ---------- modal ----------
   var modal = $('[data-modal]');
@@ -1262,23 +1246,12 @@ body.com-barra{padding-bottom:84px}
   function abrirModal(passo){ modal.classList.add('aberto'); mostrarPasso(passo); }
   function fecharModal(){
     modal.classList.remove('aberto');
-    if(!estado.perfil) aplicarPerfil('gestor');
     $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
     chamarPlay();
   }
   $('[data-fechar]').addEventListener('click', fecharModal);
   modal.addEventListener('click', function(e){ if(e.target === modal) fecharModal(); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('aberto')) fecharModal(); });
-
-  $$('[data-escolher]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var p = b.dataset.escolher;
-      aplicarPerfil(p); gravar('grm_perfil', p);
-      evento('PerfilSelecionado', { perfil: p }, true);
-      if(typeof window.clarity === 'function') window.clarity('set', 'perfil', p);
-      if(estado.cupom) fecharModal(); else mostrarPasso('roleta');
-    });
-  });
 
   // depois de ganhar: fecha o modal e leva para a oferta na própria página
   $('[data-ir-video]').addEventListener('click', function(){
@@ -1695,18 +1668,20 @@ body.com-barra{padding-bottom:84px}
     try{ localStorage.removeItem('grm_perfil'); localStorage.removeItem('grm_cupom'); }catch(e){}
     try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
   }
-  var perfilSalvo = ler('grm_perfil'), cupomSalvo = ler('grm_cupom') === '1';
+  // perfil: gestor por padrão; link do anúncio com ?perfil=dono mostra a versão para dono de empresa
+  var perfilUrl = (new URLSearchParams(location.search).get('perfil') || '').toLowerCase();
+  var perfil = (perfilUrl === 'dono' || perfilUrl === 'gestor') ? perfilUrl : (C.perfilPadrao || 'gestor');
+  aplicarPerfil(perfil);
+  if(typeof window.clarity === 'function') window.clarity('set', 'perfil', perfil);
+  var cupomSalvo = ler('grm_cupom') === '1';
   estado.cupom = cupomSalvo;
   aplicarPrecos();
-  evento('ViewContent', { content_name: 'Página GRM Growth' });
-  if(perfilSalvo){ aplicarPerfil(perfilSalvo); }
-  if(perfilSalvo && cupomSalvo){
+  evento('ViewContent', { content_name: 'Página GRM Growth', perfil: perfil });
+  if(cupomSalvo){
     $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
     chamarPlay();
-  } else if(perfilSalvo){
-    abrirModal('roleta');
   } else {
-    abrirModal('perfil');
+    abrirModal('roleta');
   }
 })();
 </script>

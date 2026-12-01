@@ -25,7 +25,7 @@ strong{color:var(--branco);font-weight:600}
 <main class="wrap">
   <a class="voltar" href="index.html">Voltar para a página</a>
   <h1>Política de privacidade</h1>
-  <p class="data">Atualizada em 29 de novembro de 2026.</p>
+  <p class="data">Atualizada em 1º de dezembro de 2026.</p>
 
   <h2>Quem cuida dos seus dados</h2>
   <p>O GRM Growth é um produto da <strong>Engajamentes</strong>, CNPJ 49.152.749/0001-43, que é a controladora dos dados tratados nesta página, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
@@ -39,13 +39,23 @@ strong{color:var(--branco);font-weight:600}
   </ul>
 
   <h2>Cookies e ferramentas de medição</h2>
-  <p>Só ativamos as ferramentas abaixo se você aceitar no aviso de cookies. Você pode mudar sua escolha a qualquer momento em "Preferências de cookies", no rodapé da página.</p>
+  <p>As ferramentas abaixo são ativadas quando você entra na página, para medirmos nossos anúncios e melhorarmos a página. Você pode desativá-las neste navegador a qualquer momento, no botão no fim desta seção.</p>
   <ul>
     <li><strong>Pixel da Meta</strong> (Facebook e Instagram): mede o resultado dos anúncios e ajuda a mostrá-los a pessoas com mais interesse.</li>
     <li><strong>Google Analytics 4</strong>: mede visitas, seções vistas e tempo assistido dos vídeos.</li>
     <li><strong>Microsoft Clarity</strong>: grava de forma anônima a navegação na página e gera mapas de calor, para entendermos onde a página pode melhorar.</li>
   </ul>
-  <p>Se você recusar, a página funciona normalmente, e o Google Analytics recebe apenas sinais sem cookies e sem identificação.</p>
+  <p>Se você desativar, a página continua funcionando normalmente, sem essas ferramentas.</p>
+  <p><button type="button" id="desativar-medicao" style="font:inherit;font-weight:600;padding:12px 20px;border-radius:10px;border:1.5px solid currentColor;background:transparent;color:inherit;cursor:pointer">Desativar medição neste navegador</button> <span id="status-medicao" style="margin-left:8px"></span></p>
+  <script>
+  (function(){
+    var b = document.getElementById('desativar-medicao'), st = document.getElementById('status-medicao');
+    function ler(){ try{ return localStorage.getItem('grm_optout') === '1'; }catch(e){ return false; } }
+    function mostrar(){ var off = ler(); b.textContent = off ? 'Reativar medição neste navegador' : 'Desativar medição neste navegador'; st.textContent = off ? 'Medição desativada.' : ''; }
+    b.addEventListener('click', function(){ try{ if(ler()) localStorage.removeItem('grm_optout'); else localStorage.setItem('grm_optout', '1'); }catch(e){} mostrar(); });
+    mostrar();
+  })();
+  </script>
 
   <h2>Para que usamos os dados</h2>
   <ul>
@@ -53,7 +63,7 @@ strong{color:var(--branco);font-weight:600}
     <li>Processar sua assinatura, emitir cobranças e dar suporte.</li>
     <li>Cumprir obrigações legais, fiscais e de defesa do consumidor.</li>
   </ul>
-  <p>As bases legais são o seu <strong>consentimento</strong> (cookies e medição), a <strong>execução do contrato</strong> (sua assinatura) e o <strong>cumprimento de obrigação legal</strong>.</p>
+  <p>As bases legais são o nosso <strong>legítimo interesse</strong> em medir e melhorar anúncios e a página (cookies e medição, com a opção de desativar acima), a <strong>execução do contrato</strong> (sua assinatura) e o <strong>cumprimento de obrigação legal</strong>.</p>
 
   <h2>Com quem compartilhamos</h2>
   <p>Com a Meta, o Google, a Microsoft e a Kiwify, apenas para as finalidades acima. Esses serviços podem guardar dados fora do Brasil, seguindo as próprias políticas de privacidade. Não vendemos seus dados.</p>
@@ -62,7 +72,7 @@ strong{color:var(--branco);font-weight:600}
   <p>Dados de medição ficam guardados pelo prazo de cada ferramenta (até 14 meses no Google Analytics). Dados de compra ficam pelo tempo exigido pela legislação fiscal e de consumo.</p>
 
   <h2>Seus direitos</h2>
-  <p>Você pode pedir, a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, anonimização, portabilidade, exclusão, informação sobre compartilhamento e revogação do consentimento. Basta escrever para o e-mail acima. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+  <p>Você pode pedir, a qualquer momento: confirmação de que tratamos seus dados, acesso, correção, anonimização, portabilidade, exclusão, informação sobre compartilhamento e oposição ao uso dos seus dados para medição. Basta escrever para o e-mail acima. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
 
   <h2>Mudanças nesta política</h2>
   <p>Se esta política mudar, a data no topo é atualizada.</p>
