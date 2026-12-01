@@ -17,9 +17,9 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutEssencial: "https://pay.kiwify.com.br/vrCCmCQ",  // Plano Basic: 1 conta, R$ 47,90 no 1º mês, depois R$ 59,90
-  checkoutPro: "https://pay.kiwify.com.br/xd9rASS",    // 3 contas, R$ 97 no 1º mês, depois R$ 197
-  checkoutAnual: "https://pay.kiwify.com.br/KDaf97Z",  // 3 contas, R$ 958/ano
+  checkoutEssencial: "https://pay.kiwify.com.br/1VTRnpj",  // Plano Basic: 1 conta, R$ 47,90 pelo 1º mês (pagamento único); renovação R$ 59,90
+  checkoutPro: "https://pay.kiwify.com.br/E0ygFsN",    // 3 contas, R$ 97 pelo 1º mês (pagamento único); renovação R$ 197
+  checkoutAnual: "https://pay.kiwify.com.br/7Y3Fv6f",  // 3 contas, R$ 958 por ano (pagamento único)
   essencialCheio: "59,90",      // Basic: preço mostrado na página
   essencialLancamento: "47,90", // Basic: preço de lançamento, revelado no clique
   essencialValor: 47.90,        // Basic: valor numérico para Meta/GA4
@@ -31,7 +31,7 @@ window.GRM_CONFIG = {
   parcelaAnual: "12x de R$ 99,08",
   proAno: "2.264",           // 12 meses do Pro mensal (97 no 1º mês + 11 x 197)
   anualEconomia: 1306,
-  renovaManual: false,       // true quando o checkout for só Pix avulso (sem cartão nem Pix Automático): mostra "Só renova se gostar"
+  renovaManual: true,        // checkout com pagamento único (sem cobrança automática): mostra "Só renova se gostar"
   garantiaPagina: 7,     // garantia mostrada na página
   garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
   perfilPadrao: "gestor",      // texto da página sem ?perfil= no link ("gestor" ou "dono")
@@ -988,7 +988,7 @@ body.com-barra{padding-bottom:84px}
         <h3>Plano Pro anual</h3>
         <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
         <div class="preco"><span class="valor">R$ 79,83<small> /mês</small></span></div>
-        <p class="preco-depois">Plano anual: R$ 958 pagos de uma vez, ou 12x de R$ 99,08 no cartão.</p>
+        <p class="preco-depois">Plano anual: R$ 958 pagos uma vez, no Pix ou parcelado no cartão.</p>
         <ul>
           <li>Tudo do plano Pro</li>
           <li>12 meses de acesso, pagando uma vez só</li>
@@ -999,7 +999,7 @@ body.com-barra{padding-bottom:84px}
       <div class="plano destaque" data-plano="essencial">
         <span class="selo">Lançamento</span>
         <h3>Plano Basic</h3>
-        <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Cancele quando quiser.</p>
+        <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Sem cobrança automática.</p>
         <div class="preco"><span class="valor">R$ 59,90<small> /mês</small></span></div>
         <p class="preco-teaser">Clique em assinar e veja o preço do 1º mês.</p>
         <ul>
@@ -1014,7 +1014,7 @@ body.com-barra{padding-bottom:84px}
       <div class="plano">
         <span class="selo selo-sutil"><span class="so-gestor">Ideal para gestor</span><span class="so-dono">Para mais de uma conta</span></span>
         <h3>Plano Pro</h3>
-        <p class="limite">3 contas de anúncio, até 10 mil leads por mês. Cancele quando quiser.</p>
+        <p class="limite">3 contas de anúncio, até 10 mil leads por mês. Sem cobrança automática.</p>
         <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
         <p class="preco-teaser" data-cupom-status>Gire a roleta e ganhe R$ 100 de desconto no 1º mês.</p>
         <ul>
@@ -1056,7 +1056,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto no 1º mês do plano Pro, que sai por R$ 97 e depois fica R$ 197 por mês. No plano Basic, os 100 primeiros pagam R$ 47,90 no 1º mês e depois R$ 59,90.</p></details>
+      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto no 1º mês do plano Pro, que sai por R$ 97. Para renovar, o Pro fica R$ 197 por mês. No plano Basic, os 100 primeiros pagam R$ 47,90 no 1º mês, e a renovação é R$ 59,90.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -1147,7 +1147,7 @@ body.com-barra{padding-bottom:84px}
     <div class="preco-compra">
       <p class="pc-era">De <s data-pc-era>R$ 197/mês</s></p>
       <p class="pc-agora"><b data-pc-agora>R$ 97</b> <span data-pc-quando>no 1º mês</span></p>
-      <p class="pc-linha"><span class="pc-desc" data-pc-desc>− R$ 100</span> <span data-pc-depois>Depois R$ 197/mês</span></p>
+      <p class="pc-linha"><span class="pc-desc" data-pc-desc>− R$ 100</span> <span data-pc-depois>Para renovar, R$ 197/mês</span></p>
     </div>
     <div class="garantia-compra">
       <div class="anel14" data-anel aria-hidden="true">
@@ -1157,9 +1157,9 @@ body.com-barra{padding-bottom:84px}
       </div>
       <p><strong>Garantia dobrada: 14 dias.</strong> Não gostou, devolvemos tudo.</p>
     </div>
-    <p class="caixa-renova" data-caixa-renova>Sem fidelidade: cancele quando quiser.</p>
+    <p class="caixa-renova" data-caixa-renova>Só renova se você gostar: sem cobrança automática no cartão nem Pix recorrente.</p>
     <a href="#" class="btn btn-primario btn-compra" data-ir-pagamento>Ir para o pagamento</a>
-    <p class="compra-seguro">Pagamento seguro pela Kiwify.</p>
+    <p class="compra-seguro">Pagamento seguro pela Kiwify, no Pix ou no cartão.</p>
   </div>
 </div>
 
@@ -1246,10 +1246,10 @@ body.com-barra{padding-bottom:84px}
             desc: '− R$ ' + C.anualEconomia.toLocaleString('pt-BR') + ' no ano', depois: reais(C.precoAnual) + ' por ano, pagos de uma vez' };
     } else if(tipo === 'essencial'){
       p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'Plano Basic', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'no 1º mês',
-            desc: '− R$ 12', depois: 'Depois R$ ' + C.essencialCheio + '/mês' };
+            desc: '− R$ 12', depois: 'Para renovar, R$ ' + C.essencialCheio + '/mês' };
     } else {
       p = { topo: estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento', titulo: 'Plano Pro', era: reais(C.precoCheio) + '/mês', agora: reais(C.precoLancamento), quando: 'no 1º mês',
-            desc: '− ' + reais(C.precoCheio - C.precoLancamento), depois: 'Depois ' + reais(C.precoCheio) + '/mês' };
+            desc: '− ' + reais(C.precoCheio - C.precoLancamento), depois: 'Para renovar, ' + reais(C.precoCheio) + '/mês' };
     }
     $('[data-compra-topo]').textContent = p.topo;
     $('[data-compra-titulo]').textContent = p.titulo;
@@ -1259,7 +1259,7 @@ body.com-barra{padding-bottom:84px}
     $('[data-pc-desc]').textContent = p.desc;
     $('[data-pc-depois]').textContent = p.depois;
     $('[data-caixa-renova]').textContent = C.renovaManual
-      ? 'Só renova se você gostar: sem cartão cadastrado nem Pix recorrente.'
+      ? 'Só renova se você gostar: sem cobrança automática no cartão nem Pix recorrente.'
       : 'Sem fidelidade: cancele quando quiser.';
     // link real para a Kiwify: o GA4 acrescenta o parâmetro _gl no toque/clique (linker)
     $('[data-ir-pagamento]').href = urlCheckout(tipo);
