@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRM Growth — a Meta passa a saber quem compra de você</title>
-<meta name="description" content="O GRM Growth avisa a Meta quais leads do WhatsApp viraram visita e venda, e mostra o ROI de cada anúncio. Primeiro mês por R$ 47.">
+<meta name="description" content="Rastreie as vendas dos anúncios que levam para o WhatsApp. O GRM Growth avisa a Meta quem comprou e de qual anúncio veio a venda.">
 <meta name="theme-color" content="#1B1B1B">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAAAkFBMVEUiWTkpakMto16gnp/g3t8gHx9APz9eYF7Av8AaGhrn5eYPCw4AAAD18/Q264KKiYonJycrODAaGhrZ19g02nk04n2XlpbIxsdoZ2cWFhZGRkaop6ckWjo39Ie4t7dXV1caGxsaGhodKCEzyXIwuGh3d3cZGxkbGxscIR4pd0kvqWIjRjEqhE/h3+AdNictl1iZffA/AAAAMHRSTlP+/v////7////9//0A///+/v7Z///////+C/7//v///lpq/v/+/juj/v/+/v7//v6FoHueAAADAUlEQVR42qWX6XqqMBCGse05PcmUkLDLqiju2vu/uzMoS6AYqPl+9Kng9zqZzGQxvmotV3ubzJS9Xy0bn1Hb17PdNWO9lAG7X9rviF0HWJOXtG4AK/KiVg/AjrysXQVY2q8D7CUC1kRD6y9DJ4AqBGNFtLQy9lNfAYD270/tDfUIgIi89OMsfrfCiIwwbENp52HmmI1oYI0wDJXdQjeVZJpB/gtA6PTclDpZ7Icc00EOt9s0IB7YKc2qVB7OyeW0YQZMAHj2w0/NjINwGUsZ88REBDz46UfCP0ES13Ndb3OYAGRjfiSEQLbM9dhJnUSwZD/+71zpfT4+gaOfeekFlIBItgdWLriIwpjSHIpt6rE3N03UgECaurCuHYCo8jMXfz3pcjgGgNCU8y69EBuM/4hPzoUyB10AQe85+j22gMlK7DLgCFJIv4/Z6wroOaCbApy0P+334Yx+L5nTTFmbf+k9GFiCrgHFNIA7jT8CsU0fJYOJ95h7hqob7lIA6hSYPrpczPq2IAdIcPgbAdyvFYdPAZA/UoBF+81QyBBgVP4CsEMa+U+7EUqzCl9g+Nh0lyNa3QvGv8VODOj1Ed7VtJSAKvyFm7KTAByG52H5njhEH1KBqwH38NNNcv98w/LDVELea0sFIMTwz9vUPTYLKDbQNz6mMwGEc1iw9PsGgtdPDotBg6sBGD5GD6TE7m0fDvzKIWDLYPQ5ztg7PPMrAHBkpwLEY0mO2vagTiM1AA5vGD23qNnvZt4qUALgvLlgDtoV1YyH6WlePQEc3wTuOlLGzbi/IrWL/SigOCb9fry3ZN6uibz8UCZRJAVI7dBtaGWEYxehL2+VI4Di9mxfMaspoIN92lLvjcKhak0BelvLSwCIrnoAHEVg6gEI9+nYEcGfDcBhxHR4RCpx38PBXekcQJVLP6DtIc2plmIs04lFdVj9f0MrRvlljscrwknuWyi/Pa0Z9tyTqvRZ2ljs6aOuWnv9w7b2cV/7wqF/5dG+dOlf+/QvnvpXX/3Lt8b1/z9MN7clncovFAAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,7 +152,8 @@ header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
 
 /* hero */
 .hero{padding:72px 0 88px}
-.hero h1{max-width:18ch}
+.hero h1{max-width:20ch}
+.hero-sub{font-family:var(--display);font-weight:800;font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.15;letter-spacing:-0.01em;margin-bottom:14px}
 .hero .lead{margin-top:24px;max-width:58ch}
 .video{margin-top:48px;aspect-ratio:16/9;border-radius:var(--raio);background:var(--grafite);border:1px solid var(--linha);display:grid;place-items:center;color:var(--texto-2);overflow:hidden;position:relative}
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -405,7 +406,22 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .faixa-fiscal ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
 .faixa-fiscal li{position:relative;padding-left:22px;font-size:.98rem;line-height:1.45}
 .faixa-fiscal li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:2px;background:#141414}
-@media (max-width:900px){.faixa-fiscal ul{grid-template-columns:1fr}}
+.caso{margin-top:32px;padding-top:28px;border-top:2px solid rgba(20,20,20,.18)}
+.caso h3{font-size:1.3rem}
+.caso-texto{margin-top:8px;max-width:60ch;font-size:1.02rem}
+.caso-numeros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 14px;max-width:560px}
+.caso-num{background:#141414;color:var(--branco);border-radius:12px;padding:16px}
+.caso-num small{display:block;font-size:.85rem;color:var(--texto-2)}
+.caso-num b{display:block;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1;margin-top:6px}
+.caso-num span{display:block;font-size:.88rem;color:var(--texto-2);margin-top:2px}
+.caso-num em{display:inline-block;margin-top:12px;font-style:normal;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #555;color:var(--texto-2)}
+.caso-num.vendeu{box-shadow:inset 0 0 0 2px var(--verde)}
+.caso-num.vendeu em{background:var(--verde);border-color:var(--verde);color:#0E0E0E}
+.caso-prints{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:24px;align-items:start}
+.caso-prints figcaption{font-family:var(--display);font-weight:700;font-size:.95rem;margin-bottom:10px}
+.caso-prints .zoom img{width:100%;height:auto;border-radius:8px}
+.faixa-fiscal .caso-legenda{color:#3D3A2A}
+@media (max-width:900px){.faixa-fiscal ul{grid-template-columns:1fr}.caso-prints{grid-template-columns:1fr}}
 @media (max-width:560px){.faixa-fiscal{padding:28px 0}}
 
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
@@ -671,7 +687,7 @@ body.com-barra{padding-bottom:84px}
 
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
-    <h1 class="hero-titulo">Pare hoje de anunciar para curioso.</h1>
+    <h1 class="hero-titulo">Rastreie as vendas dos anúncios que levam para o WhatsApp.</h1>
     <div class="hero-player">
       <div class="player" data-player="apresentacao">
         <video playsinline preload="none"></video>
@@ -685,6 +701,7 @@ body.com-barra{padding-bottom:84px}
       </div>
     </div>
     <div class="hero-texto">
+      <p class="hero-sub">Pare hoje de anunciar para curioso.</p>
       <p class="lead so-gestor">Seu cliente diz que só chega curioso e ameaça cancelar. A <b>Growth API</b> mostra à Meta quem comprou, e a campanha passa a buscar comprador.</p>
       <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
       <div class="proxima">
@@ -695,17 +712,37 @@ body.com-barra{padding-bottom:84px}
   </div>
 </section>
 
-<section class="faixa-fiscal" id="fiscal" aria-label="O que é o GRM Growth">
+<section class="faixa-fiscal" id="fiscal" aria-label="O que o GRM Growth faz">
   <div class="wrap">
-    <h2 class="so-gestor">Não somos um CRM. Somos o fiscal de leads do gestor de tráfego.</h2>
-    <h2 class="so-dono">Não somos um CRM. Somos o fiscal dos leads que o seu anúncio traz.</h2>
+    <h2 class="so-gestor">Somos o fiscal de leads do gestor de tráfego.</h2>
+    <h2 class="so-dono">Somos o fiscal dos leads que o seu anúncio traz.</h2>
     <p class="para-quem so-gestor">Feito para você, gestor, e não para o seu cliente.</p>
     <ul>
-      <li class="so-gestor">Veja em que etapa está cada lead do seu cliente e há quantos dias está parado. Lead 30 dias na mesma coluna não é culpa do anúncio.</li>
-      <li class="so-dono">Veja em que etapa está cada lead e há quantos dias está parado com o vendedor.</li>
-      <li>Cada avanço vai para a Meta: contato, pagamento iniciado e compra.</li>
-      <li>Você sabe qual anúncio vendeu, inclusive nas campanhas de WhatsApp.</li>
+      <li>Veja quem comprou no WhatsApp e informe a Meta com o evento de compra.</li>
+      <li>Saiba qual anúncio vendeu, mesmo com o atendimento no WhatsApp.</li>
+      <li>Conexão direta com a Meta, pela API de Conversões.</li>
     </ul>
+
+    <div class="caso">
+      <h3>Caso real: loteamento Baenga</h3>
+      <p class="caso-texto">No Gerenciador, o anúncio 1 parecia o vencedor. No quadro de leads, a venda veio do anúncio 5.</p>
+      <div class="caso-numeros">
+        <div class="caso-num"><small>Anúncio 1</small><b>R$ 1,59</b><span>por contato, 14 contatos</span><em>O mais barato</em></div>
+        <div class="caso-num vendeu"><small>Anúncio 5</small><b>R$ 2,39</b><span>por contato, 4 contatos</span><em>O que vendeu</em></div>
+      </div>
+      <p class="caso-texto">Olhando só o custo por contato, o anúncio que vendeu seria o primeiro a ser pausado.</p>
+      <div class="caso-prints">
+        <figure>
+          <figcaption>1. No Gerenciador de Anúncios</figcaption>
+          <div class="zoom" data-zoom data-w="805" data-h="417" data-cx="702" data-cy="350" data-r="210"><a class="tela" href="img/gerenciador-caso.webp"><img src="img/gerenciador-caso.webp" width="805" height="417" loading="lazy" alt="Gerenciador de Anúncios do loteamento: anúncio 1 com 14 contatos a R$ 1,59 e anúncio 5 com 4 contatos a R$ 2,39"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/gerenciador-caso.webp)"></span></div>
+        </figure>
+        <figure>
+          <figcaption>2. No quadro de leads do GRM Growth</figcaption>
+          <div class="zoom" data-zoom data-w="478" data-h="539" data-cx="288" data-cy="296" data-r="190"><a class="tela" href="img/kanban-caso.webp"><img src="img/kanban-caso.webp" width="478" height="539" loading="lazy" alt="Quadro de leads filtrado pela origem anúncio 5, com o lead na coluna Venda fechada"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/kanban-caso.webp)"></span></div>
+        </figure>
+      </div>
+      <p class="print-legenda caso-legenda">Prints reais da campanha. Dados do cliente borrados. Toque no print para ampliar.</p>
+    </div>
   </div>
 </section>
 
@@ -1004,7 +1041,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>A Meta já não sabe quem compra de mim?</summary><p>Não. A Meta sabe quem clicou e quem chamou no WhatsApp. A venda acontece dentro da conversa, fora do alcance do pixel. O GRM Growth leva essa informação de volta para ela.</p></details>
       <details><summary>É complicado de configurar?</summary><p>Você conecta o pixel e a plataforma faz a conexão com a Meta. Se travar em algo, nosso suporte faz uma call individual com você.</p></details>
       <details><summary>A equipe vai ter que atualizar o quadro de leads?</summary><p>Sim, e esse é o único trabalho: arrastar o card quando o lead avança. É exatamente esse movimento que ensina a Meta a trazer gente parecida com quem compra.</p></details>
-      <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth não é um CRM e não substitui o do seu cliente. Ele tem um quadro de leads próprio e também integra com qualquer CRM que exporte os dados das colunas.</p></details>
+      <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth tem quadro de leads próprio e também integra com qualquer CRM que exporte os dados das colunas.</p></details>
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
