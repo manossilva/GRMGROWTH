@@ -44,7 +44,7 @@ window.GRM_CONFIG = {
   // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
   // Deixe src vazio para mostrar o espaço reservado.
   videos: {
-    apresentacao: { src: "video/vsl.mp4", poster: "video/vsl.webp" },
+    apresentacao: { src: "video/vsl.mp4", poster: "video/vsl-capa.webp" },
     depoimentos: [
       { src: "video/depo-matheus.mp4", poster: "video/depo-matheus.webp", nome: "Matheus", negocio: "Construtora Virtus" },
       { src: "video/depo-danillo.mp4", poster: "video/depo-danillo.webp", nome: "Danillo", negocio: "Trat Fisioterapia" }
@@ -325,6 +325,15 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .player.chamando:not(.iniciado) .player-play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--verde);animation:anel 1.2s ease-out infinite}
 @keyframes saltar{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}}
 @keyframes anel{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+/* VSL: chamada para o play mais forte */
+.hero-player .player.chamando:not(.iniciado){border-color:var(--verde);animation:brilho-vsl 1.6s ease-in-out infinite}
+@keyframes brilho-vsl{0%,100%{box-shadow:0 0 0 1px var(--verde),0 0 24px rgba(58,225,127,.25)}50%{box-shadow:0 0 0 3px var(--verde),0 0 56px rgba(58,225,127,.6)}}
+.hero-player .player-play{width:104px;height:104px;margin:-52px 0 0 -52px;box-shadow:0 0 0 8px rgba(58,225,127,.25),0 14px 40px rgba(0,0,0,.6)}
+.hero-player .player-play svg{width:46px;height:46px;margin-left:6px}
+.hero-player .player.chamando:not(.iniciado) .player-play::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--verde);animation:anel 1.2s .6s ease-out infinite}
+.hero-player .toque-play{top:calc(50% + 72px);background:var(--verde);color:#0E0E0E;border:0;padding:10px 20px;font-size:1.1rem;box-shadow:0 8px 24px rgba(0,0,0,.55);animation:pulsar-toque 1.2s ease-in-out infinite}
+@keyframes pulsar-toque{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-player .player.chamando:not(.iniciado),.hero-player .toque-play{animation:none}}
 .player-barra{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:28px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));opacity:0;transition:opacity .2s ease;z-index:3}
 .player.iniciado .player-barra{opacity:1}
 .player-btn{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer;display:grid;place-items:center;color:var(--branco)}
