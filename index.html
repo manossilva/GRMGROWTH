@@ -17,8 +17,8 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutEssencial: "https://pay.kiwify.com.br/vrCCmCQ",  // Plano Basic: 1 conta, R$ 47,90/mês
-  checkoutPro: "https://pay.kiwify.com.br/xd9rASS",    // 3 contas, R$ 97/mês
+  checkoutEssencial: "https://pay.kiwify.com.br/vrCCmCQ",  // Plano Basic: 1 conta, R$ 47,90 no 1º mês, depois R$ 59,90
+  checkoutPro: "https://pay.kiwify.com.br/xd9rASS",    // 3 contas, R$ 97 no 1º mês, depois R$ 197
   checkoutAnual: "https://pay.kiwify.com.br/KDaf97Z",  // 3 contas, R$ 958/ano
   essencialCheio: "59,90",      // Basic: preço mostrado na página
   essencialLancamento: "47,90", // Basic: preço de lançamento, revelado no clique
@@ -29,8 +29,9 @@ window.GRM_CONFIG = {
   precoAnual: 958,
   anualPorMes: "79,83",
   parcelaAnual: "12x de R$ 99,08",
-  proAno: "1.164",           // 12 meses do Pro (12 x 97)
-  anualEconomia: 206,
+  proAno: "2.264",           // 12 meses do Pro mensal (97 no 1º mês + 11 x 197)
+  anualEconomia: 1306,
+  renovaManual: false,       // true quando o checkout for só Pix avulso (sem cartão nem Pix Automático): mostra "Só renova se gostar"
   garantiaPagina: 7,     // garantia mostrada na página
   garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
   perfilPadrao: "gestor",      // texto da página sem ?perfil= no link ("gestor" ou "dono")
@@ -348,7 +349,15 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .compra-topo{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--verde)}
 .compra-topo::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);box-shadow:0 0 0 4px rgba(58,225,127,.18)}
 .caixa-compra h2{margin-top:10px;font-size:clamp(1.45rem,5.4vw,1.85rem);line-height:1.15}
-.compra-sub{margin-top:8px;color:var(--texto-2);font-size:.95rem}
+.preco-compra{margin:18px 0 16px;padding:16px 18px;background:#161616;border:1px solid var(--linha);border-radius:12px}
+.pc-era{font-size:.95rem;color:var(--texto-2)}
+.pc-era s{color:#8A8889}
+.pc-agora{margin-top:4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pc-agora b{font-family:var(--display);font-weight:800;font-size:2.6rem;line-height:1;color:var(--branco)}
+.pc-agora span{font-size:1rem;color:var(--texto-2)}
+.pc-linha{margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.88rem;color:var(--texto-2)}
+.pc-desc{background:var(--verde);color:#0E0E0E;font-weight:700;border-radius:999px;padding:4px 10px}
+.caixa-renova{margin:0 0 14px;padding:12px 14px;border:1.5px solid var(--verde);border-radius:12px;font-weight:600;font-size:.92rem;color:var(--branco);text-align:center}
 .recibo{margin:20px 0 16px;background:#161616;border:1px solid var(--linha);border-radius:12px;padding:6px 16px}
 .recibo-linha{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid #242424;font-size:.92rem}
 .recibo-linha dt{color:var(--texto-2)}
@@ -388,8 +397,8 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 @media (max-width:560px){
   .caixa.caixa-compra{padding:22px 18px 14px}
   .caixa-compra h2{font-size:1.4rem}
-  .compra-sub{font-size:.88rem}
-  .recibo{margin:14px 0 12px;padding:2px 14px}
+  .preco-compra{margin:14px 0 12px;padding:14px}
+  .pc-agora b{font-size:2.2rem}
   .recibo-linha{padding:8px 0;font-size:.86rem}
   .recibo-total dd{font-size:1.9rem}
   .garantia-compra{padding:10px 12px;margin-bottom:14px}
@@ -406,22 +415,24 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .faixa-fiscal ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
 .faixa-fiscal li{position:relative;padding-left:22px;font-size:.98rem;line-height:1.45}
 .faixa-fiscal li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:2px;background:#141414}
-.caso{margin-top:32px;padding-top:28px;border-top:2px solid rgba(20,20,20,.18)}
+.faixa-fiscal li{background:#FFE47A;border:2px solid #141414;border-radius:12px;padding:14px 16px 14px 40px}
+.faixa-fiscal li::before{left:16px;top:calc(14px + .42em)}
+.caso{margin-top:36px}
 .caso h3{font-size:1.3rem}
-.caso-texto{margin-top:8px;max-width:60ch;font-size:1.02rem}
-.caso-numeros{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 14px;max-width:560px}
-.caso-num{background:#141414;color:var(--branco);border-radius:12px;padding:16px}
+.caso-passos{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px;align-items:stretch}
+.caso-caixa{background:#FFE47A;border:2px solid #141414;border-radius:16px;padding:18px}
+.caso-etapa{font-family:var(--display);font-weight:800;font-size:1.05rem}
+.caso-revela{margin:12px 0 14px;font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1.2}
+.caso-numeros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.caso-num{background:#141414;color:var(--branco);border-radius:12px;padding:14px}
 .caso-num small{display:block;font-size:.85rem;color:var(--texto-2)}
-.caso-num b{display:block;font-family:var(--display);font-weight:800;font-size:1.7rem;line-height:1.1;margin-top:6px}
-.caso-num span{display:block;font-size:.88rem;color:var(--texto-2);margin-top:2px}
-.caso-num em{display:inline-block;margin-top:12px;font-style:normal;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #555;color:var(--texto-2)}
-.caso-num.vendeu{box-shadow:inset 0 0 0 2px var(--verde)}
-.caso-num.vendeu em{background:var(--verde);border-color:var(--verde);color:#0E0E0E}
-.caso-prints{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;margin-top:24px;align-items:start}
-.caso-prints figcaption{font-family:var(--display);font-weight:700;font-size:.95rem;margin-bottom:10px}
-.caso-prints .zoom img{width:100%;height:auto;border-radius:8px}
+.caso-num b{display:block;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1;margin-top:6px}
+.caso-num span{display:block;font-size:.85rem;color:var(--texto-2);margin-top:2px}
+.caso-num em{display:inline-block;margin-top:10px;font-style:normal;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #555;color:var(--texto-2)}
+.caso-caixa .zoom img{width:100%;height:auto;border-radius:8px}
+.caso-conclusao{margin-top:16px;background:#141414;color:var(--branco);border-radius:16px;padding:18px 20px;font-family:var(--display);font-weight:800;font-size:1.2rem;line-height:1.3}
 .faixa-fiscal .caso-legenda{color:#3D3A2A}
-@media (max-width:900px){.faixa-fiscal ul{grid-template-columns:1fr}.caso-prints{grid-template-columns:1fr}}
+@media (max-width:900px){.faixa-fiscal ul{grid-template-columns:1fr}.caso-passos{grid-template-columns:1fr}}
 @media (max-width:560px){.faixa-fiscal{padding:28px 0}}
 
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
@@ -725,22 +736,22 @@ body.com-barra{padding-bottom:84px}
 
     <div class="caso">
       <h3>Caso real: loteamento Baenga</h3>
-      <p class="caso-texto">No Gerenciador, o anúncio 1 parecia o vencedor. No quadro de leads, a venda veio do anúncio 5.</p>
-      <div class="caso-numeros">
-        <div class="caso-num"><small>Anúncio 1</small><b>R$ 1,59</b><span>por contato, 14 contatos</span><em>O mais barato</em></div>
-        <div class="caso-num vendeu"><small>Anúncio 5</small><b>R$ 2,39</b><span>por contato, 4 contatos</span><em>O que vendeu</em></div>
-      </div>
-      <p class="caso-texto">Olhando só o custo por contato, o anúncio que vendeu seria o primeiro a ser pausado.</p>
-      <div class="caso-prints">
-        <figure>
-          <figcaption>1. No Gerenciador de Anúncios</figcaption>
+      <div class="caso-passos">
+        <div class="caso-caixa">
+          <p class="caso-etapa">1. O Gerenciador mostrava</p>
+          <div class="caso-numeros">
+            <div class="caso-num"><small>Anúncio 1</small><b>R$ 1,59</b><span>por contato, 14 contatos</span><em>O mais barato</em></div>
+            <div class="caso-num vendeu"><small>Anúncio 5</small><b>R$ 2,39</b><span>por contato, 4 contatos</span><em>O mais caro</em></div>
+          </div>
           <div class="zoom" data-zoom data-w="805" data-h="417" data-cx="702" data-cy="350" data-r="210"><a class="tela" href="img/gerenciador-caso.webp"><img src="img/gerenciador-caso.webp" width="805" height="417" loading="lazy" alt="Gerenciador de Anúncios do loteamento: anúncio 1 com 14 contatos a R$ 1,59 e anúncio 5 com 4 contatos a R$ 2,39"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/gerenciador-caso.webp)"></span></div>
-        </figure>
-        <figure>
-          <figcaption>2. No quadro de leads do GRM Growth</figcaption>
+        </div>
+        <div class="caso-caixa">
+          <p class="caso-etapa">2. O quadro de leads mostrou</p>
+          <p class="caso-revela">A venda fechada veio do anúncio&nbsp;5.</p>
           <div class="zoom" data-zoom data-w="478" data-h="539" data-cx="288" data-cy="296" data-r="190"><a class="tela" href="img/kanban-caso.webp"><img src="img/kanban-caso.webp" width="478" height="539" loading="lazy" alt="Quadro de leads filtrado pela origem anúncio 5, com o lead na coluna Venda fechada"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/kanban-caso.webp)"></span></div>
-        </figure>
+        </div>
       </div>
+      <p class="caso-conclusao">Olhando só o custo por contato, o anúncio que vendeu seria o primeiro a ser pausado.</p>
       <p class="print-legenda caso-legenda">Prints reais da campanha. Dados do cliente borrados. Toque no print para ampliar.</p>
     </div>
   </div>
@@ -976,12 +987,12 @@ body.com-barra{padding-bottom:84px}
         <span class="selo selo-sutil">Maior economia</span>
         <h3>Plano Pro anual</h3>
         <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
-        <div class="preco"><span class="valor">R$ 958<small> /ano</small></span></div>
-        <p class="preco-depois">À vista sai a R$ 79,83 por mês. Ou 12x de R$ 99,08 no cartão.</p>
+        <div class="preco"><span class="valor">R$ 79,83<small> /mês</small></span></div>
+        <p class="preco-depois">Plano anual: R$ 958 pagos de uma vez, ou 12x de R$ 99,08 no cartão.</p>
         <ul>
           <li>Tudo do plano Pro</li>
           <li>12 meses de acesso, pagando uma vez só</li>
-          <li>R$ 206 a menos que 12 meses do Pro</li>
+          <li>R$ 1.306 a menos que 12 meses do Pro mensal</li>
         </ul>
         <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o Pro anual</a>
       </div>
@@ -990,7 +1001,7 @@ body.com-barra{padding-bottom:84px}
         <h3>Plano Basic</h3>
         <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Cancele quando quiser.</p>
         <div class="preco"><span class="valor">R$ 59,90<small> /mês</small></span></div>
-        <p class="preco-teaser">Clique em assinar e veja o preço de lançamento.</p>
+        <p class="preco-teaser">Clique em assinar e veja o preço do 1º mês.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
           <li>Quadro de leads com colunas ligadas a eventos</li>
@@ -1005,7 +1016,7 @@ body.com-barra{padding-bottom:84px}
         <h3>Plano Pro</h3>
         <p class="limite">3 contas de anúncio, até 10 mil leads por mês. Cancele quando quiser.</p>
         <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
-        <p class="preco-teaser" data-cupom-status>Gire a roleta e ganhe R$ 100 de desconto por mês.</p>
+        <p class="preco-teaser" data-cupom-status>Gire a roleta e ganhe R$ 100 de desconto no 1º mês.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
           <li>Quadro de leads com colunas ligadas a eventos</li>
@@ -1045,7 +1056,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto por mês no plano Pro, que sai de R$ 197 por R$ 97. No plano Basic, os 100 primeiros pagam R$ 47,90 por mês em vez de R$ 59,90.</p></details>
+      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto no 1º mês do plano Pro, que sai por R$ 97 e depois fica R$ 197 por mês. No plano Basic, os 100 primeiros pagam R$ 47,90 no 1º mês e depois R$ 59,90.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -1105,7 +1116,7 @@ body.com-barra{padding-bottom:84px}
 
     <div class="passo-modal ativo" data-passo="roleta">
       <h2 id="modal-titulo">Gire a roleta de lançamento</h2>
-      <p class="sub">Tem R$ 100 de desconto por mês no plano Pro esperando por você.</p>
+      <p class="sub">Tem R$ 100 de desconto no 1º mês do plano Pro esperando por você.</p>
       <div class="roda-area">
         <div class="ponteiro" aria-hidden="true"></div>
         <svg viewBox="0 0 200 200" aria-hidden="true"><g id="roda"></g></svg>
@@ -1117,8 +1128,8 @@ body.com-barra{padding-bottom:84px}
 
     <div class="passo-modal ganhou" data-passo="ganhou">
       <h2>Você ganhou <em>R$ 100 de desconto</em></h2>
-      <p class="sub">por mês no plano Pro. O valor com desconto aparece quando você clicar em assinar.</p>
-      <div class="preco-ganho"><b style="font-size:2.6rem;white-space:nowrap">R$ 100 OFF</b><small style="display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2)">todo mês</small></div>
+      <p class="sub">no 1º mês do plano Pro. O valor com desconto aparece quando você clicar em assinar.</p>
+      <div class="preco-ganho"><b style="font-size:2.6rem;white-space:nowrap">R$ 100 OFF</b><small style="display:block;font-family:var(--corpo);font-size:.9rem;color:var(--texto-2)">no 1º mês</small></div>
       <div><button class="btn btn-primario" type="button" data-ir-video>Assistir à apresentação</button></div>
       <p class="aviso-roleta">O desconto fica salvo nesta página. Ação de lançamento: todos os participantes recebem.</p>
     </div>
@@ -1130,21 +1141,25 @@ body.com-barra{padding-bottom:84px}
   <div class="caixa caixa-compra">
     <button class="fechar" type="button" aria-label="Fechar" data-fechar-compra>×</button>
     <div class="compra-cabeca">
-      <p class="compra-topo" data-compra-topo>Você está entre os 100 primeiros</p>
-      <h2 id="compra-titulo" data-compra-titulo>Seu primeiro mês sai por R$ 47</h2>
-      <p class="compra-sub" data-compra-sub></p>
+      <p class="compra-topo" data-compra-topo>Preço de lançamento</p>
+      <h2 id="compra-titulo" data-compra-titulo>Plano Pro</h2>
     </div>
-    <dl class="recibo" data-recibo></dl>
+    <div class="preco-compra">
+      <p class="pc-era">De <s data-pc-era>R$ 197/mês</s></p>
+      <p class="pc-agora"><b data-pc-agora>R$ 97</b> <span data-pc-quando>no 1º mês</span></p>
+      <p class="pc-linha"><span class="pc-desc" data-pc-desc>− R$ 100</span> <span data-pc-depois>Depois R$ 197/mês</span></p>
+    </div>
     <div class="garantia-compra">
       <div class="anel14" data-anel aria-hidden="true">
         <svg viewBox="0 0 64 64"><circle class="anel-trilho" cx="32" cy="32" r="28"/><circle class="anel-progresso" cx="32" cy="32" r="28"/></svg>
         <span class="anel-centro"><b data-anel-num>14</b><small>dias</small></span>
         <i class="anel-check"></i>
       </div>
-      <p><strong>Garantia dobrada: 14 dias.</strong> Na página eram 7. Testou e não gostou? Devolvemos 100% do valor, sem perguntas.</p>
+      <p><strong>Garantia dobrada: 14 dias.</strong> Não gostou, devolvemos tudo.</p>
     </div>
+    <p class="caixa-renova" data-caixa-renova>Sem fidelidade: cancele quando quiser.</p>
     <a href="#" class="btn btn-primario btn-compra" data-ir-pagamento>Ir para o pagamento</a>
-    <p class="compra-seguro">Pagamento seguro pela Kiwify, no Pix ou no cartão.</p>
+    <p class="compra-seguro">Pagamento seguro pela Kiwify.</p>
   </div>
 </div>
 
@@ -1180,8 +1195,8 @@ body.com-barra{padding-bottom:84px}
     var status = $('[data-cupom-status]');
     var desconto = C.precoCheio - C.precoLancamento;
     if(status) status.textContent = estado.cupom
-      ? 'Desconto de R$ ' + desconto + ' por mês liberado. Ele aparece quando você clicar em assinar.'
-      : 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto por mês.';
+      ? 'Desconto de R$ ' + desconto + ' no 1º mês liberado. Ele aparece quando você clicar em assinar.'
+      : 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto no 1º mês.';
   }
 
   // ---------- checkout: popup dos 100 primeiros + garantia, depois Kiwify com UTMs ----------
@@ -1225,36 +1240,27 @@ body.com-barra{padding-bottom:84px}
   }
   function abrirCompra(tipo){
     tipoCompra = tipo;
-    var gestor = estado.perfil !== 'dono';
-    var recibo = $('[data-recibo]');
-    recibo.innerHTML = '';
+    var p;
     if(tipo === 'anual'){
-      $('[data-compra-topo]').textContent = 'Plano Pro anual, a maior economia';
-      $('[data-compra-titulo]').textContent = '12 meses por ' + reais(C.precoAnual);
-      $('[data-compra-sub]').textContent = gestor ? 'Prove o ROI de até 3 clientes o ano inteiro.' : 'Um ano anunciando para quem compra, pagando uma vez só.';
-      recibo.appendChild(linhaRecibo('Plano Pro anual', '3 contas', '', 'até 10 mil leads por mês'));
-      recibo.appendChild(linhaRecibo('12 meses do Pro', 'R$ ' + C.proAno, 'corte'));
-      recibo.appendChild(linhaRecibo('Economia', '− ' + reais(C.anualEconomia), 'ganho'));
-      recibo.appendChild(linhaRecibo('No cartão', C.parcelaAnual));
-      recibo.appendChild(linhaRecibo('À vista', reais(C.precoAnual), '', 'sai a R$ ' + C.anualPorMes + ' por mês', true));
+      p = { topo: 'Maior economia', titulo: 'Plano Pro anual', era: 'R$ ' + C.proAno + ' no ano', agora: 'R$ ' + C.anualPorMes, quando: 'por mês',
+            desc: '− R$ ' + C.anualEconomia.toLocaleString('pt-BR') + ' no ano', depois: reais(C.precoAnual) + ' por ano, pagos de uma vez' };
     } else if(tipo === 'essencial'){
-      $('[data-compra-topo]').textContent = 'Você está entre os ' + C.vagas + ' primeiros';
-      $('[data-compra-titulo]').textContent = 'Plano Basic por R$ ' + C.essencialLancamento + ' por mês';
-      $('[data-compra-sub]').textContent = gestor ? 'Comece hoje a mostrar ao seu cliente quanto cada anúncio vendeu.' : 'Comece hoje a anunciar para quem compra, não para quem clica.';
-      recibo.appendChild(linhaRecibo('Plano Basic', '1 conta', '', 'até 1 mil leads por mês'));
-      recibo.appendChild(linhaRecibo('Preço cheio', 'R$ ' + C.essencialCheio + '/mês', 'corte'));
-      recibo.appendChild(linhaRecibo('Lançamento ' + C.vagas + ' primeiros', 'R$ ' + C.essencialLancamento + '/mês', 'ganho'));
-      recibo.appendChild(linhaRecibo('Hoje você paga', 'R$ ' + C.essencialLancamento, '', 'por mês, cancele quando quiser', true));
+      p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'Plano Basic', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'no 1º mês',
+            desc: '− R$ 12', depois: 'Depois R$ ' + C.essencialCheio + '/mês' };
     } else {
-      $('[data-compra-topo]').textContent = estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento';
-      $('[data-compra-titulo]').textContent = 'Plano Pro por ' + reais(C.precoLancamento) + ' por mês';
-      $('[data-compra-sub]').textContent = gestor ? 'Prove o ROI de até 3 clientes, com relatório para cada um.' : 'Até 3 contas de anúncio e 10 mil leads por mês.';
-      recibo.appendChild(linhaRecibo('Plano Pro', '3 contas', '', 'até 10 mil leads por mês'));
-      recibo.appendChild(linhaRecibo('Preço cheio', reais(C.precoCheio) + '/mês', 'corte'));
-      if(estado.cupom) recibo.appendChild(linhaRecibo('Desconto da roleta', '− ' + reais(C.precoCheio - C.precoLancamento) + '/mês', 'ganho'));
-      else recibo.appendChild(linhaRecibo('Preço de lançamento', reais(C.precoLancamento) + '/mês', 'ganho'));
-      recibo.appendChild(linhaRecibo('Hoje você paga', reais(C.precoLancamento), '', 'por mês, cancele quando quiser', true));
+      p = { topo: estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento', titulo: 'Plano Pro', era: reais(C.precoCheio) + '/mês', agora: reais(C.precoLancamento), quando: 'no 1º mês',
+            desc: '− ' + reais(C.precoCheio - C.precoLancamento), depois: 'Depois ' + reais(C.precoCheio) + '/mês' };
     }
+    $('[data-compra-topo]').textContent = p.topo;
+    $('[data-compra-titulo]').textContent = p.titulo;
+    $('[data-pc-era]').textContent = p.era;
+    $('[data-pc-agora]').textContent = p.agora;
+    $('[data-pc-quando]').textContent = p.quando;
+    $('[data-pc-desc]').textContent = p.desc;
+    $('[data-pc-depois]').textContent = p.depois;
+    $('[data-caixa-renova]').textContent = C.renovaManual
+      ? 'Só renova se você gostar: sem cartão cadastrado nem Pix recorrente.'
+      : 'Sem fidelidade: cancele quando quiser.';
     // link real para a Kiwify: o GA4 acrescenta o parâmetro _gl no toque/clique (linker)
     $('[data-ir-pagamento]').href = urlCheckout(tipo);
     modalCompra.classList.remove('aberto'); void modalCompra.offsetWidth;
