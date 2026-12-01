@@ -308,6 +308,10 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .player-play{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;border:0;background:var(--verde);cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:2;transition:opacity .2s ease}
 .player-play svg{width:34px;height:34px;fill:#0E0E0E;margin-left:4px}
 .player.tocando .player-play{opacity:0;pointer-events:none}
+.player.carregando .player-play{opacity:1;pointer-events:none;animation:none}
+.player.carregando .player-play svg{opacity:0}
+.player.carregando .player-play::before{content:"";position:absolute;inset:22px;border-radius:50%;border:4px solid rgba(14,14,14,.25);border-top-color:#0E0E0E;animation:girar-carga .8s linear infinite}
+@keyframes girar-carga{to{transform:rotate(360deg)}}
 .player.chamando:not(.iniciado) .player-play{animation:saltar 1.2s ease-in-out infinite}
 .player.chamando:not(.iniciado) .player-play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--verde);animation:anel 1.2s ease-out infinite}
 @keyframes saltar{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}}
@@ -393,6 +397,16 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 }
 @media (prefers-reduced-motion:reduce){.modal.aberto .caixa-compra > *{animation:none}.anel14.anima .anel-progresso{animation:none;stroke-dashoffset:0}}
 .selo-sutil{background:transparent !important;color:#0F8A47 !important;border:1.5px solid #0F8A47}
+
+/* faixa: não somos um CRM (amarelo de fiscalização, fora da paleta de propósito) */
+.faixa-fiscal{background:#FFD23F;color:#141414;padding:36px 0}
+.faixa-fiscal h2{font-size:clamp(1.35rem,3.2vw,2rem);max-width:30ch}
+.faixa-fiscal .para-quem{margin-top:10px;font-weight:600;font-size:1.02rem}
+.faixa-fiscal ul{list-style:none;margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px 28px}
+.faixa-fiscal li{position:relative;padding-left:22px;font-size:.98rem;line-height:1.45}
+.faixa-fiscal li::before{content:"";position:absolute;left:0;top:.42em;width:10px;height:10px;border-radius:2px;background:#141414}
+@media (max-width:900px){.faixa-fiscal ul{grid-template-columns:1fr}}
+@media (max-width:560px){.faixa-fiscal{padding:28px 0}}
 
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
 .visor{position:fixed;inset:0;z-index:120;background:#0E0E0E;display:none;flex-direction:column}
@@ -681,17 +695,31 @@ body.com-barra{padding-bottom:84px}
   </div>
 </section>
 
+<section class="faixa-fiscal" id="fiscal" aria-label="O que é o GRM Growth">
+  <div class="wrap">
+    <h2 class="so-gestor">Não somos um CRM. Somos o fiscal de leads do gestor de tráfego.</h2>
+    <h2 class="so-dono">Não somos um CRM. Somos o fiscal dos leads que o seu anúncio traz.</h2>
+    <p class="para-quem so-gestor">Feito para você, gestor, e não para o seu cliente.</p>
+    <ul>
+      <li class="so-gestor">Veja em que etapa está cada lead do seu cliente e há quantos dias está parado. Lead 30 dias na mesma coluna não é culpa do anúncio.</li>
+      <li class="so-dono">Veja em que etapa está cada lead e há quantos dias está parado com o vendedor.</li>
+      <li>Cada avanço vai para a Meta: contato, pagamento iniciado e compra.</li>
+      <li>Você sabe qual anúncio vendeu, inclusive nas campanhas de WhatsApp.</li>
+    </ul>
+  </div>
+</section>
+
 <section class="secao-como" id="como">
   <div class="wrap como-grid">
     <div>
       <h2 class="so-gestor h-destaque">Arraste o card. A Meta recebe o evento.</h2>
       <h2 class="so-dono h-destaque">Seu vendedor arrasta o card. A Meta aprende quem compra.</h2>
-      <p class="lead so-gestor" style="margin-top:20px">Cada coluna do CRM é um dos 14 eventos da Meta. Moveu o lead, o evento vai pela API de Conversões com o anúncio de origem.</p>
+      <p class="lead so-gestor" style="margin-top:20px">Cada coluna do quadro de leads é um dos 14 eventos da Meta. Moveu o lead, o evento vai pela API de Conversões com o anúncio de origem.</p>
       <p class="lead so-dono" style="margin-top:20px">Cada coluna é uma etapa da venda. Mudou o cliente de coluna, a Meta fica sabendo e passa a buscar gente parecida.</p>
     </div>
-    <div class="fluxo" data-fluxo role="img" aria-label="Ilustração: quando o card muda de coluna no CRM, a Meta recebe o evento correspondente no Gerenciador de Eventos">
+    <div class="fluxo" data-fluxo role="img" aria-label="Ilustração: quando o card muda de coluna no quadro de leads, a Meta recebe o evento correspondente no Gerenciador de Eventos">
       <div class="painel">
-        <div class="painel-topo"><b>CRM do GRM Growth</b></div>
+        <div class="painel-topo"><b>Quadro de leads do GRM Growth</b></div>
         <div class="colunas">
           <div class="col" data-col>
             <div class="col-topo"><span>Novo lead</span><em class="ev">Lead</em></div>
@@ -764,7 +792,7 @@ body.com-barra{padding-bottom:84px}
           <p>O vendedor arrasta o card de onde estiver.</p>
         </div>
         <figure class="tela">
-          <a href="img/kanban.webp"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="CRM do GRM Growth com colunas ligadas a eventos da Meta"></a>
+          <a href="img/kanban.webp"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="Quadro de leads do GRM Growth com colunas ligadas a eventos da Meta"></a>
         </figure>
       </div>
     </div>
@@ -867,7 +895,7 @@ body.com-barra{padding-bottom:84px}
       <p class="lead texto so-dono" style="margin-top:18px">Um clique e sai o PDF com faturamento, funil e vendas por anúncio e por vendedor.</p>
       <ol class="relatorio-itens">
         <li><span><b>Resumo executivo:</b> faturamento, ticket médio, conversão e agendamentos</span></li>
-        <li><span><b>Funil de conversão,</b> etapa por etapa do CRM</span></li>
+        <li><span><b>Funil de conversão,</b> etapa por etapa do quadro de leads</span></li>
         <li><span><b>Vendas por categoria</b> e produto</span></li>
         <li><span><b>Leads, agendamentos e vendas por anúncio</b> da Meta</span></li>
         <li><span><b>Desempenho por vendedor</b></span></li>
@@ -928,7 +956,7 @@ body.com-barra{padding-bottom:84px}
         <p class="preco-teaser">Clique em assinar e veja o preço de lançamento.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
-          <li>CRM com colunas ligadas a eventos</li>
+          <li>Quadro de leads com colunas ligadas a eventos</li>
           <li>Relatório de vendas por anúncio</li>
           <li>Suporte e call de configuração</li>
         </ul>
@@ -943,7 +971,7 @@ body.com-barra{padding-bottom:84px}
         <p class="preco-teaser" data-cupom-status>Gire a roleta e ganhe R$ 100 de desconto por mês.</p>
         <ul>
           <li>Growth API com os 14 eventos da Meta</li>
-          <li>CRM com colunas ligadas a eventos</li>
+          <li>Quadro de leads com colunas ligadas a eventos</li>
           <li>3 contas e até 10 mil leads por mês</li>
           <li>Relatório para cada cliente</li>
           <li>Suporte e call individual de configuração</li>
@@ -975,8 +1003,8 @@ body.com-barra{padding-bottom:84px}
     <div class="faq">
       <details><summary>A Meta já não sabe quem compra de mim?</summary><p>Não. A Meta sabe quem clicou e quem chamou no WhatsApp. A venda acontece dentro da conversa, fora do alcance do pixel. O GRM Growth leva essa informação de volta para ela.</p></details>
       <details><summary>É complicado de configurar?</summary><p>Você conecta o pixel e a plataforma faz a conexão com a Meta. Se travar em algo, nosso suporte faz uma call individual com você.</p></details>
-      <details><summary>Minha equipe vai ter que atualizar o CRM?</summary><p>Sim, e esse é o único trabalho: arrastar o card quando o lead avança. É exatamente esse movimento que ensina a Meta a trazer gente parecida com quem compra.</p></details>
-      <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth tem CRM próprio, mas também integra com qualquer CRM que exporte os dados das colunas.</p></details>
+      <details><summary>A equipe vai ter que atualizar o quadro de leads?</summary><p>Sim, e esse é o único trabalho: arrastar o card quando o lead avança. É exatamente esse movimento que ensina a Meta a trazer gente parecida com quem compra.</p></details>
+      <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth não é um CRM e não substitui o do seu cliente. Ele tem um quadro de leads próprio e também integra com qualquer CRM que exporte os dados das colunas.</p></details>
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
@@ -1017,12 +1045,7 @@ body.com-barra{padding-bottom:84px}
 </div>
 
 <!-- BARRA FIXA -->
-<div class="barra" data-barra role="region" aria-label="Seu desconto">
-  <div class="wrap">
-    <p data-barra-texto>Desconto de <b>R$ 100 por mês</b> liberado no plano Pro</p>
-    <a href="#oferta" class="btn btn-primario" data-barra-btn>Ver oferta</a>
-  </div>
-</div>
+
 
 <!-- MODAL: PERFIL + ROLETA -->
 <div class="visor" data-visor role="dialog" aria-modal="true" aria-labelledby="visor-titulo">
@@ -1117,19 +1140,11 @@ body.com-barra{padding-bottom:84px}
 
   // ---------- preços ----------
   function aplicarPrecos(){
-    var status = $('[data-cupom-status]'), barraBtn = $('[data-barra-btn]');
+    var status = $('[data-cupom-status]');
     var desconto = C.precoCheio - C.precoLancamento;
-    if(estado.cupom){
-      if(status) status.textContent = 'Desconto de R$ ' + desconto + ' por mês liberado. Ele aparece quando você clicar em assinar.';
-      $('[data-barra-texto]').innerHTML = 'Desconto de <b>' + reais(desconto) + ' por mês</b> liberado no plano Pro';
-      barraBtn.textContent = 'Ver oferta';
-      barraBtn.onclick = null;
-    } else {
-      if(status) status.textContent = 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto por mês.';
-      $('[data-barra-texto]').innerHTML = 'Gire a roleta e ganhe <b>' + reais(desconto) + ' de desconto</b>';
-      barraBtn.textContent = 'Girar a roleta';
-      barraBtn.onclick = function(e){ e.preventDefault(); abrirModal('roleta'); };
-    }
+    if(status) status.textContent = estado.cupom
+      ? 'Desconto de R$ ' + desconto + ' por mês liberado. Ele aparece quando você clicar em assinar.'
+      : 'Gire a roleta e ganhe R$ ' + desconto + ' de desconto por mês.';
   }
 
   // ---------- checkout: popup dos 100 primeiros + garantia, depois Kiwify com UTMs ----------
@@ -1382,7 +1397,6 @@ body.com-barra{padding-bottom:84px}
   function abrirModal(passo){ modal.classList.add('aberto'); mostrarPasso(passo); }
   function fecharModal(){
     modal.classList.remove('aberto');
-    $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
     chamarPlay();
   }
   $('[data-fechar]').addEventListener('click', fecharModal);
@@ -1623,14 +1637,26 @@ body.com-barra{padding-bottom:84px}
       if(!temVideo) return;
       if(!v.getAttribute('src')) v.setAttribute('src', cfg.src); // só baixa o vídeo no primeiro play
       players.forEach(function(o){ if(o !== v) o.pause(); });
-      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){});
+      if(v.readyState < 3) el.classList.add('carregando'); // mostra que está carregando, em vez de parecer travado
+      var pr = v.play(); if(pr && pr.catch) pr.catch(function(){ el.classList.remove('carregando'); });
     }
     play.addEventListener('click', tocar);
-    v.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
+    // toque no vídeo enquanto carrega não pausa (antes, o segundo toque pausava antes de começar)
+    v.addEventListener('click', function(){ if(el.classList.contains('carregando')) return; v.paused ? tocar() : v.pause(); });
+    v.addEventListener('playing', function(){ el.classList.remove('carregando'); });
+    v.addEventListener('waiting', function(){ if(!v.paused) el.classList.add('carregando'); });
+    v.addEventListener('error', function(){ el.classList.remove('carregando'); });
+    // depoimentos: começa a preparar o vídeo quando a pessoa chega perto da seção
+    if(temVideo && !el.dataset.player && 'IntersectionObserver' in window){
+      var obsPre = new IntersectionObserver(function(it){
+        if(it[0].isIntersecting){ obsPre.disconnect(); if(!v.getAttribute('src')){ v.preload = 'metadata'; v.setAttribute('src', cfg.src); } }
+      }, { rootMargin: '400px' });
+      obsPre.observe(el);
+    }
     bPausa.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
     bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; });
     v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
-    v.addEventListener('pause', function(){ el.classList.remove('tocando'); bPausa.innerHTML = ICONES.play; });
+    v.addEventListener('pause', function(){ el.classList.remove('tocando', 'carregando'); bPausa.innerHTML = ICONES.play; });
     var nomeVideo = el.dataset.player || (cfg && cfg.nome ? 'depoimento ' + cfg.nome : 'depoimento');
     var marcos = [10,20,25,30,40,50,60,70,75,80,90,100], enviados = {}, maxSeg = 0;
     function parou(){
@@ -1779,13 +1805,6 @@ body.com-barra{padding-bottom:84px}
     obs.observe(selo);
   })();
 
-  // ---------- barra some enquanto a oferta está na tela ----------
-  (function(){
-    var oferta = document.getElementById('oferta'), barra = $('[data-barra]');
-    if(!oferta || !barra || !('IntersectionObserver' in window)) return;
-    new IntersectionObserver(function(it){ barra.classList.toggle('oculta', it[0].isIntersecting); }, { threshold: 0.15 }).observe(oferta);
-  })();
-
   // ---------- seções vistas ----------
   if('IntersectionObserver' in window){
     var vistas = {};
@@ -1814,7 +1833,6 @@ body.com-barra{padding-bottom:84px}
   aplicarPrecos();
   evento('ViewContent', { content_name: 'Página GRM Growth', perfil: perfil });
   if(cupomSalvo){
-    $('[data-barra]').classList.add('visivel'); document.body.classList.add('com-barra');
     chamarPlay();
   } else {
     abrirModal('roleta');
