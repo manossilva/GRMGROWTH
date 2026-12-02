@@ -467,6 +467,20 @@ body:has(.modal.aberto) [data-cookies],body:has(.visor.aberto) [data-cookies]{di
 .contagem-barra{height:4px;border-radius:4px;background:#2A2A2A;overflow:hidden;margin-bottom:12px}
 .contagem-barra i{display:block;height:100%;width:0;background:var(--verde)}
 
+/* faixa animada antes dos depoimentos */
+.faixa-marquee{padding:0;background:var(--verde);color:#0E0E0E;overflow:hidden;border-block:2px solid #0E0E0E}
+.marquee-trilho{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee-grupo{display:flex;flex:none}
+.marquee-grupo span{display:flex;align-items:center;gap:22px;padding:16px 22px 16px 0;font-family:var(--display);font-weight:800;font-size:clamp(1.05rem,2.4vw,1.4rem);white-space:nowrap}
+.marquee-grupo span::after{content:"";width:10px;height:10px;border-radius:2px;background:#0E0E0E;flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee-trilho{animation:none}}
+/* depoimentos com fundo próprio, para segurar a atenção */
+.secao-depo{background:#0F2A1E;border-bottom:1px solid #1E4A35}
+.secao-depo .texto{color:var(--branco)}
+.secao-depo .depo figcaption span{color:#9DBFAE}
+.secao-depo .carrossel-seta{border-color:#2E6A4E}
+
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
 .visor{position:fixed;inset:0;z-index:120;background:#0E0E0E;display:none;flex-direction:column}
 .visor.aberto{display:flex}
@@ -946,26 +960,26 @@ body.com-barra{padding-bottom:84px}
   </div>
 </section>
 
-<!-- 6. AUTOR -->
-<section class="faixa-escura" id="autor">
+<section class="faixa-marquee" aria-label="Depoimentos de clientes a seguir">
+  <div class="marquee-trilho" aria-hidden="true"><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div></div>
+</section>
+
+<section class="secao-depo" id="depoimentos">
   <div class="wrap">
-    <div class="autor">
-      <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, sócio do GRM Growth responsável pelo marketing"></div>
-      <div>
-        <h2>Nasceu dentro de uma imobiliária. Hoje funciona para qualquer negócio.</h2>
-        <p class="lead texto" style="margin-top:20px">Criado pelo Gleydson para a GRM e testado nas contas dos nossos clientes. Eu sou o Ramon, o sócio que roda as campanhas com ele.</p>
-        <div class="numeros-autor">
-          <div><b>+R$ 100 mil</b><span>investidos em Meta Ads nas contas de clientes</span></div>
-          <div><b>R$ 100 mil em 7 dias</b><span class="so-gestor">em vendas no imobiliário, o nosso 6 em 7</span><span class="so-dono">em vendas no mercado imobiliário</span></div>
-          <div><b>8 meses</b><span>de desenvolvimento antes de abrir para outros negócios</span></div>
-        </div>
-      </div>
+    <h2 class="texto">Quem já usa, conta</h2>
+    <div class="carrossel" data-carrossel tabindex="0" aria-label="Depoimentos em vídeo"></div>
+    <div class="carrossel-nav">
+      <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="carrossel-pontos" data-pontos></div>
+      <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <div class="proxima">
       <a href="#relatorio" class="btn btn-primario"><span class="so-gestor">Ver o relatório que o cliente recebe</span><span class="so-dono">Ver o relatório de vendas</span></a>
     </div>
   </div>
 </section>
+
+
 
 <section id="relatorio">
   <div class="wrap relatorio-grid">
@@ -993,24 +1007,10 @@ body.com-barra{padding-bottom:84px}
     </div>
   </div>
   <div class="wrap proxima">
-    <a href="#depoimentos" class="btn btn-primario" data-link-depoimentos>Ver quem já usa</a>
+    <a href="#oferta" class="btn btn-primario">Ver a oferta de lançamento</a>
   </div>
 </section>
 
-<section class="faixa-escura" id="depoimentos">
-  <div class="wrap">
-    <h2 class="texto">Quem já usa, conta</h2>
-    <div class="carrossel" data-carrossel tabindex="0" aria-label="Depoimentos em vídeo"></div>
-    <div class="carrossel-nav">
-      <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="carrossel-pontos" data-pontos></div>
-      <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="proxima">
-      <a href="#oferta" class="btn btn-primario">Ver a oferta de lançamento</a>
-    </div>
-  </div>
-</section>
 
 <section class="oferta-clara" id="oferta">
   <div class="wrap">
@@ -1073,12 +1073,33 @@ body.com-barra{padding-bottom:84px}
       </div>
     </div>
     <div class="proxima">
+      <a href="#autor" class="btn btn-primario">Ver quem está por trás do GRM Growth</a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. AUTOR -->
+<section id="autor">
+  <div class="wrap">
+    <div class="autor">
+      <div class="foto"><img src="img/ramon.webp" width="800" height="800" loading="lazy" alt="Ramon Silva, sócio do GRM Growth responsável pelo marketing"></div>
+      <div>
+        <h2>Nasceu dentro de uma imobiliária. Hoje funciona para qualquer negócio.</h2>
+        <p class="lead texto" style="margin-top:20px">Criado pelo Gleydson para a GRM e testado nas contas dos nossos clientes. Eu sou o Ramon, o sócio que roda as campanhas com ele.</p>
+        <div class="numeros-autor">
+          <div><b>+R$ 100 mil</b><span>investidos em Meta Ads nas contas de clientes</span></div>
+          <div><b>R$ 100 mil em 7 dias</b><span class="so-gestor">em vendas no imobiliário, o nosso 6 em 7</span><span class="so-dono">em vendas no mercado imobiliário</span></div>
+          <div><b>8 meses</b><span>de desenvolvimento antes de abrir para outros negócios</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="proxima">
       <a href="#faq" class="btn btn-primario">Tirar minhas dúvidas</a>
     </div>
   </div>
 </section>
 
-<section id="faq">
+<section class="faixa-escura" id="faq">
   <div class="wrap">
     <h2 class="texto">Perguntas que todo mundo faz antes de começar</h2>
     <div class="faq">
