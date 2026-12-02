@@ -170,15 +170,22 @@ header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
 .faixa li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--verde)}
 
 /* problema: o que a Meta enxerga */
-.funil{margin-top:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha)}
-.etapa{padding:28px 20px;background:var(--cartao);border-right:1px solid var(--linha)}
+.funil{margin-top:48px;display:grid;grid-template-columns:3fr 2fr;gap:16px;align-items:stretch}
+.funil-grupo{display:flex;flex-direction:column}
+.funil-titulo{display:flex;align-items:center;gap:8px;min-height:32px;margin-bottom:12px;font-family:var(--display);font-weight:700;font-size:.95rem;color:var(--texto-2)}
+.funil-titulo img{height:24px;width:auto}
+.funil-etapas{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha)}
+.etapa{padding:24px 18px;background:var(--cartao);border-right:1px solid var(--linha)}
 .etapa:last-child{border-right:0}
 .etapa strong{display:block;font-family:var(--display);font-size:1.2rem}
 .etapa small{display:block;margin-top:6px;color:var(--texto-2);font-size:.88rem}
-.etapa.oculta{background:repeating-linear-gradient(135deg,#191919 0 10px,#1F1F1F 10px 20px);color:#6E6C6D}
-.etapa.oculta strong{color:#6E6C6D}
-.funil-legenda{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:.92rem;color:var(--texto-2)}
-.funil-legenda b{color:var(--branco)}
+.funil-grupo.grm .funil-titulo{color:var(--verde)}
+.funil-grupo.grm .funil-etapas{border:2px solid var(--verde);box-shadow:0 0 32px rgba(58,225,127,.18)}
+.funil-grupo.grm .etapa{background:linear-gradient(180deg,#123323,#0F2A1E);border-right-color:#24B863}
+.funil-grupo.grm .etapa strong{color:var(--verde)}
+.funil-grupo.grm .etapa small{color:#7C9A8B;text-decoration:line-through;text-decoration-color:rgba(124,154,139,.6)}
+.funil-grupo.grm .etapa em{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-style:normal;font-weight:600;font-size:.92rem;color:var(--branco)}
+.funil-grupo.grm .etapa em::before{content:"";flex:none;width:10px;height:6px;margin-top:6px;border-left:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(-45deg)}
 
 /* como funciona: ilustração CRM -> Meta */
 .como-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center}
@@ -682,9 +689,11 @@ body.com-barra{padding-bottom:84px}
 @media (max-width:900px){
   section{padding:72px 0}
   .faixa ul{grid-template-columns:1fr 1fr}
-  .funil{grid-template-columns:1fr}
+  .funil{grid-template-columns:1fr;gap:24px}
+  .funil-etapas{grid-auto-flow:row}
   .etapa{border-right:0;border-bottom:1px solid var(--linha)}
-  .funil-legenda{flex-direction:column;gap:4px}
+  .etapa:last-child{border-bottom:0}
+  .funil-grupo.grm .etapa{border-bottom-color:#24B863}
   .como-grid,.autor,.planos,.perfis,.prints,.lados,.ganhos,.dentro-grande{grid-template-columns:1fr}
   .dentro-grande{gap:18px}
   .numeros-autor{grid-template-columns:1fr;gap:16px}
@@ -1082,15 +1091,21 @@ body.com-barra{padding-bottom:84px}
     <p class="lead texto so-dono" style="margin-top:20px">Quem compra pelo WhatsApp é invisível para a Meta. Ela só vê quem clica e chama, então traz mais gente que só clica e chama.</p>
 
     <div class="funil" aria-label="O que a Meta enxerga do seu funil">
-      <div class="etapa"><strong>Anúncio</strong><small>impressão e alcance</small></div>
-      <div class="etapa"><strong>Clique</strong><small>tráfego para o link</small></div>
-      <div class="etapa"><strong>WhatsApp</strong><small>a conversa começa</small></div>
-      <div class="etapa oculta"><strong>Visita</strong><small>a Meta não fica sabendo</small></div>
-      <div class="etapa oculta"><strong>Venda</strong><small>a Meta não fica sabendo</small></div>
-    </div>
-    <div class="funil-legenda">
-      <span><b>O que a Meta enxerga hoje</b>, e é para isso que ela otimiza</span>
-      <span><b>O que o GRM Growth passa a mostrar</b></span>
+      <div class="funil-grupo">
+        <p class="funil-titulo">O que a Meta enxerga hoje</p>
+        <div class="funil-etapas">
+          <div class="etapa"><strong>Anúncio</strong><small>impressão e alcance</small></div>
+          <div class="etapa"><strong>Clique</strong><small>tráfego para o link</small></div>
+          <div class="etapa"><strong>WhatsApp</strong><small>a conversa começa</small></div>
+        </div>
+      </div>
+      <div class="funil-grupo grm">
+        <p class="funil-titulo"><img src="logo.png" alt="GRM Growth" width="64" height="26"> passa a mostrar</p>
+        <div class="funil-etapas">
+          <div class="etapa"><strong>Visita</strong><small>Hoje a Meta não fica sabendo</small><em>Vai para a Meta como evento</em></div>
+          <div class="etapa"><strong>Venda</strong><small>Hoje a Meta não fica sabendo</small><em>Vai com o valor e o anúncio</em></div>
+        </div>
+      </div>
     </div>
 
     <div class="proxima">
