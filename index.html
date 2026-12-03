@@ -332,6 +332,8 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 .player.chamando:not(.iniciado) .player-play::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--verde);animation:anel 1.2s ease-out infinite}
 @keyframes saltar{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}55%{transform:translateY(0)}70%{transform:translateY(-5px)}}
 @keyframes anel{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.ativar-som{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:8px;background:var(--verde);color:#0E0E0E;border:0;border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:piscar 1.4s ease-in-out infinite}
+.player.sem-som .ativar-som{display:inline-flex}
 /* VSL: chamada para o play mais forte */
 .hero-player .player.chamando:not(.iniciado){border-color:var(--verde);animation:brilho-vsl 1.6s ease-in-out infinite}
 @keyframes brilho-vsl{0%,100%{box-shadow:0 0 0 1px var(--verde),0 0 24px rgba(58,225,127,.25)}50%{box-shadow:0 0 0 3px var(--verde),0 0 56px rgba(58,225,127,.6)}}
@@ -1800,7 +1802,27 @@ body.com-barra{padding-bottom:84px}
     v.addEventListener('click', function(){ if(el.classList.contains('carregando')) return; v.paused ? tocar() : v.pause(); });
     v.addEventListener('playing', function(){ el.classList.remove('carregando'); });
     v.addEventListener('waiting', function(){ if(!v.paused) el.classList.add('carregando'); });
-    v.addEventListener('error', function(){ el.classList.remove('carregando'); });
+    // se o aparelho não consegue tocar o som (erro de áudio do navegador), segue tocando mudo com botão "Ativar som"
+    var ativarSom = document.createElement('button');
+    ativarSom.type = 'button'; ativarSom.className = 'ativar-som'; ativarSom.textContent = 'Ativar som';
+    el.appendChild(ativarSom);
+    function tocarMudo(){
+      var t = v.currentTime || 0;
+      el.classList.add('sem-som'); v.muted = true; bSom.innerHTML = ICONES.mudo;
+      v.addEventListener('loadedmetadata', function volta(){ v.removeEventListener('loadedmetadata', volta); try{ v.currentTime = t; }catch(e){} var p = v.play(); if(p && p.catch) p.catch(function(){}); });
+      v.load();
+      if(typeof window.gtag === 'function') gtag('event', 'video_sem_som', { video: el.dataset.player || 'depoimento' });
+    }
+    v.addEventListener('error', function(){
+      el.classList.remove('carregando');
+      var e = v.error;
+      if(e && (e.code === 3 || /audio/i.test(e.message || '')) && !v.muted) tocarMudo();
+    });
+    ativarSom.addEventListener('click', function(ev){
+      ev.stopPropagation();
+      el.classList.remove('sem-som'); v.muted = false; bSom.innerHTML = ICONES.som;
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+    });
     // depoimentos: começa a preparar o vídeo quando a pessoa chega perto da seção
     if(temVideo && !el.dataset.player && 'IntersectionObserver' in window){
       var obsPre = new IntersectionObserver(function(it){
@@ -1809,7 +1831,7 @@ body.com-barra{padding-bottom:84px}
       obsPre.observe(el);
     }
     bPausa.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
-    bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; });
+    bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; if(!v.muted) el.classList.remove('sem-som'); });
     v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
     v.addEventListener('pause', function(){ el.classList.remove('tocando', 'carregando'); bPausa.innerHTML = ICONES.play; });
     var nomeVideo = el.dataset.player || (cfg && cfg.nome ? 'depoimento ' + cfg.nome : 'depoimento');
