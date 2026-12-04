@@ -44,7 +44,7 @@ window.GRM_CONFIG = {
   // Vídeos: suba os arquivos .mp4 na pasta video/ e coloque o caminho aqui.
   // Deixe src vazio para mostrar o espaço reservado.
   videos: {
-    apresentacao: { src: "video/vsl.mp4", poster: "video/vsl-capa.webp" },
+    apresentacao: { src: "video/vsl.mp4", poster: "video/vsl-capa.webp", autoMudo: true }, // autoMudo: a VSL começa sozinha, sem som
     depoimentos: [
       { src: "video/depo-matheus.mp4", poster: "video/depo-matheus.webp", nome: "Matheus", negocio: "Construtora Virtus" },
       { src: "video/depo-danillo.mp4", poster: "video/depo-danillo.webp", nome: "Danillo", negocio: "Trat Fisioterapia" }
@@ -334,6 +334,12 @@ body[data-perfil="gestor"] .so-dono, body[data-perfil="dono"] .so-gestor{display
 @keyframes anel{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 .ativar-som{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:8px;background:var(--verde);color:#0E0E0E;border:0;border-radius:999px;padding:10px 18px;font-family:var(--display);font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:piscar 1.4s ease-in-out infinite}
 .player.sem-som .ativar-som{display:inline-flex}
+.toque-ouvir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:none;align-items:center;gap:10px;background:var(--verde);color:#0E0E0E;border:0;border-radius:999px;padding:16px 24px;font-family:var(--display);font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 0 0 8px rgba(58,225,127,.25),0 14px 40px rgba(0,0,0,.6);animation:pulsar-ouvir 1.3s ease-in-out infinite;white-space:nowrap}
+.toque-ouvir svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.player.auto-mudo .toque-ouvir{display:inline-flex}
+.player.auto-mudo .player-play,.player.auto-mudo .toque-play,.player.auto-mudo .player-barra{display:none}
+@keyframes pulsar-ouvir{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.toque-ouvir{animation:none}}
 /* VSL: chamada para o play mais forte */
 .hero-player .player.chamando:not(.iniciado){border-color:var(--verde);animation:brilho-vsl 1.6s ease-in-out infinite}
 @keyframes brilho-vsl{0%,100%{box-shadow:0 0 0 1px var(--verde),0 0 24px rgba(58,225,127,.25)}50%{box-shadow:0 0 0 3px var(--verde),0 0 56px rgba(58,225,127,.6)}}
@@ -772,7 +778,7 @@ body.com-barra{padding-bottom:84px}
       <p class="hero-sub">Pare hoje de anunciar para curioso.</p>
       <p class="lead so-gestor">Seu cliente diz que só chega curioso e ameaça cancelar. A <b>Growth API</b> mostra à Meta quem comprou, e a campanha passa a buscar comprador.</p>
       <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
-      <p class="libera-aviso" data-libera-aviso>Dê o play: o resto da página aparece em 15 segundos.</p>
+      <p class="libera-aviso" data-libera-aviso>O resto da página aparece em 15 segundos.</p>
       <div class="proxima">
         <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona</span></a>
         <p class="cta-nota">Garantia de 7 dias: 100% do dinheiro de volta, sem perguntas.</p>
@@ -1799,7 +1805,7 @@ body.com-barra{padding-bottom:84px}
     }
     play.addEventListener('click', tocar);
     // toque no vídeo enquanto carrega não pausa (antes, o segundo toque pausava antes de começar)
-    v.addEventListener('click', function(){ if(el.classList.contains('carregando')) return; v.paused ? tocar() : v.pause(); });
+    v.addEventListener('click', function(){ if(autoMudo) return ouvir(); if(el.classList.contains('carregando')) return; v.paused ? tocar() : v.pause(); });
     v.addEventListener('playing', function(){ el.classList.remove('carregando'); });
     v.addEventListener('waiting', function(){ if(!v.paused) el.classList.add('carregando'); });
     // se o aparelho não consegue tocar o som (erro de áudio do navegador), segue tocando mudo com botão "Ativar som"
@@ -1823,6 +1829,34 @@ body.com-barra{padding-bottom:84px}
       el.classList.remove('sem-som'); v.muted = false; bSom.innerHTML = ICONES.som;
       var p = v.play(); if(p && p.catch) p.catch(function(){});
     });
+    // VSL: começa sozinha e muda; o toque liga o som e volta para o início
+    var autoMudo = false;
+    function ouvir(ev){
+      if(ev) ev.stopPropagation();
+      autoMudo = false; el.classList.remove('auto-mudo');
+      v.muted = false; bSom.innerHTML = ICONES.som;
+      try{ v.currentTime = 0; }catch(e){}
+      enviados = {}; maxSeg = 0;
+      el.classList.add('ouviu');
+      var p = v.play(); if(p && p.catch) p.catch(function(){});
+      evento('VideoPlay', { video: el.dataset.player || 'depoimento', som: 'ativado' }, true);
+    }
+    if(temVideo && cfg.autoMudo){
+      var bOuvir = document.createElement('button');
+      bOuvir.type = 'button'; bOuvir.className = 'toque-ouvir';
+      bOuvir.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>Toque para ouvir';
+      el.appendChild(bOuvir);
+      bOuvir.addEventListener('click', ouvir);
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); v.preload = 'auto';
+      v.setAttribute('src', cfg.src);
+      autoMudo = true; el.classList.add('auto-mudo');
+      var pa = v.play();
+      if(pa && pa.catch) pa.catch(function(){
+        // aparelho não deixou tocar sozinho (ex.: modo economia no iPhone): volta ao "Toque no play"
+        autoMudo = false; el.classList.remove('auto-mudo'); v.muted = false; v.defaultMuted = false; v.removeAttribute('muted');
+      });
+      if(typeof window.gtag === 'function') gtag('event', 'video_autoplay', { video: el.dataset.player || 'apresentacao' });
+    }
     // depoimentos: começa a preparar o vídeo quando a pessoa chega perto da seção
     if(temVideo && !el.dataset.player && 'IntersectionObserver' in window){
       var obsPre = new IntersectionObserver(function(it){
@@ -1832,7 +1866,7 @@ body.com-barra{padding-bottom:84px}
     }
     bPausa.addEventListener('click', function(){ v.paused ? tocar() : v.pause(); });
     bSom.addEventListener('click', function(){ v.muted = !v.muted; bSom.innerHTML = v.muted ? ICONES.mudo : ICONES.som; if(!v.muted) el.classList.remove('sem-som'); });
-    v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
+    v.addEventListener('play', function(){ el.classList.add('iniciado','tocando'); bPausa.innerHTML = ICONES.pausa; if(!autoMudo && !el.classList.contains('ouviu')) evento('VideoPlay', { video: el.dataset.player || 'depoimento' }, true); });
     v.addEventListener('pause', function(){ el.classList.remove('tocando', 'carregando'); bPausa.innerHTML = ICONES.play; });
     var nomeVideo = el.dataset.player || (cfg && cfg.nome ? 'depoimento ' + cfg.nome : 'depoimento');
     var marcos = [10,20,25,30,40,50,60,70,75,80,90,100], enviados = {}, maxSeg = 0;
@@ -1843,6 +1877,7 @@ body.com-barra{padding-bottom:84px}
     v.addEventListener('timeupdate', function(){
       if(!v.duration) return;
       barra.style.width = (v.currentTime / v.duration * 100) + '%';
+      if(autoMudo) return;
       if(v.currentTime > maxSeg) maxSeg = v.currentTime;
       var pct = v.currentTime / v.duration * 100;
       marcos.forEach(function(m){
@@ -1866,7 +1901,9 @@ body.com-barra{padding-bottom:84px}
     var trilho = $('[data-carrossel]'); if(!trilho) return;
     var lista = videosCfg.depoimentos || [];
     var modelo = playerHero.cloneNode(true);
-    modelo.removeAttribute('data-player'); modelo.classList.remove('chamando','iniciado','tocando','com-video');
+    modelo.removeAttribute('data-player'); modelo.classList.remove('chamando','iniciado','tocando','com-video','auto-mudo','ouviu','sem-som','carregando');
+    modelo.querySelectorAll('.toque-ouvir,.toque-play,.ativar-som').forEach(function(b){ b.remove(); });
+    var mv = modelo.querySelector('video'); mv.removeAttribute('src'); mv.removeAttribute('muted'); mv.removeAttribute('poster'); mv.preload = 'none';
     lista.forEach(function(d, i){
       var fig = document.createElement('figure'); fig.className = 'depo';
       var pl = modelo.cloneNode(true);
