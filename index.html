@@ -17,11 +17,11 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutEssencial: "https://pay.kiwify.com.br/1VTRnpj",  // Plano Basic: 1 conta, R$ 47,90 pelo 1º mês (pagamento único); renovação R$ 59,90
+  checkoutEssencial: "https://pay.kiwify.com.br/1VTRnpj",  // Plano mensal: R$ 47,90 no 1º mês para os 100 primeiros (pagamento único)
   checkoutPro: "https://pay.kiwify.com.br/E0ygFsN",    // 3 contas, R$ 97 pelo 1º mês (pagamento único); renovação R$ 197
   checkoutAnual: "https://pay.kiwify.com.br/7Y3Fv6f",  // 3 contas, R$ 958 por ano (pagamento único)
-  essencialCheio: "59,90",      // Basic: preço mostrado na página
-  essencialLancamento: "47,90", // Basic: preço de lançamento, revelado no clique
+  essencialCheio: "97",         // preço cheio, mostrado riscado
+  essencialLancamento: "47,90", // preço de lançamento dos 100 primeiros
   essencialValor: 47.90,        // Basic: valor numérico para Meta/GA4
   precoCheio: 197,           // Pro depois do lançamento
   precoLancamento: 97,       // Pro liberado na roleta
@@ -496,6 +496,28 @@ body:has(.modal.aberto) [data-cookies],body:has(.visor.aberto) [data-cookies]{di
 .secao-depo .depo figcaption span{color:#9DBFAE}
 .secao-depo .carrossel-seta{border-color:#2E6A4E}
 
+/* oferta única */
+.oferta-unica{margin-top:40px;display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:stretch;max-width:980px}
+.oferta-preco{background:#0E0E0E;color:var(--branco);border:2px solid var(--verde);border-radius:20px;padding:36px 32px;display:flex;flex-direction:column;box-shadow:0 30px 60px -20px rgba(14,14,14,.55),0 0 0 6px rgba(58,225,127,.12)}
+.oferta-preco .selo{align-self:flex-start;font-size:.85rem;font-weight:700;background:var(--verde);color:#0E0E0E;padding:5px 12px;border-radius:6px;margin-bottom:18px}
+.oferta-preco h3{font-size:1.5rem}
+.oferta-preco .preco{margin:22px 0 10px}
+.oferta-preco .preco .de{font-size:1.2rem;color:#8A8889;text-decoration:line-through;display:block;margin-bottom:4px}
+.oferta-preco .preco .valor{font-size:3.6rem;color:#EEF3F1}
+.oferta-preco .preco .valor small{font-size:1rem}
+.oferta-preco .preco-depois{color:#A6A4A5;margin-bottom:24px}
+.oferta-preco .btn{width:100%;margin-top:auto}
+.oferta-leva{background:#F1F5F4;color:#141414;border:2px solid #141414;border-radius:20px;padding:32px 28px}
+.oferta-leva h3{font-size:1.3rem;margin-bottom:12px}
+.oferta-leva ul{list-style:none}
+.oferta-leva li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid #DDE4E1;font-size:1rem;line-height:1.45}
+.oferta-leva li:last-child{border-bottom:0}
+.oferta-leva li::before{content:"";position:absolute;left:4px;top:19px;width:11px;height:6px;border-left:2.5px solid #0F8A47;border-bottom:2.5px solid #0F8A47;transform:rotate(-45deg)}
+.oferta-leva li.bonus{background:#0E0E0E;color:var(--branco);border-radius:10px;padding:12px 14px 12px 40px;margin-bottom:6px;border-bottom:0}
+.oferta-leva li.bonus b{color:var(--verde)}
+.oferta-leva li.bonus::before{left:14px;border-color:var(--verde)}
+@media (max-width:900px){.oferta-unica{grid-template-columns:1fr}.oferta-leva{order:-1}.oferta-preco .preco .valor{font-size:3rem}}
+
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
 .visor{position:fixed;inset:0;z-index:120;background:#0E0E0E;display:none;flex-direction:column}
 .visor.aberto{display:flex}
@@ -946,49 +968,23 @@ body.com-barra{padding-bottom:84px}
 <section class="oferta-clara" id="oferta">
   <div class="wrap">
     <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
-    <div class="planos planos-3" data-planos>
-      <div class="plano">
-        <span class="selo selo-sutil">Maior economia</span>
-        <h3>Plano Pro anual</h3>
-        <p class="limite">3 contas de anúncio, até 10 mil leads por mês.</p>
-        <div class="preco"><span class="valor">R$ 79,83<small> /mês</small></span></div>
-        <p class="preco-depois">Plano anual: R$ 958 pagos uma vez, no Pix ou parcelado no cartão.</p>
-        <ul>
-          <li>Tudo do plano Pro</li>
-          <li>12 meses de acesso, pagando uma vez só</li>
-          <li>R$ 1.306 a menos que 12 meses do Pro mensal</li>
-        </ul>
-        <a href="#" class="btn btn-secundario" data-checkout="anual">Quero o Pro anual</a>
+    <div class="oferta-unica">
+      <div class="oferta-preco">
+        <span class="selo">Lançamento: 100 primeiros</span>
+        <h3>GRM Growth mensal</h3>
+        <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small> no 1º mês</small></span></div>
+        <p class="preco-depois">Preço de lançamento só para os 100 primeiros assinantes. Sem cobrança automática.</p>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
       </div>
-      <div class="plano destaque" data-plano="essencial">
-        <span class="selo">Lançamento</span>
-        <h3>Plano Basic</h3>
-        <p class="limite">1 conta de anúncio, até 1 mil leads por mês. Sem cobrança automática.</p>
-        <div class="preco"><span class="valor">R$ 59,90<small> /mês</small></span></div>
-        <p class="preco-teaser">Clique em assinar e gire a roleta do lançamento.</p>
+      <div class="oferta-leva">
+        <h3>O que você leva</h3>
         <ul>
-          <li>Growth API com os 14 eventos da Meta</li>
-          <li>Quadro de leads com colunas ligadas a eventos</li>
-          <li>Relatório de vendas por anúncio</li>
-          <li>Suporte e call de configuração</li>
+          <li class="bonus"><b>Bônus exclusivo</b> de lançamento</li>
+          <li>Sistema completo de relatório de anúncios e vendas no WhatsApp</li>
+          <li>Sistema de rastreamento de vendas no WhatsApp</li>
+          <li>Sistema de formulário para captação de leads, 100% personalizável</li>
+          <li>Configuração do sistema com a nossa equipe, 100% gratuita</li>
         </ul>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero o Basic</a>
-        <p class="escassez">Preço de lançamento para os 100 primeiros assinantes.</p>
-      </div>
-      <div class="plano">
-        <span class="selo selo-sutil"><span class="so-gestor">Ideal para gestor</span><span class="so-dono">Para mais de uma conta</span></span>
-        <h3>Plano Pro</h3>
-        <p class="limite">3 contas de anúncio, até 10 mil leads por mês. Sem cobrança automática.</p>
-        <div class="preco"><span class="valor">R$ 197<small> /mês</small></span></div>
-        <p class="preco-teaser" data-cupom-status>Clique em assinar, gire a roleta e ganhe R$ 100 de desconto no 1º mês.</p>
-        <ul>
-          <li>Growth API com os 14 eventos da Meta</li>
-          <li>Quadro de leads com colunas ligadas a eventos</li>
-          <li>3 contas e até 10 mil leads por mês</li>
-          <li>Relatório para cada cliente</li>
-          <li>Suporte e call individual de configuração</li>
-        </ul>
-        <a href="#" class="btn btn-secundario" data-checkout="pro">Quero o plano Pro</a>
       </div>
     </div>
   </div>
@@ -1133,7 +1129,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Como funciona o desconto da roleta?</summary><p>É uma ação de lançamento: todo mundo que gira ganha R$ 100 de desconto no 1º mês do plano Pro, que sai por R$ 97. Para renovar, o Pro fica R$ 197 por mês. No plano Basic, os 100 primeiros pagam R$ 47,90 no 1º mês, e a renovação é R$ 59,90.</p></details>
+      <details><summary>Até quando vale o preço de lançamento?</summary><p>Os 100 primeiros assinantes pagam R$ 47,90 no primeiro mês, em vez de R$ 97. Quando as vagas acabarem, o preço volta para R$ 97 por mês.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -1147,7 +1143,7 @@ body.com-barra{padding-bottom:84px}
     <h2 class="so-gestor">Anuncie para quem compra. E prove isso ao seu cliente.</h2>
     <h2 class="so-dono">Anuncie para quem compra, não para quem clica.</h2>
     <p class="lead">Conecte o pixel. Arraste o card. A Meta aprende.</p>
-    <a href="#" class="btn" data-checkout="pro">Quero começar agora</a>
+    <a href="#" class="btn" data-checkout="essencial">Quero começar agora</a>
   </div>
 </section>
 
@@ -1322,8 +1318,8 @@ body.com-barra{padding-bottom:84px}
       p = { topo: 'Maior economia', titulo: 'Plano Pro anual', era: 'R$ ' + C.proAno + ' no ano', agora: 'R$ ' + C.anualPorMes, quando: 'por mês',
             desc: '− R$ ' + C.anualEconomia.toLocaleString('pt-BR') + ' no ano', depois: reais(C.precoAnual) + ' por ano, pagos de uma vez' };
     } else if(tipo === 'essencial'){
-      p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'Plano Basic', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'no 1º mês',
-            desc: '− R$ 12', depois: 'Para renovar, R$ ' + C.essencialCheio + '/mês' };
+      p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'GRM Growth mensal', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'no 1º mês',
+            desc: '− R$ 49,10', depois: 'Preço de lançamento dos 100 primeiros' };
     } else {
       p = { topo: estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento', titulo: 'Plano Pro', era: reais(C.precoCheio) + '/mês', agora: reais(C.precoLancamento), quando: 'no 1º mês',
             desc: '− ' + reais(C.precoCheio - C.precoLancamento), depois: 'Para renovar, ' + reais(C.precoCheio) + '/mês' };
@@ -1378,8 +1374,7 @@ body.com-barra{padding-bottom:84px}
     if(!a) return;
     e.preventDefault();
     var plano = a.dataset.checkout;
-    if(plano !== 'anual' && !estado.cupom) abrirRoleta(plano);
-    else abrirCompra(plano);
+    abrirCompra(plano);
   });
   $('[data-ir-pagamento]').addEventListener('click', function(e){
     e.preventDefault();
