@@ -35,7 +35,7 @@ window.GRM_CONFIG = {
   liberarSemVideo: 0,        // ...ou depois destes segundos na página, se a pessoa não der play (0 = só pelo vídeo)
   segundosParaCheckout: 7,   // popup de compra leva para a Kiwify sozinho depois destes segundos
   renovaManual: true,        // checkout com pagamento único (sem cobrança automática): mostra "Só renova se gostar"
-  garantiaPagina: 7,     // garantia mostrada na página
+  garantiaPagina: 14,    // garantia mostrada na página
   garantiaDias: 14,       // garantia revelada no popup de compra (a real, configurada na Kiwify)
   perfilPadrao: "gestor",      // texto da página sem ?perfil= no link ("gestor" ou "dono")
   pixelId: "2687470005057757", // ID do pixel da Meta
@@ -152,6 +152,7 @@ section{padding:96px 0}
 .hero-garantia{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:1rem;color:var(--branco)}
 .hero-garantia svg{flex:none;width:26px;height:26px;fill:var(--verde)}
 .hero-garantia b{color:var(--verde);font-weight:700}
+#preco{scroll-margin-top:16px}
 
 /* topo */
 header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
@@ -518,6 +519,8 @@ body.liberando main > section:not(.hero){animation:liberar .6s ease both}
 .oferta-leva li.bonus{background:#0E0E0E;color:var(--branco);border-radius:10px;padding:12px 14px 12px 40px;margin-bottom:6px;border-bottom:0}
 .oferta-leva li.bonus b{color:var(--verde)}
 .oferta-leva li.bonus::before{left:14px;border-color:var(--verde)}
+.oferta-leva li.principal{background:var(--verde);color:#0E0E0E;font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.3;border-radius:10px;padding:16px 14px 16px 44px;margin-bottom:6px;border-bottom:0;box-shadow:0 6px 18px rgba(58,225,127,.35)}
+.oferta-leva li.principal::before{left:16px;top:22px;width:13px;height:7px;border-color:#0E0E0E;border-width:0 0 3px 3px}
 @media (max-width:900px){.oferta-unica{grid-template-columns:1fr}.oferta-leva{order:-1}.oferta-preco .preco .valor{font-size:3rem}}
 
 /* ===== visor: prints, relatório e política abrem aqui, sem sair da página ===== */
@@ -806,7 +809,7 @@ body.com-barra{padding-bottom:84px}
       <p class="lead">Saiba qual lead comprou do seu anúncio, mesmo que a venda seja no WhatsApp.</p>
       <p class="libera-aviso" data-libera-aviso>O resto da página aparece em 15 segundos.</p>
       <div class="proxima">
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero testar por R$ 47,90</a>
+        <a href="#preco" class="btn btn-primario btn-compra" data-ir-oferta>Quero testar por R$ 47,90</a>
         <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
       </div>
     </div>
@@ -910,8 +913,8 @@ body.com-barra{padding-bottom:84px}
       </figure>
     </div>
 
-    <div class="prints">
-      <div class="dentro-bloco">
+    <div>
+      <div class="dentro-bloco dentro-grande">
         <div class="dentro-texto">
           <h3>Conexão com o pixel da Meta em 3 etapas, no copia e cola</h3>
           <ol class="etapas-conexao">
@@ -922,15 +925,6 @@ body.com-barra{padding-bottom:84px}
         </div>
         <figure class="tela">
           <a href="img/conexao.webp"><img src="img/conexao.webp" width="1261" height="650" loading="lazy" alt="Tela de conexão do pixel e da API de Conversões no GRM Growth"></a>
-        </figure>
-      </div>
-      <div class="dentro-bloco">
-        <div class="dentro-texto">
-          <h3>Kanban que funciona no celular e no computador</h3>
-          <p>O vendedor arrasta o card de onde estiver.</p>
-        </div>
-        <figure class="tela">
-          <a href="img/kanban.webp"><img src="img/kanban.webp" width="1310" height="760" loading="lazy" alt="Quadro de leads do GRM Growth com colunas ligadas a eventos da Meta"></a>
         </figure>
       </div>
     </div>
@@ -973,19 +967,20 @@ body.com-barra{padding-bottom:84px}
   <div class="wrap">
     <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
     <div class="oferta-unica">
-      <div class="oferta-preco">
+      <div class="oferta-preco" id="preco">
         <span class="selo">Lançamento: 100 primeiros</span>
         <h3>GRM Growth mensal</h3>
         <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small> no 1º mês</small></span></div>
         <p class="preco-depois">Preço de lançamento só para os 100 primeiros assinantes. Sem cobrança automática.</p>
         <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
+        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
       </div>
       <div class="oferta-leva">
         <h3>O que você leva</h3>
         <ul>
+          <li class="principal">Sistema de rastreamento de vendas no WhatsApp</li>
           <li class="bonus"><b>Bônus exclusivo</b> de lançamento</li>
           <li>Sistema completo de relatório de anúncios e vendas no WhatsApp</li>
-          <li>Sistema de rastreamento de vendas no WhatsApp</li>
           <li>Sistema de formulário para captação de leads, 100% personalizável</li>
           <li>Configuração do sistema com a nossa equipe, 100% gratuita</li>
         </ul>
@@ -997,10 +992,10 @@ body.com-barra{padding-bottom:84px}
 <section class="faixa-escura" id="garantia">
   <div class="wrap">
     <div class="garantia">
-      <div class="selo7" data-selo role="img" aria-label="Garantia de 7 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>7</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
+      <div class="selo7" data-selo role="img" aria-label="Garantia de 14 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>14</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
       <div>
         <h2 class="h-destaque">Teste sem risco</h2>
-        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 7 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
+        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 14 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
       </div>
     </div>
     <div class="proxima">
@@ -1134,7 +1129,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
       <details><summary>Até quando vale o preço de lançamento?</summary><p>Os 100 primeiros assinantes pagam R$ 47,90 no primeiro mês, em vez de R$ 97. Quando as vagas acabarem, o preço volta para R$ 97 por mês.</p></details>
-      <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você tem 14 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
       <a href="#final" class="btn btn-primario">Estou pronto para começar</a>
@@ -1371,7 +1366,20 @@ body.com-barra{padding-bottom:84px}
     if(!a) return;
     e.preventDefault();
     var plano = a.dataset.checkout;
-    abrirCompra(plano);
+    var valor = { anual: C.precoAnual, essencial: C.essencialValor, pro: C.precoLancamento }[plano];
+    evento('InitiateCheckout', {
+      value: valor, currency: 'BRL', content_name: 'GRM Growth ' + plano,
+      items: [{ item_id: 'grm-growth-' + plano, item_name: 'GRM Growth ' + plano, price: valor, quantity: 1 }]
+    });
+    // o href já vem com o _gl do GA4 (decorado no toque/clique); se não vier, monta de novo
+    var destino = (a.href && a.href.indexOf('kiwify') > -1) ? a.href : urlCheckout(plano);
+    setTimeout(function(){ location.href = destino; }, 150);
+  });
+  // links reais da Kiwify nos botões de compra, para o GA4 decorar com o _gl
+  document.querySelectorAll('[data-checkout]').forEach(function(a){ a.href = urlCheckout(a.dataset.checkout); });
+  // botão do topo: leva até o preço
+  document.querySelectorAll('[data-ir-oferta]').forEach(function(a){
+    a.addEventListener('click', function(){ if(typeof window.gtag === 'function') gtag('event', 'ir_para_preco', { origem: 'topo' }); });
   });
   $('[data-ir-pagamento]').addEventListener('click', function(e){
     e.preventDefault();
@@ -1982,7 +1990,7 @@ body.com-barra{padding-bottom:84px}
     else window.addEventListener('resize', tudo);
   })();
 
-  // ---------- selo de 7 dias ----------
+  // ---------- selo de garantia ----------
   (function(){
     var selo = $('[data-selo]');
     if(!selo) return;
