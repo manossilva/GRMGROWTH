@@ -149,6 +149,9 @@ section{padding:96px 0}
 .btn-secundario:hover{border-color:var(--branco)}
 .btn:focus-visible{outline:3px solid var(--branco);outline-offset:3px}
 .cta-nota{font-size:.92rem;color:var(--texto-2);margin-top:12px}
+.hero-garantia{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:1rem;color:var(--branco)}
+.hero-garantia svg{flex:none;width:26px;height:26px;fill:var(--verde)}
+.hero-garantia b{color:var(--verde);font-weight:700}
 
 /* topo */
 header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
@@ -742,7 +745,8 @@ body.com-barra{padding-bottom:84px}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .logo img{height:38px}
+  .logo img{height:22px}
+  header.topo{padding:8px 0}
   .passos{grid-template-columns:1fr}
   .wrap{padding:0 18px}
   .faixa ul{grid-template-columns:1fr;gap:12px}
@@ -752,7 +756,13 @@ body.com-barra{padding-bottom:84px}
   .col-topo span{font-size:.74rem}
   .lead-card{padding:7px}
   .evento-linha{gap:8px;padding:8px}
-  .hero{padding:48px 0 64px}
+  .hero{padding:14px 0 56px}
+  .hero-grid{row-gap:14px}
+  .hero-titulo{font-size:clamp(1.85rem,8.4vw,2.4rem);line-height:1.08}
+  .hero-player{width:min(64vw,260px)}
+  .hero-sub{font-size:1.2rem;margin-bottom:8px}
+  .hero .lead{margin-top:0;font-size:1.05rem}
+  .hero-texto .proxima{margin-top:20px}
   .btn{width:100%}
   .barra .btn{width:auto}
   .plano{padding:28px}
@@ -778,7 +788,7 @@ body.com-barra{padding-bottom:84px}
 
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
-    <h1 class="hero-titulo">Rastreie as vendas dos anúncios que levam para o WhatsApp.</h1>
+    <h1 class="hero-titulo">Rastreie as vendas no WhatsApp que vieram do seu anúncio.</h1>
     <div class="hero-player">
       <div class="player" data-player="apresentacao">
         <video playsinline preload="none"></video>
@@ -792,13 +802,12 @@ body.com-barra{padding-bottom:84px}
       </div>
     </div>
     <div class="hero-texto">
-      <p class="hero-sub">Pare hoje de anunciar para curioso.</p>
-      <p class="lead so-gestor">Seu cliente diz que só chega curioso e ameaça cancelar. A <b>Growth API</b> mostra à Meta quem comprou, e a campanha passa a buscar comprador.</p>
-      <p class="lead so-dono">Seu WhatsApp enche de mensagem e quase ninguém compra. A <b>Growth API</b> mostra à Meta quem comprou de você, e ela passa a trazer gente parecida.</p>
+      <p class="hero-sub">Feito de gestor para gestor de tráfego.</p>
+      <p class="lead">Saiba qual lead comprou do seu anúncio, mesmo que a venda seja no WhatsApp.</p>
       <p class="libera-aviso" data-libera-aviso>O resto da página aparece em 15 segundos.</p>
       <div class="proxima">
-        <a href="#como" class="btn btn-primario"><span class="so-gestor">Ver a Growth API funcionando</span><span class="so-dono">Ver como funciona</span></a>
-        <p class="cta-nota">Garantia de 7 dias: 100% do dinheiro de volta, sem perguntas.</p>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero testar por R$ 47,90</a>
+        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
       </div>
     </div>
   </div>
