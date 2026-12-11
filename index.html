@@ -17,7 +17,7 @@
 -->
 <script>
 window.GRM_CONFIG = {
-  checkoutEssencial: "https://pay.kiwify.com.br/1VTRnpj",  // Plano mensal: R$ 47,90 no 1º mês para os 100 primeiros (pagamento único)
+  checkoutEssencial: "https://pay.kiwify.com.br/1VTRnpj",  // Plano mensal: R$ 47,90/mês fixo para os 100 primeiros gestores
   checkoutPro: "https://pay.kiwify.com.br/E0ygFsN",    // 3 contas, R$ 97 pelo 1º mês (pagamento único); renovação R$ 197
   checkoutAnual: "https://pay.kiwify.com.br/7Y3Fv6f",  // 3 contas, R$ 958 por ano (pagamento único)
   essencialCheio: "97",         // preço cheio, mostrado riscado
@@ -26,6 +26,7 @@ window.GRM_CONFIG = {
   precoCheio: 197,           // Pro depois do lançamento
   precoLancamento: 97,       // Pro liberado na roleta
   vagas: 100,
+  vendidos: 4,               // ATUALIZE a cada venda: o contador mostra quantas vagas restam
   precoAnual: 958,
   anualPorMes: "79,83",
   parcelaAnual: "12x de R$ 99,08",
@@ -509,6 +510,12 @@ body.liberando main > section:not(.hero){animation:liberar .6s ease both}
 .oferta-preco .preco .valor{font-size:3.6rem;color:#EEF3F1}
 .oferta-preco .preco .valor small{font-size:1rem}
 .oferta-preco .preco-depois{color:#A6A4A5;margin-bottom:24px}
+.vagas{margin:6px 0 16px}
+.vagas p{font-size:1rem;color:#EEF3F1;margin-bottom:8px}
+.vagas p b{color:var(--verde);font-family:var(--display);font-weight:800}
+.vagas-barra{height:8px;border-radius:99px;background:#2A2A2A;overflow:hidden}
+.vagas-barra i{display:block;height:100%;min-width:6px;background:var(--verde);border-radius:99px}
+.vagas small{display:block;margin-top:6px;font-size:.85rem;color:#A6A4A5}
 .oferta-preco .btn{width:100%;margin-top:auto}
 .oferta-leva{background:#F1F5F4;color:#141414;border:2px solid #141414;border-radius:20px;padding:32px 28px}
 .oferta-leva h3{font-size:1.3rem;margin-bottom:12px}
@@ -968,9 +975,10 @@ body.com-barra{padding-bottom:84px}
     <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
     <div class="oferta-unica">
       <div class="oferta-preco" id="preco">
-        <span class="selo">Preço de lançamento: 100 primeiros</span>
+        <span class="selo">Preço de lançamento para os 100 primeiros gestores</span>
         <h3>GRM Growth mensal</h3>
-        <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small> no 1º mês</small></span></div>
+        <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small>/mês</small></span></div>
+        <div class="vagas" data-vagas><p><b data-vagas-restam>96 vagas</b> restantes de 100</p><div class="vagas-barra" aria-hidden="true"><i data-vagas-barra style="width:4%"></i></div><small data-vagas-vendidos>4 gestores já entraram</small></div>
         <p class="preco-depois">Sem cobrança automática.</p>
         <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
         <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
@@ -1128,7 +1136,7 @@ body.com-barra{padding-bottom:84px}
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
       <details><summary>Meu custo vai cair com certeza?</summary><p>Ninguém pode garantir isso. O que o GRM Growth faz é dar à Meta o sinal certo, de quem visita e compra. Com um sinal melhor, o custo por venda tende a cair.</p></details>
-      <details><summary>Até quando vale o preço de lançamento?</summary><p>Os 100 primeiros assinantes pagam R$ 47,90 no primeiro mês, em vez de R$ 97. Quando as vagas acabarem, o preço volta para R$ 97 por mês.</p></details>
+      <details><summary>Até quando vale o preço de lançamento?</summary><p>Os 100 primeiros gestores pagam R$ 47,90 por mês, em vez de R$ 97, e mantêm esse valor. Quando as 100 vagas acabarem, quem entrar depois paga R$ 97 por mês.</p></details>
       <details><summary>E se eu não gostar?</summary><p>Você tem 14 dias para testar. Se não gostar, pede o reembolso e recebe 100% do valor de volta, sem perguntas.</p></details>
     </div>
     <div class="proxima">
@@ -1310,7 +1318,7 @@ body.com-barra{padding-bottom:84px}
       p = { topo: 'Maior economia', titulo: 'Plano Pro anual', era: 'R$ ' + C.proAno + ' no ano', agora: 'R$ ' + C.anualPorMes, quando: 'por mês',
             desc: '− R$ ' + C.anualEconomia.toLocaleString('pt-BR') + ' no ano', depois: reais(C.precoAnual) + ' por ano, pagos de uma vez' };
     } else if(tipo === 'essencial'){
-      p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'GRM Growth mensal', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'no 1º mês',
+      p = { topo: 'Você está entre os ' + C.vagas + ' primeiros', titulo: 'GRM Growth mensal', era: 'R$ ' + C.essencialCheio + '/mês', agora: 'R$ ' + C.essencialLancamento, quando: 'por mês',
             desc: '− R$ 49,10', depois: 'Preço de lançamento dos 100 primeiros' };
     } else {
       p = { topo: estado.cupom ? 'Desconto da roleta aplicado' : 'Preço de lançamento', titulo: 'Plano Pro', era: reais(C.precoCheio) + '/mês', agora: reais(C.precoLancamento), quando: 'no 1º mês',
@@ -1988,6 +1996,15 @@ body.com-barra{padding-bottom:84px}
     });
     if('ResizeObserver' in window){ var ro = new ResizeObserver(tudo); zooms.forEach(function(el){ ro.observe(el.querySelector('img')); }); }
     else window.addEventListener('resize', tudo);
+  })();
+
+  // ---------- contador de vagas ----------
+  (function(){
+    var total = C.vagas || 100, vendidos = Math.min(C.vendidos || 0, total), restam = total - vendidos;
+    var r = document.querySelector('[data-vagas-restam]'); if(!r) return;
+    r.textContent = restam === 1 ? '1 vaga' : restam + ' vagas';
+    document.querySelector('[data-vagas-barra]').style.width = (vendidos / total * 100) + '%';
+    document.querySelector('[data-vagas-vendidos]').textContent = vendidos === 1 ? '1 gestor já entrou' : vendidos + ' gestores já entraram';
   })();
 
   // ---------- selo de garantia ----------
