@@ -1998,6 +1998,17 @@ body.com-barra{padding-bottom:84px}
     else window.addEventListener('resize', tudo);
   })();
 
+  // ---------- FAQ: qual pergunta a pessoa abriu ----------
+  document.querySelectorAll('.faq details').forEach(function(d, i){
+    d.addEventListener('toggle', function(){
+      if(!d.open || d.dataset.medido) return;
+      d.dataset.medido = '1';
+      var pergunta = d.querySelector('summary').textContent.trim();
+      if(typeof window.gtag === 'function') gtag('event', 'faq_aberta', { pergunta: pergunta, posicao: i + 1 });
+      if(window.clarity) clarity('event', 'faq_' + (i + 1));
+    });
+  });
+
   // ---------- contador de vagas ----------
   (function(){
     var total = C.vagas || 100, vendidos = Math.min(C.vendidos || 0, total), restam = total - vendidos;
