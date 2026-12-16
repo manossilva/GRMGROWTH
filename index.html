@@ -47,6 +47,8 @@ window.GRM_CONFIG = {
   videos: {
     apresentacao: { src: "video/vsl.mp4", poster: "video/vsl-capa.webp", autoMudo: true }, // autoMudo: a VSL começa sozinha, sem som
     depoimentos: [
+      { src: "video/depo-mauricio.mp4", poster: "video/depo-mauricio.webp", nome: "Mauricio", negocio: "DigiMKT", cnpj: "28.081.382/0001-44" },
+      { src: "video/depo-lucas.mp4", poster: "video/depo-lucas.webp", nome: "Lucas", negocio: "Exploud Mkt", cnpj: "41.115.087/0001-20" },
       { src: "video/depo-matheus.mp4", poster: "video/depo-matheus.webp", nome: "Matheus", negocio: "Construtora Virtus" },
       { src: "video/depo-danillo.mp4", poster: "video/depo-danillo.webp", nome: "Danillo", negocio: "Trat Fisioterapia" }
     ]
@@ -154,6 +156,10 @@ section{padding:96px 0}
 .hero-garantia svg{flex:none;width:26px;height:26px;fill:var(--verde)}
 .hero-garantia b{color:var(--verde);font-weight:700}
 #preco{scroll-margin-top:16px}
+.sem-duvida{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #2E2E2E;display:grid;gap:10px}
+.sem-duvida li{position:relative;padding-left:26px;font-size:.95rem;color:#D2D0D1;line-height:1.4}
+.sem-duvida li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:6px;border:solid var(--verde);border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.faixa-caso{padding-top:56px}
 
 /* topo */
 header.topo{padding:20px 0;border-bottom:1px solid var(--linha)}
@@ -498,6 +504,7 @@ body.liberando main > section:not(.hero){animation:liberar .6s ease both}
 .secao-depo{background:#0F2A1E;border-bottom:1px solid #1E4A35}
 .secao-depo .texto{color:var(--branco)}
 .secao-depo .depo figcaption span{color:#9DBFAE}
+.depo-cnpj{display:block;margin-top:2px;font-size:.78rem;color:#7FA592;letter-spacing:.01em}
 .secao-depo .carrossel-seta{border-color:#2E6A4E}
 
 /* oferta única */
@@ -833,27 +840,6 @@ body.com-barra{padding-bottom:84px}
       <li>Saiba qual anúncio vendeu, mesmo com o atendimento no WhatsApp.</li>
       <li>Conexão direta com a Meta, pela API de Conversões.</li>
     </ul>
-
-    <div class="caso">
-      <h3>Caso real: loteamento Baenga</h3>
-      <div class="caso-passos">
-        <div class="caso-caixa">
-          <p class="caso-etapa">1. O Gerenciador mostrava</p>
-          <div class="caso-numeros">
-            <div class="caso-num"><small>Anúncio 1</small><b>R$ 1,59</b><span>por contato, 14 contatos</span><em>O mais barato</em></div>
-            <div class="caso-num vendeu"><small>Anúncio 5</small><b>R$ 2,39</b><span>por contato, 4 contatos</span><em>O mais caro</em></div>
-          </div>
-          <div class="zoom" data-zoom data-w="805" data-h="417" data-cx="702" data-cy="350" data-r="210"><a class="tela" href="img/gerenciador-caso.webp"><img src="img/gerenciador-caso.webp" width="805" height="417" loading="lazy" alt="Gerenciador de Anúncios do loteamento: anúncio 1 com 14 contatos a R$ 1,59 e anúncio 5 com 4 contatos a R$ 2,39"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/gerenciador-caso.webp)"></span></div>
-        </div>
-        <div class="caso-caixa">
-          <p class="caso-etapa">2. O quadro de leads mostrou</p>
-          <p class="caso-revela">A venda fechada veio do anúncio&nbsp;5.</p>
-          <div class="zoom" data-zoom data-w="478" data-h="539" data-cx="288" data-cy="296" data-r="190"><a class="tela" href="img/kanban-caso.webp"><img src="img/kanban-caso.webp" width="478" height="539" loading="lazy" alt="Quadro de leads filtrado pela origem anúncio 5, com o lead na coluna Venda fechada"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/kanban-caso.webp)"></span></div>
-        </div>
-      </div>
-      <p class="caso-conclusao">Olhando só o custo por contato, o anúncio que vendeu seria o primeiro a ser pausado.</p>
-      <p class="print-legenda caso-legenda">Prints reais da campanha. Dados do cliente borrados. Toque no print para ampliar.</p>
-    </div>
   </div>
 </section>
 
@@ -901,7 +887,107 @@ body.com-barra{padding-bottom:84px}
     </div>
   </div>
   <div class="wrap proxima">
-    <a href="#por-dentro" class="btn btn-primario">Ver o sistema por dentro</a>
+    <a href="#depoimentos" class="btn btn-primario">Ver quem já usa</a>
+  </div>
+</section>
+
+
+
+
+
+
+<!-- 5. RESULTADO: prints do Gerenciador -->
+<section class="faixa-marquee" aria-label="Depoimentos de clientes a seguir">
+  <div class="marquee-trilho" aria-hidden="true"><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div></div>
+</section>
+
+<section class="secao-depo" id="depoimentos">
+  <div class="wrap">
+    <h2 class="texto">Quem já usa, conta</h2>
+    <div class="carrossel" data-carrossel tabindex="0" aria-label="Depoimentos em vídeo"></div>
+    <div class="carrossel-nav">
+      <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="carrossel-pontos" data-pontos></div>
+      <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="proxima">
+      <a href="#preco" class="btn btn-primario">Ver o preço de lançamento</a>
+    </div>
+  </div>
+</section>
+
+<section class="oferta-clara" id="oferta">
+  <div class="wrap">
+    <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
+    <div class="oferta-unica">
+      <div class="oferta-preco" id="preco">
+        <span class="selo">Preço de lançamento: 100 primeiros</span>
+        <h3>GRM Growth mensal</h3>
+        <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small>/mês</small></span></div>
+        <div class="vagas" data-vagas><p>Restam <b data-vagas-restam>96 vagas</b> com esse preço</p></div>
+        <p class="preco-depois">Sem cobrança automática.</p>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
+        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
+        <ul class="sem-duvida">
+          <li>Não precisa trocar de CRM</li>
+          <li>Não se conecta ao seu WhatsApp: sem risco de banimento</li>
+          <li>Sua equipe só arrasta o card do lead</li>
+        </ul>
+      </div>
+      <div class="oferta-leva">
+        <h3>O que você leva</h3>
+        <ul>
+          <li class="principal">Sistema de rastreamento de vendas no WhatsApp</li>
+          <li class="bonus"><b>Bônus exclusivo</b> de lançamento</li>
+          <li>Sistema completo de relatório de anúncios e vendas no WhatsApp</li>
+          <li>Sistema de formulário para captação de leads, 100% personalizável</li>
+          <li>Configuração do sistema com a nossa equipe, 100% gratuita</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-escura" id="garantia">
+  <div class="wrap">
+    <div class="garantia">
+      <div class="selo7" data-selo role="img" aria-label="Garantia de 14 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>14</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
+      <div>
+        <h2 class="h-destaque">Teste sem risco</h2>
+        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 14 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
+      </div>
+    </div>
+    <div class="proxima">
+      <a href="#resultado" class="btn btn-primario"><span class="so-gestor">Ver o antes e depois</span><span class="so-dono">Ver resultado real</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="faixa-fiscal faixa-caso" id="caso" aria-label="Caso real">
+  <div class="wrap">
+    <div class="caso">
+      <h3>Caso real: loteamento Baenga</h3>
+      <div class="caso-passos">
+        <div class="caso-caixa">
+          <p class="caso-etapa">1. O Gerenciador mostrava</p>
+          <div class="caso-numeros">
+            <div class="caso-num"><small>Anúncio 1</small><b>R$ 1,59</b><span>por contato, 14 contatos</span><em>O mais barato</em></div>
+            <div class="caso-num vendeu"><small>Anúncio 5</small><b>R$ 2,39</b><span>por contato, 4 contatos</span><em>O mais caro</em></div>
+          </div>
+          <div class="zoom" data-zoom data-w="805" data-h="417" data-cx="702" data-cy="350" data-r="210"><a class="tela" href="img/gerenciador-caso.webp"><img src="img/gerenciador-caso.webp" width="805" height="417" loading="lazy" alt="Gerenciador de Anúncios do loteamento: anúncio 1 com 14 contatos a R$ 1,59 e anúncio 5 com 4 contatos a R$ 2,39"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/gerenciador-caso.webp)"></span></div>
+        </div>
+        <div class="caso-caixa">
+          <p class="caso-etapa">2. O quadro de leads mostrou</p>
+          <p class="caso-revela">A venda fechada veio do anúncio&nbsp;5.</p>
+          <div class="zoom" data-zoom data-w="478" data-h="539" data-cx="288" data-cy="296" data-r="190"><a class="tela" href="img/kanban-caso.webp"><img src="img/kanban-caso.webp" width="478" height="539" loading="lazy" alt="Quadro de leads filtrado pela origem anúncio 5, com o lead na coluna Venda fechada"></a><span class="zoom-alvo" aria-hidden="true"></span><span class="lupa" aria-hidden="true" style="background-image:url(img/kanban-caso.webp)"></span></div>
+        </div>
+      </div>
+      <p class="caso-conclusao">Olhando só o custo por contato, o anúncio que vendeu seria o primeiro a ser pausado.</p>
+      <p class="print-legenda caso-legenda">Prints reais da campanha. Dados do cliente borrados. Toque no print para ampliar.</p>
+    </div>
+    <div class="proxima">
+      <a href="#preco" class="btn btn-primario">Quero por R$ 47,90</a>
+    </div>
   </div>
 </section>
 
@@ -946,73 +1032,11 @@ body.com-barra{padding-bottom:84px}
     </div>
     <p class="print-legenda">Dados de leads e clientes borrados para proteger quem está do outro lado. Toque no print para ampliar.</p>
     <div class="proxima">
-      <a href="#depoimentos" class="btn btn-primario">Ver quem já usa</a>
+      <a href="#preco" class="btn btn-primario">Quero por R$ 47,90</a>
     </div>
   </div>
 </section>
 
-<section class="faixa-marquee" aria-label="Depoimentos de clientes a seguir">
-  <div class="marquee-trilho" aria-hidden="true"><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div><div class="marquee-grupo"><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span><span>Vendas rastreadas no WhatsApp</span><span>Prova no Gerenciador</span><span>Clientes reais</span><span>Quem já usa, conta</span></div></div>
-</section>
-
-<section class="secao-depo" id="depoimentos">
-  <div class="wrap">
-    <h2 class="texto">Quem já usa, conta</h2>
-    <div class="carrossel" data-carrossel tabindex="0" aria-label="Depoimentos em vídeo"></div>
-    <div class="carrossel-nav">
-      <button type="button" class="carrossel-seta" data-anterior aria-label="Depoimento anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="carrossel-pontos" data-pontos></div>
-      <button type="button" class="carrossel-seta" data-proximo aria-label="Próximo depoimento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
-    <div class="proxima">
-      <a href="#oferta" class="btn btn-primario">Ver a oferta de lançamento</a>
-    </div>
-  </div>
-</section>
-
-<section class="oferta-clara" id="oferta">
-  <div class="wrap">
-    <h2 class="texto h-destaque">Comece hoje com preço de lançamento</h2>
-    <div class="oferta-unica">
-      <div class="oferta-preco" id="preco">
-        <span class="selo">Preço de lançamento: 100 primeiros</span>
-        <h3>GRM Growth mensal</h3>
-        <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small>/mês</small></span></div>
-        <div class="vagas" data-vagas><p>Restam <b data-vagas-restam>96 vagas</b> com esse preço</p></div>
-        <p class="preco-depois">Sem cobrança automática.</p>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
-        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
-      </div>
-      <div class="oferta-leva">
-        <h3>O que você leva</h3>
-        <ul>
-          <li class="principal">Sistema de rastreamento de vendas no WhatsApp</li>
-          <li class="bonus"><b>Bônus exclusivo</b> de lançamento</li>
-          <li>Sistema completo de relatório de anúncios e vendas no WhatsApp</li>
-          <li>Sistema de formulário para captação de leads, 100% personalizável</li>
-          <li>Configuração do sistema com a nossa equipe, 100% gratuita</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="faixa-escura" id="garantia">
-  <div class="wrap">
-    <div class="garantia">
-      <div class="selo7" data-selo role="img" aria-label="Garantia de 14 dias"><svg viewBox="0 0 160 160" data-selo-svg></svg><div class="selo7-centro"><b data-selo-num>14</b><span>dias de garantia</span></div><span class="selo7-check" aria-hidden="true"></span></div>
-      <div>
-        <h2 class="h-destaque">Teste sem risco</h2>
-        <p class="lead texto" style="margin-top:16px">Conecte o pixel, rode suas campanhas e veja o painel funcionando. Se em até 14 dias você decidir que não é para você, devolvemos 100% do valor pago, sem perguntas.</p>
-      </div>
-    </div>
-    <div class="proxima">
-      <a href="#resultado" class="btn btn-primario"><span class="so-gestor">Ver o antes e depois</span><span class="so-dono">Ver resultado real</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 5. RESULTADO: prints do Gerenciador -->
 <section id="resultado">
   <div class="wrap">
     <!-- Números somados dos conjuntos que aparecem nos prints (mesma conta de anúncios). -->
@@ -1917,7 +1941,9 @@ body.com-barra{padding-bottom:84px}
       var cap = document.createElement('figcaption');
       var b = document.createElement('b'); b.textContent = d.nome || '';
       var sp = document.createElement('span'); sp.textContent = d.negocio || '';
-      cap.appendChild(b); cap.appendChild(sp); fig.appendChild(cap);
+      cap.appendChild(b); cap.appendChild(sp);
+      if(d.cnpj){ var cn = document.createElement('small'); cn.className = 'depo-cnpj'; cn.textContent = 'CNPJ ' + d.cnpj; cap.appendChild(cn); }
+      fig.appendChild(cap);
       trilho.appendChild(fig);
       criarPlayer(pl, d);
     });
