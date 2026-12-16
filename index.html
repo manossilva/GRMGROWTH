@@ -156,8 +156,11 @@ section{padding:96px 0}
 .hero-garantia svg{flex:none;width:26px;height:26px;fill:var(--verde)}
 .hero-garantia b{color:var(--verde);font-weight:700}
 #preco{scroll-margin-top:16px}
-.sem-duvida{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid #2E2E2E;display:grid;gap:10px}
-.sem-duvida li{position:relative;padding-left:26px;font-size:.95rem;color:#D2D0D1;line-height:1.4}
+.sem-card{background:rgba(58,225,127,.1);border:1.5px solid var(--verde);border-radius:12px;padding:16px 16px 14px;margin:-8px 0 16px}
+.sem-card b{display:block;font-family:var(--display);font-weight:800;font-size:1.12rem;line-height:1.25;color:var(--verde)}
+.sem-card p{margin-top:8px;font-size:.95rem;line-height:1.45;color:#E7E5E6}
+.sem-duvida{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.sem-duvida li{position:relative;padding-left:26px;font-size:1rem;font-weight:600;color:#E7E5E6;line-height:1.4}
 .sem-duvida li::before{content:"";position:absolute;left:4px;top:5px;width:10px;height:6px;border:solid var(--verde);border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .faixa-caso{padding-top:56px}
 
@@ -926,13 +929,16 @@ body.com-barra{padding-bottom:84px}
         <div class="preco"><span class="de">De R$ 97/mês</span><span class="valor">R$ 47,90<small>/mês</small></span></div>
         <div class="vagas" data-vagas><p>Restam <b data-vagas-restam>96 vagas</b> com esse preço</p></div>
         <p class="preco-depois">Sem cobrança automática.</p>
-        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
-        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
+        <div class="sem-card">
+          <b>Sua campanha melhora mesmo se a equipe não arrastar o card.</b>
+          <p>A Meta só recebe o Lead de quem terminou o cadastro e chegou no WhatsApp. Ela para de buscar curioso e passa a buscar gente qualificada.</p>
+        </div>
         <ul class="sem-duvida">
           <li>Não precisa trocar de CRM</li>
           <li>Não se conecta ao seu WhatsApp: sem risco de banimento</li>
-          <li>Sua equipe só arrasta o card do lead</li>
         </ul>
+        <a href="#" class="btn btn-primario btn-compra" data-checkout="essencial">Quero por R$ 47,90</a>
+        <p class="hero-garantia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.6 8 11 4.6-1.4 8-6 8-11V5l-8-3Zm-1.2 14.2-3.6-3.6 1.4-1.4 2.2 2.2 4.8-4.8 1.4 1.4-6.2 6.2Z"/></svg><span><b>14 dias de garantia</b> com 100% do dinheiro de volta</span></p>
       </div>
       <div class="oferta-leva">
         <h3>O que você leva</h3>
@@ -1155,7 +1161,7 @@ body.com-barra{padding-bottom:84px}
     <div class="faq">
       <details><summary>A Meta já não sabe quem compra de mim?</summary><p>Não. A Meta sabe quem clicou e quem chamou no WhatsApp. A venda acontece dentro da conversa, fora do alcance do pixel. O GRM Growth leva essa informação de volta para ela.</p></details>
       <details><summary>É complicado de configurar?</summary><p>Você conecta o pixel e a plataforma faz a conexão com a Meta. Se travar em algo, nosso suporte faz uma call individual com você.</p></details>
-      <details><summary>A equipe vai ter que atualizar o quadro de leads?</summary><p>Sim, e esse é o único trabalho: arrastar o card quando o lead avança. É exatamente esse movimento que ensina a Meta a trazer gente parecida com quem compra.</p></details>
+      <details><summary>A equipe vai ter que atualizar o quadro de leads?</summary><p>Não é obrigatório. Só com o funil, a Meta já recebe o Lead apenas de quem terminou o cadastro e chegou no WhatsApp, e suas campanhas melhoram. Quando a equipe arrasta o card, a Meta também aprende quem agenda e quem compra, e o resultado melhora ainda mais.</p></details>
       <details><summary>Vou ter que trocar de CRM?</summary><p>Não. O GRM Growth tem quadro de leads próprio e também integra com qualquer CRM que exporte os dados das colunas.</p></details>
       <details><summary>Vai mexer no meu WhatsApp? Corro risco de banimento?</summary><p>Não. O GRM Growth não se conecta ao seu WhatsApp. O atendimento continua no celular, do jeito que é hoje.</p></details>
       <details><summary>Já tentei rastrear WhatsApp e não deu certo. O que muda?</summary><p>O lead recebe o ID da Meta antes de chegar no WhatsApp, num funil curto. Por isso cada venda fica ligada ao anúncio exato de onde veio, e não só à campanha.</p></details>
