@@ -2,9 +2,10 @@
 // O token NUNCA fica no código. Configure na Vercel (Settings > Environment Variables):
 //   META_CAPI_TOKEN      token gerado no Gerenciador de Eventos (obrigatório)
 //   META_TEST_EVENT_CODE código de teste da aba "Testar eventos" (opcional, só para testar)
+const crypto = require('crypto');
 const PIXEL_ID = process.env.META_PIXEL_ID || '2687470005057757';
 const VERSAO = process.env.META_API_VERSION || 'v26.0';
-const PERMITIDOS = ['PageView', 'ViewContent', 'InitiateCheckout', 'PerfilSelecionado', 'DescontoRoleta',
+const PERMITIDOS = ['PageView', 'ViewContent', 'Lead', 'InitiateCheckout', 'PerfilSelecionado', 'DescontoRoleta',
   'VideoPlay', 'VideoProgresso', 'PopupCemPrimeiros', 'PopupPro', 'PopupAnual'];
 
 function lerCookie(cabecalho, nome) {
@@ -21,6 +22,22 @@ function limpar(obj) {
     else if (typeof v === 'number' || typeof v === 'boolean') saida[k] = v;
   });
   return saida;
+}
+
+// Dados do formulário vão para a Meta só em SHA-256, no formato que ela pede (minúsculas, telefone com 55).
+const sha = (v) => (v ? crypto.createHash('sha256').update(v).digest('hex') : undefined);
+function contatoCifrado(c) {
+  if (!c || typeof c !== 'object') return {};
+  const email = String(c.email || '').trim().toLowerCase().slice(0, 200);
+  const fone = String(c.zap || '').replace(/\D/g, '').slice(0, 13);
+  const nomes = String(c.nome || '').trim().toLowerCase().slice(0, 120).split(/\s+/).filter(Boolean);
+  return {
+    em: sha(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? email : ''),
+    ph: sha(fone.length === 10 || fone.length === 11 ? '55' + fone : ''),
+    fn: sha(nomes[0]),
+    ln: sha(nomes.length > 1 ? nomes[nomes.length - 1] : ''),
+    country: sha('br')
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -47,6 +64,8 @@ module.exports = async function handler(req, res) {
     fbp: lerCookie(cookies, '_fbp') || (typeof corpo.fbp === 'string' ? corpo.fbp : undefined),
     fbc: lerCookie(cookies, '_fbc') || (typeof corpo.fbc === 'string' ? corpo.fbc : undefined)
   };
+
+  if (nome === 'Lead') Object.assign(userData, contatoCifrado(corpo.contato));
 
   const payload = {
     data: [{
