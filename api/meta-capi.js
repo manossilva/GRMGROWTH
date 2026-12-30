@@ -5,7 +5,7 @@
 const crypto = require('crypto');
 const PIXEL_ID = process.env.META_PIXEL_ID || '2687470005057757';
 const VERSAO = process.env.META_API_VERSION || 'v26.0';
-const PERMITIDOS = ['PageView', 'ViewContent', 'Lead', 'InitiateCheckout', 'PerfilSelecionado', 'DescontoRoleta',
+const PERMITIDOS = ['PageView', 'ViewContent', 'Lead', 'CompleteRegistration', 'Schedule', 'InitiateCheckout', 'PerfilSelecionado', 'DescontoRoleta',
   'VideoPlay', 'VideoProgresso', 'PopupCemPrimeiros', 'PopupPro', 'PopupAnual'];
 
 function lerCookie(cabecalho, nome) {
@@ -65,7 +65,7 @@ module.exports = async function handler(req, res) {
     fbc: lerCookie(cookies, '_fbc') || (typeof corpo.fbc === 'string' ? corpo.fbc : undefined)
   };
 
-  if (nome === 'Lead') Object.assign(userData, contatoCifrado(corpo.contato));
+  if (['Lead', 'CompleteRegistration', 'Schedule'].includes(nome)) Object.assign(userData, contatoCifrado(corpo.contato));
 
   const payload = {
     data: [{
