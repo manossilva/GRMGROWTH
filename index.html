@@ -89,8 +89,8 @@ window.GRM_CONFIG = {
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-5');
-  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-5' }, 'padrao');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-6');
+  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-6' }, 'padrao');
 })();
 </script>
 
@@ -431,8 +431,9 @@ html{background:#000}body{margin:0}
 .f-carvao{background:#252925;--linha:#434B45}
 .f-claro{background:#D9DFDC;--linha:#B7C0BB;--ink2:#444C47;--marca:#1D211E;--btn:#12160F;--btn-ink:#DFE4E1;--btn-h:#2B322D;--btn-pe:#000000}
 .fim{--dig:#36C978}
-.btn.viva::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
-.topo .btn.peq{--btn:#D9DFDC;--btn-ink:#12160F;--btn-h:#D9DFDC;--btn-pe:#858E87}
+.btn.viva::after{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)}
+/* 30/12 (Ramon): botão que avança em amarelo, a única coisa amarela da página. Mesmo amarelo dos motions */
+.btn.viva{--btn:#FFC24B;--btn-ink:#141414;--btn-h:#FFCF70;--btn-pe:#A86C0C}
 /* botões de tocar: escuros, com contorno fino, sem 3D nem brilho */
 .btn.ouvir,.btn.denovo,.btn.sim-play{background:rgba(15,18,16,.82);color:#D9DFDC;border:1px solid rgba(255,255,255,.38);border-radius:30px;box-shadow:none;transform:none;animation:none;font-weight:700}
 .btn.ouvir::after,.btn.denovo::after,.btn.sim-play::after{display:none}.btn.ouvir>span,.btn.denovo>span,.btn.sim-play>span{transform:none}
