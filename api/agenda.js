@@ -9,13 +9,14 @@ const REGRA = {
   duracao: 15,                  // minutos de reunião
   intervalo: 30,                // de quantos em quantos minutos abre um horário
   antecedencia: 120,            // minutos mínimos entre marcar e a reunião
-  semanas: 3                    // quantas semanas aparecem
+  dias: 5,                      // quantos dias de atendimento aparecem (a próxima semana útil)
+  procura: 15                   // se os primeiros dias estiverem cheios, até onde procurar outros
 };
 const MIN = 60000, DIA = 864e5, FUSO = -180 * MIN; // Brasília e Sergipe: UTC-3, sem horário de verão
 const texto = (v, max) => String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, max);
 const RESPOSTAS = {
   perfil: { gestor: 'Gestor de tráfego', agencia: 'Agência', empresa: 'Empresa que anuncia' },
-  clientes: { 'mais-de-10': 'Mais de 10 clientes', '6-a-10': '6 a 10 clientes', '3-a-5': '3 a 5 clientes', '1-ou-2': '1 ou 2 clientes' },
+  clientes: { 'mais-de-10': 'Mais de 10 clientes', '6-a-10': '6 a 10 clientes', '2-a-5': '2 a 5 clientes', '1': '1 cliente' },
   investimento: { 'mais-de-3000': 'Mais de R$ 3.000 por mês', '1000-a-3000': 'R$ 1.000 a R$ 3.000 por mês', 'menos-de-1000': 'Menos de R$ 1.000 por mês' }
 };
 
@@ -40,12 +41,9 @@ function horasDoDia(dia, agora) {
   return r;
 }
 function calendario(agora) {
-  let d = Math.floor((agora + FUSO) / DIA) * DIA;
-  while (!horasDoDia(d, agora).length) d += DIA;
-  const seg = d - ((new Date(d).getUTCDay() + 6) % 7) * DIA;
-  return Array.from({ length: REGRA.semanas }, (_, s) => Array.from({ length: 5 }, (_, k) => {
-    const dia = seg + (s * 7 + k) * DIA; return { dia, horas: horasDoDia(dia, agora) };
-  }));
+  const r = [];
+  for (let dia = Math.floor((agora + FUSO) / DIA) * DIA; r.length < REGRA.procura; dia += DIA) { const horas = horasDoDia(dia, agora); if (horas.length) r.push({ dia, horas }); }
+  return r;
 }
 
 async function script(corpo, limite) {
@@ -56,11 +54,13 @@ async function script(corpo, limite) {
   } finally { clearTimeout(relogio); }
 }
 async function livres(agora) {
-  const semanas = calendario(agora), de = semanas[0][0].dia - FUSO, ate = semanas[semanas.length - 1][4].dia + DIA - FUSO;
+  const dias = calendario(agora), de = dias[0].dia - FUSO, ate = dias[dias.length - 1].dia + DIA - FUSO;
   const d = await script({ acao: 'ocupados', de: new Date(de).toISOString(), ate: new Date(ate).toISOString() }, 12000);
   if (!d || !d.ok || !Array.isArray(d.ocupados)) throw new Error('resposta ' + texto(d && d.erro, 60));
   const oc = d.ocupados.map((o) => [Date.parse(o.inicio), Date.parse(o.fim)]);
-  return semanas.map((s) => s.map((x) => ({ dia: chave(x.dia), horas: x.horas.filter((t) => !oc.some(([a, b]) => t - FUSO < b && t - FUSO + REGRA.duracao * MIN > a)).map(hora) })));
+  const r = dias.map((x) => ({ dia: chave(x.dia), horas: x.horas.filter((t) => !oc.some(([a, b]) => t - FUSO < b && t - FUSO + REGRA.duracao * MIN > a)).map(hora) }));
+  const i = Math.max(0, r.findIndex((x) => x.horas.length)); // começa no primeiro dia com horário livre
+  return r.slice(i, i + REGRA.dias);
 }
 
 module.exports = async function handler(req, res) {
@@ -70,7 +70,7 @@ module.exports = async function handler(req, res) {
   const agora = Date.now();
 
   if (req.method === 'GET') {
-    try { res.status(200).json({ ok: true, duracao: REGRA.duracao, semanas: await livres(agora) }); }
+    try { res.status(200).json({ ok: true, duracao: REGRA.duracao, dias: await livres(agora) }); }
     catch (e) { console.error('agenda não respondeu:', e.name, e.message); res.status(502).json({ ok: false, erro: 'agenda_fora' }); }
     return;
   }
@@ -85,7 +85,7 @@ module.exports = async function handler(req, res) {
   const nome = texto(c.nome, 80), telefone = texto(c.telefone, 25), email = texto(c.email, 200).toLowerCase(), dig = telefone.replace(/\D/g, '');
   if (c._hp || nome.length < 2 || dig.length < 10 || dig.length > 13 || !/^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]{2,}$/.test(email)) { res.status(400).json({ ok: false, erro: 'contato incompleto' }); return; }
   const m = /^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/.exec(texto(c.inicio, 20)), local = m ? Date.parse(m[1] + 'T' + m[2] + ':00Z') : NaN;
-  if (!m || !calendario(agora).some((s) => s.some((x) => x.horas.includes(local)))) { res.status(409).json({ ok: false, erro: 'ocupado' }); return; }
+  if (!m || !calendario(agora).some((x) => x.horas.includes(local))) { res.status(409).json({ ok: false, erro: 'ocupado' }); return; }
   const respostas = Object.keys(RESPOSTAS).map((k) => RESPOSTAS[k][texto(c[k], 30)]).filter(Boolean);
   try {
     const d = await script({ acao: 'marcar', inicio: new Date(local - FUSO).toISOString(), minutos: REGRA.duracao, nome, telefone, email, respostas }, 25000);
