@@ -42,6 +42,18 @@ window.GRM_CONFIG = {
     // linker: leva o mesmo visitante (e a origem do anúncio) até o checkout da Kiwify
     gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
   }
+  // Código do clique no anúncio (_fbc) e do navegador (_fbp), no formato da Meta. O pixel demora a criar estes cookies, e o primeiro aviso do servidor saía sem eles
+  var ids = {};
+  if(!desativado) (function(){
+    function le(n){ var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+    function grava(n, v){ var h = location.hostname.replace(/^www\./, ''); document.cookie = n + '=' + v + '; max-age=7776000; path=/; SameSite=Lax' + (/\./.test(h) ? '; domain=.' + h : ''); }
+    var nivel = Math.max(1, location.hostname.replace(/^www\./, '').split('.').length - 1);
+    var clique = '', q = location.search.match(/[?&]fbclid=([^&#]+)/); if(q) try{ clique = decodeURIComponent(q[1]); }catch(e){}
+    ids.fbc = le('_fbc'); ids.fbp = le('_fbp');
+    if(/^[\w.-]{5,1000}$/.test(clique) && ids.fbc.split('.').slice(3).join('.') !== clique){ ids.fbc = 'fb.' + nivel + '.' + Date.now() + '.' + clique; grava('_fbc', ids.fbc); }
+    if(!ids.fbp){ ids.fbp = 'fb.' + nivel + '.' + Date.now() + '.' + Math.floor(1e9 + Math.random() * 9e9); grava('_fbp', ids.fbp); }
+  })();
+  window.grmIds = function(){ return { fbc: ids.fbc || undefined, fbp: ids.fbp || undefined }; };
   var ligado = false;
   // Pixel no navegador + API de Conversões no servidor, com o mesmo event_id (a Meta não conta duas vezes)
   window.grmMeta = function(nome, dados, custom){
@@ -50,7 +62,7 @@ window.GRM_CONFIG = {
     fbq(custom ? 'trackCustom' : 'track', nome, dados || {}, { eventID: id });
     try{
       fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {} }) }).catch(function(){});
+        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {}, fbc: ids.fbc || undefined, fbp: ids.fbp || undefined }) }).catch(function(){});
     }catch(e){}
   };
   window.grmConsentir = function(sim){
@@ -81,18 +93,18 @@ window.GRM_CONFIG = {
     var cl = typeof window.clarity === 'function' ? window.clarity : function(){};
     if(tipo === 'faixa'){ cl('set', dados.video === 'apresentacao' ? 'vsl_assistiu' : 'depoimento_assistiu', dados.segundo + ' s ou mais'); return; }
     var ga = {}; for(var k in dados) ga[k] = dados[k];
-    if(tipo === 'tempo' || nome === 'video_parou') ga.transport_type = 'beacon';
+    if(tipo === 'tempo' || nome === 'video_parou' || nome === 'formulario_fechado') ga.transport_type = 'beacon';
     gtag('event', NOMES_GA[nome] || nome, ga);
     if(tipo === 'marco'){ if(dados.video === 'apresentacao') window.grmMeta('VideoProgresso', dados, true); return; }
     if(tipo === 'ga' || tipo === 'tempo') return;
     if(tipo === 'resposta') cl('set', dados.pergunta, dados.resposta);
     cl('event', tipo === 'faq' ? 'faq_' + dados.posicao : nome);
-    if(nome.indexOf('formulario_') === 0 && dados.verba) cl('set', 'verba', dados.verba);
+    if(nome === 'formulario_fechado') cl('set', 'parou_em', dados.etapa);
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-31');
-  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-31' }, 'padrao');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-32');
+  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-32' }, 'padrao');
 })();
 </script>
 
@@ -858,13 +870,13 @@ $$('.car').forEach((C) => {
   it.forEach((e, k) => {
     const v = $('video', e); let tocou = false;
     medeVideo(v, 'depoimento ' + e.dataset.quem.split(',')[0], () => tocou);
-    ouve($('.cd-b', e), 'click', () => { if (k !== at) vai(k); else if (v.paused) assiste(); else v.pause(); });
+    ouve($('.cd-b', e), 'click', () => { if (k !== at) { vai(k); mede('depoimento_trocado', { nome: e.dataset.quem.split(',')[0] }, 'ga'); } else if (v.paused) assiste(); else v.pause(); });
     ouve(v, 'play', () => { if (!tocou) { tocou = true; mede('VideoPlay', { video: 'depoimento', nome: e.dataset.quem.split(',')[0] }, 'custom'); } e.classList.add('toca'); G.classList.add('vendo'); $('.cd-b', e).setAttribute('aria-label', 'Pausar o depoimento de ' + e.dataset.quem); });
     ouve(v, 'pause', () => { e.classList.remove('toca'); if (k === at) $('.cd-b', e).setAttribute('aria-label', 'Assistir ao depoimento de ' + e.dataset.quem); });
     ouve(v, 'timeupdate', () => { if (k === at) G.style.setProperty('--v', v.duration ? (v.currentTime / v.duration).toFixed(3) : 0); });
     ouve(v, 'ended', () => { if (k !== at) return; const ultimo = at === n - 1; vai((at + 1) % n); if (!ultimo) assiste(); });
   });
-  tocos.forEach((t, k) => ouve(t, 'click', () => vai(k)));
+  tocos.forEach((t, k) => ouve(t, 'click', () => { vai(k); mede('depoimento_trocado', { nome: it[k].dataset.quem.split(',')[0] }, 'ga'); }));
   ouve(G, 'animationend', (ev) => { if (ev.animationName === 'corre-t') vai((at + 1) % n); });
   ouve(C, 'touchstart', (ev) => { x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
   ouve(C, 'touchend', (ev) => { if (x0 === null) return; const t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) vai((at + (dx < 0 ? 1 : n - 1)) % n); }, { passive: true });
@@ -875,7 +887,7 @@ $$('.car').forEach((C) => {
 /* gerenciador: sem e com o GRM Growth */
 $$('.ger').forEach((G) => {
   const c = $('.chave-b', G), poe = (on) => { G.classList.toggle('com', on); c.setAttribute('aria-checked', on ? 'true' : 'false'); };
-  ouve(c, 'click', () => poe(!G.classList.contains('com')));
+  ouve(c, 'click', () => { poe(!G.classList.contains('com')); mede('comparacao_trocada', { mostrando: G.classList.contains('com') ? 'com o GRM Growth' : 'sem o GRM Growth' }, 'ga'); });
   if (!calmo) { poe(false); ver(G, () => depois(() => poe(true), 1500)); }
 });
 
@@ -919,7 +931,7 @@ $$('.wpp').forEach((W) => {
 /* todos os botões levam ao botão do preço */
 $$('[data-leva]').forEach((b) => ouve(b, 'click', () => {
   const o = $('#preco'), alvo = o && $$('[data-agenda]', o).pop(); if (!alvo) return;
-  const de = b.closest('section'); mede('ir_para_preco', { origem: b.dataset.origem || de && de.id || 'topo' });
+  const de = b.closest('section'); mede('ir_para_preco', { origem: b.dataset.origem || de && de.id || 'cabecalho' });
   const r = o.getBoundingClientRect(), a = ($('.aviso-q', o) || alvo).getBoundingClientRect();
   const y = a.bottom + 28 - r.top <= innerHeight ? r.top : a.bottom + 28 - innerHeight;
   window.scrollBy({ top: y, behavior: calmo ? 'auto' : 'smooth' });
@@ -976,7 +988,11 @@ if (FIL) {
     ouve(avV, 'timeupdate', () => AV.style.setProperty('--av', avV.duration ? (avV.currentTime / avV.duration).toFixed(3) : 0));
     ouve(avV, 'ended', () => mede('aviso_visto'));
   }
-  const fecha = () => { clearTimeout(id); avPara(); FIL.classList.remove('abre'); document.documentElement.style.overflow = ''; if (volta) volta.focus({ preventScroll: true }); };
+  /* onde a pessoa parou: fechou o formulário ou saiu da página antes do fim */
+  const ETAPAS_F = { 0: 'contato', 1: 'perfil', 2: 'clientes', 3: 'investimento', 6: 'agenda' };
+  const parou = (como) => { const et = ETAPAS_F[FIL.dataset.e]; if (FIL.classList.contains('abre') && et) mede('formulario_fechado', { etapa: et, botao: quer, como }); };
+  ouve(window, 'pagehide', () => parou('saiu da pagina'));
+  const fecha = () => { clearTimeout(id); avPara(); parou('fechou'); FIL.classList.remove('abre'); document.documentElement.style.overflow = ''; if (volta) volta.focus({ preventScroll: true }); };
   $$('[data-agenda]').forEach((b) => ouve(b, 'click', () => { volta = b; quer = b.dataset.agenda; FIL.classList.add('abre'); document.documentElement.style.overflow = 'hidden'; abre(); mede('filtro_aberto', { botao: quer }); }));
 
   /* contato */
@@ -1096,7 +1112,7 @@ if (FIL) {
     if (FEZ[nome] || saiu || !/(^|\.)grmgrowthlp\.com\.br$/.test(location.hostname)) return; FEZ[nome] = true;
     const eid = `${nome}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`, info = Object.assign({ content_name: oque }, RESP);
     if (typeof window.fbq === 'function') window.fbq('track', nome, info, { eventID: eid });
-    fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event_name: nome, event_id: eid, url: location.href, custom_data: info, contato: { nome: CONT.nome, zap: CONT.telefone, email: CONT.email } }) }).catch(() => {});
+    fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event_name: nome, event_id: eid, url: location.href, custom_data: info, contato: { nome: CONT.nome, zap: CONT.telefone, email: CONT.email }, ...(window.grmIds ? window.grmIds() : {}) }) }).catch(() => {});
   };
   let marcando = false;
   ouve(marcaB, 'click', () => {

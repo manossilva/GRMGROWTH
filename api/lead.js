@@ -29,9 +29,15 @@ module.exports = async function handler(req, res) {
   if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) lead.email = email;
   if (corpo.test_connection === true) lead.test_connection = true;
 
+  // quem preencheu é o visitante, não este servidor: repassa o IP e o navegador dele, que o CRM usa no Lead da Meta
+  const ip = texto(req.headers['x-forwarded-for'], 200).split(',')[0].trim(), navegador = texto(req.headers['user-agent'], 500);
+  const cabecalhos = { 'Content-Type': 'application/json', 'X-GRM-Token': token };
+  if (/^[0-9a-fA-F:.]{3,45}$/.test(ip)) { cabecalhos['X-Forwarded-For'] = ip; cabecalhos['X-Real-IP'] = ip; }
+  if (navegador) cabecalhos['User-Agent'] = navegador;
+
   const corte = new AbortController(), relogio = setTimeout(() => corte.abort(), 12000);
   try {
-    const r = await fetch(ENDPOINT, { method: 'POST', signal: corte.signal, headers: { 'Content-Type': 'application/json', 'X-GRM-Token': token }, body: JSON.stringify(lead) });
+    const r = await fetch(ENDPOINT, { method: 'POST', signal: corte.signal, headers: cabecalhos, body: JSON.stringify(lead) });
     const d = await r.json().catch(() => ({}));
     if (r.ok && d && d.ok) { res.status(200).json({ ok: true }); return; }
     console.error('CRM da GRM recusou o contato:', r.status, texto(d && d.error, 200)); // sem dados da pessoa no registro
