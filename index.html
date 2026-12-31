@@ -105,8 +105,8 @@ window.GRM_CONFIG = {
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-32');
-  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-32' }, 'padrao');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-33');
+  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-33' }, 'padrao');
 })();
 </script>
 
@@ -994,7 +994,7 @@ if (FIL) {
   const ETAPAS_F = { 0: 'contato', 1: 'perfil', 2: 'clientes', 3: 'investimento', 6: 'agenda' };
   const parou = (como) => { const et = ETAPAS_F[FIL.dataset.e]; if (FIL.classList.contains('abre') && et) mede('formulario_fechado', { etapa: et, botao: quer, como }); };
   ouve(window, 'pagehide', () => parou('saiu da pagina'));
-  const fecha = () => { clearTimeout(id); avPara(); parou('fechou'); FIL.classList.remove('abre'); document.documentElement.style.overflow = ''; if (volta) volta.focus({ preventScroll: true }); };
+  const fecha = () => { clearTimeout(id); avPara(); parou('fechou'); if (FIL.classList.contains('abre')) parcial(); FIL.classList.remove('abre'); document.documentElement.style.overflow = ''; if (volta) volta.focus({ preventScroll: true }); };
   $$('[data-agenda]').forEach((b) => ouve(b, 'click', () => { volta = b; quer = b.dataset.agenda; FIL.classList.add('abre'); document.documentElement.style.overflow = 'hidden'; abre(); mede('filtro_aberto', { botao: quer }); }));
 
   /* contato */
@@ -1009,19 +1009,38 @@ if (FIL) {
     });
     ouve(o.i, 'blur', () => { if (o.i.value.trim()) ruim(o, !VALE[o.k](o.i.value)); });
   });
-  /* grava no CRM por /api/lead, que guarda o token no servidor. Se falhar, tenta de novo a cada resposta e no fim */
-  const CRM = { chave: '', situacao: '', indo: null };
-  const grava = () => {
-    const chave = JSON.stringify(CONT); if (CRM.chave === chave && CRM.indo) return CRM.indo; if (CRM.chave === chave && CRM.situacao === 'ok') return Promise.resolve('ok');
-    if (typeof window.grmEvento !== 'function') return Promise.resolve('fora'); /* fora do site no ar */
+  /* CRM da GRM, por /api/lead, que guarda o token no servidor (instrução de 31/12/2026, com respostas_formulario).
+     O contato vai já no "Continuar", para não perder quem desiste. As respostas vão no fim, ou quando a pessoa sai, e o CRM junta tudo no mesmo card pelo telefone.
+     Um envio espera o outro, para não criar dois cards */
+  const CRM = { chave: '', situacao: '', indo: null, contato: '' };
+  let situacao = ''; const limpo = (n) => n.textContent.replace(/\s+/g, ' ').trim();
+  const respostas = () => {
+    const l = $$('[data-pergunta][aria-pressed="true"]', FIL).filter((b) => RESP[b.dataset.pergunta] === b.dataset.valor).map((b) => ({ pergunta: limpo($('h2', b.closest('.et'))), resposta: limpo(b) }));
+    if (situacao) l.push({ pergunta: 'Situação no formulário', resposta: situacao });
+    return l;
+  };
+  const envia = (dados) => {
     let url = location.href; try { url = sessionStorage.getItem('grm_landing_url') || url; } catch (e) {}
     try { if (localStorage.getItem('grm_optout') === '1') url = url.split(/[?#]/)[0]; } catch (e) {} /* quem desligou a medição: sem o código do anúncio */
+    return fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, dados, { _hp: $('[name="_hp"]', FIL).value, page_url: url })) })
+      .then((r) => r.json().catch(() => ({})).then((d) => (r.ok && d.ok ? 'ok' : d.erro === 'sem_token' ? 'sem_token' : 'falhou'))).catch(() => 'falhou');
+  };
+  const grava = () => {
+    if (typeof window.grmEvento !== 'function') return Promise.resolve('fora'); /* fora do site no ar */
+    const l = respostas(), contato = JSON.stringify(CONT), dados = Object.assign({}, CONT, l.length ? { respostas_formulario: l } : {}), chave = JSON.stringify(dados);
+    if (CRM.chave === chave && CRM.indo) return CRM.indo; if (CRM.chave === chave && CRM.situacao === 'ok') return Promise.resolve('ok');
     CRM.chave = chave;
-    const vez = fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, CONT, { _hp: $('[name="_hp"]', FIL).value, page_url: url })) })
-      .then((r) => r.json().catch(() => ({})).then((d) => (r.ok && d.ok ? 'ok' : d.erro === 'sem_token' ? 'sem_token' : 'falhou'))).catch(() => 'falhou')
-      .then((s) => { if (CRM.indo === vez) { CRM.situacao = s; CRM.indo = null; if (s !== 'sem_token') mede(s === 'ok' ? 'contato_salvo' : 'contato_nao_salvo'); } return s; });
+    const vez = (CRM.indo ? CRM.indo.then(() => envia(dados)) : envia(dados)).then((s) => {
+      if (s === 'ok' && CRM.contato !== contato) { CRM.contato = contato; mede('contato_salvo'); } else if (s === 'falhou') mede(CRM.contato === contato ? 'respostas_nao_salvas' : 'contato_nao_salvo');
+      if (CRM.indo === vez) { CRM.situacao = s; CRM.indo = null; if (s === 'falhou' && CRM.contato === contato && !CRM.outra) { CRM.outra = true; setTimeout(grava, 4000); } }
+      return s === 'falhou' && CRM.contato === contato ? 'ok' : s; /* o contato já está no CRM: não assusta a pessoa */
+    });
     CRM.indo = vez; return vez;
   };
+  /* saiu antes do fim: manda o que já respondeu */
+  const NOMES_F = { 1: 'no perfil', 2: 'na quantidade de clientes', 3: 'no investimento' };
+  const parcial = (saindo) => { const n = NOMES_F[FIL.dataset.e]; if (!n || !FIL.classList.contains('abre') || !CONT.telefone || saindo && CRM.indo || fim) return; situacao = `Parou ${n}`; grava(); };
+  ouve(window, 'pagehide', parcial); ouve(document, 'visibilitychange', () => { if (document.visibilityState === 'hidden') parcial(); });
   const avisa = () => { const tx = $('[data-salvo]', FIL); return grava().then((s) => { FIL.classList.toggle('falhou', s === 'falhou'); if (s === 'ok') tx.textContent = tx.dataset.salvo; if (s === 'falhou') tx.textContent = tx.dataset.falhou; if (s === 'ok' && pediu) { pediu = false; mede('teste_pedido'); mandaMeta('CompleteRegistration', 'Teste de 7 dias'); } return s; }); };
   ouve($('[data-tenta]', FIL), 'click', avisa);
   ouve($('form', FIL), 'submit', (e) => {
@@ -1071,7 +1090,8 @@ if (FIL) {
     $('.agd-g', agd).replaceChildren(g); agd.setAttribute('aria-busy', 'false'); horas(); botao();
   };
   const obrigado = (cam) => { const tx = $('[data-salvo]', FIL); tx.dataset.salvo = tx.dataset[cam]; fim = 5; vai(5); return avisa(); };
-  const abreAgenda = () => { vai(6); erroA.textContent = ''; AG.busca().then((s) => { if (+FIL.dataset.e !== 6) return; if (!s) { mede('agenda_indisponivel', {}, 'ga'); obrigado('reuniao'); return; } desenha(); mede('agenda_vista'); }); };
+  const SEM_AGENDA = 'Pediu demonstração, mas a agenda não abriu: combinar pelo WhatsApp';
+  const abreAgenda = () => { vai(6); erroA.textContent = ''; AG.busca().then((s) => { if (+FIL.dataset.e !== 6) return; if (!s) { mede('agenda_indisponivel', {}, 'ga'); situacao = SEM_AGENDA; obrigado('reuniao'); return; } desenha(); mede('agenda_vista'); }); };
   /* lápis: circula e pinta o dia e o horário escolhidos enquanto o Google cria a reunião; o botão enche rápido no começo e devagar no fim, sem chegar ao fim antes da resposta */
   const risca = () => {
     const NS = 'http://www.w3.org/2000/svg', base = agd.getBoundingClientRect(), risco = document.createElementNS(NS, 'svg'), lap = document.createElementNS(NS, 'svg');
@@ -1128,9 +1148,10 @@ if (FIL) {
         $('.quando', FIL).textContent = `${nm[0].toUpperCase()}${nm.slice(1)}, ${p.x} de ${MES[p.m]}, às ${hs(h)}`; $$('.pop-mail', FIL).forEach((n) => { n.textContent = CONT.email; });
         if (d.ja) ja.textContent = ja.dataset.ja; if (d.meet) lk.href = d.meet;
         mede('reuniao_marcada', { ja_tinha: d.ja ? 'sim' : 'nao' }); if (!d.ja) mandaMeta('Schedule', 'Demonstração marcada'); fim = 7; lp.completa(); rot.textContent = 'Marcado';
+        situacao = `${d.ja ? 'Já tinha demonstração marcada' : 'Demonstração marcada'}: ${nm}, ${p.x} de ${MES[p.m]}, às ${hs(h)}`; grava();
         depois(() => { solta(); vai(7); }, calmo ? 0 : 620); return;
       }
-      if (d.erro === 'ocupado') { AG.hora = ''; AG.busca(true).then((s) => { solta(); if (!s) { obrigado('reuniao'); return; } desenha(); erroA.textContent = 'Esse horário acabou de ser ocupado. Escolha outro.'; }); return; }
+      if (d.erro === 'ocupado') { AG.hora = ''; AG.busca(true).then((s) => { solta(); if (!s) { situacao = SEM_AGENDA; obrigado('reuniao'); return; } desenha(); erroA.textContent = 'Esse horário acabou de ser ocupado. Escolha outro.'; }); return; }
       mede('reuniao_falhou', {}, 'ga'); solta(); botao(); erroA.textContent = 'Não consegui marcar agora. Toque de novo para tentar outra vez.';
     });
   });
@@ -1145,6 +1166,7 @@ if (FIL) {
     mede('perguntas_concluidas', Object.assign({ caminho: cam, botao: quer }, RESP));
     $$('.pop-nome', FIL).forEach((n) => { n.textContent = CONT.nome.split(/\s+/)[0]; });
     if (CFG.planilha) fetch(CFG.planilha, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ data: new Date().toISOString(), caminho: cam }, CONT, RESP, origem)) }).catch(() => {});
+    situacao = cam === 'reuniao' ? 'Pediu demonstração e ainda não marcou horário' : quer === 'agendar' ? 'Pediu demonstração, foi para o teste grátis de 7 dias (uma conta, menos de R$ 1.000)' : 'Pediu o teste grátis de 7 dias';
     if (cam === 'reuniao') { FIL.classList.remove('pediu'); grava(); abreAgenda(); return; }
     pediu = true; $$('.pop-mail', FIL).forEach((n) => { n.textContent = CONT.email; }); FIL.classList.add('pediu'); obrigado(quer === 'agendar' ? 'testeAgendar' : 'teste');
   };
@@ -1153,7 +1175,7 @@ if (FIL) {
     RESP[q] = b.dataset.valor; if (q === 'perfil' && b.dataset.valor === 'empresa') { delete RESP.clientes; $$('[data-pergunta="clientes"]', FIL).forEach((o) => o.setAttribute('aria-pressed', 'false')); }
     $$(`[data-pergunta="${q}"]`, FIL).forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
     mede('pergunta_respondida', { pergunta: q, resposta: b.textContent.trim() }, 'resposta');
-    if (CRM.situacao === 'falhou') grava();
+    if (CRM.situacao === 'falhou' && CRM.contato !== JSON.stringify(CONT)) grava();
     const ps = passos(), n = ps[ps.indexOf(et) + 1]; id = depois(() => (n === 4 ? termina() : vai(n)), calmo ? 0 : 260);
   }));
   $$('[data-volta]', FIL).forEach((b) => ouve(b, 'click', () => { clearTimeout(id); const ps = passos(), e = +FIL.dataset.e; vai(e > 5 ? 3 : ps[Math.max(0, ps.indexOf(e) - 1)]); }));
