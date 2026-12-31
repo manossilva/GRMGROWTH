@@ -53,7 +53,9 @@ window.GRM_CONFIG = {
     if(/^[\w.-]{5,1000}$/.test(clique) && ids.fbc.split('.').slice(3).join('.') !== clique){ ids.fbc = 'fb.' + nivel + '.' + Date.now() + '.' + clique; grava('_fbc', ids.fbc); }
     if(!ids.fbp){ ids.fbp = 'fb.' + nivel + '.' + Date.now() + '.' + Math.floor(1e9 + Math.random() * 9e9); grava('_fbp', ids.fbp); }
   })();
-  window.grmIds = function(){ return { fbc: ids.fbc || undefined, fbp: ids.fbp || undefined }; };
+  // para testar: abrir a página com ?teste_meta=TEST1234 (código da aba "Eventos de teste" do Gerenciador de Eventos)
+  var prova = location.search.match(/[?&]teste_meta=(TEST\d{1,8})(?:&|$)/);
+  window.grmIds = function(){ return { fbc: ids.fbc || undefined, fbp: ids.fbp || undefined, test_event_code: prova ? prova[1] : undefined }; };
   var ligado = false;
   // Pixel no navegador + API de Conversões no servidor, com o mesmo event_id (a Meta não conta duas vezes)
   window.grmMeta = function(nome, dados, custom){
@@ -62,7 +64,7 @@ window.GRM_CONFIG = {
     fbq(custom ? 'trackCustom' : 'track', nome, dados || {}, { eventID: id });
     try{
       fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {}, fbc: ids.fbc || undefined, fbp: ids.fbp || undefined }) }).catch(function(){});
+        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {}, fbc: ids.fbc || undefined, fbp: ids.fbp || undefined, test_event_code: prova ? prova[1] : undefined }) }).catch(function(){});
     }catch(e){}
   };
   window.grmConsentir = function(sim){

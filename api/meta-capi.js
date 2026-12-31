@@ -79,6 +79,7 @@ module.exports = async function handler(req, res) {
     }]
   };
   if (process.env.META_TEST_EVENT_CODE) payload.test_event_code = process.env.META_TEST_EVENT_CODE;
+  else if (/^TEST\d{1,8}$/.test(String(corpo.test_event_code || ''))) payload.test_event_code = corpo.test_event_code; // página aberta com ?teste_meta=TEST1234
 
   try {
     const r = await fetch('https://graph.facebook.com/' + VERSAO + '/' + PIXEL_ID + '/events?access_token=' + encodeURIComponent(token), {
