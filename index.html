@@ -1067,7 +1067,7 @@ if (FIL) {
   const segue = (extra) => {
     const pg = pequeno() ? 'obrigadodq' : 'obrigadoql', prova = (location.search.match(/[?&](teste_meta=TEST\d{1,8})(?:&|$)/) || [])[1];
     const falta = CRM.ult && CRM.situacao !== 'sem_token' && (CRM.indo || CRM.situacao !== 'ok') ? CRM.ult() : undefined;
-    try { sessionStorage.setItem('grm_obrigado', JSON.stringify(Object.assign({ em: Date.now(), pg, tipo, nome: CONT.nome.split(/\s+/)[0], email: CONT.email, falta }, extra))); } catch (e) {}
+    try { sessionStorage.setItem('grm_obrigado', JSON.stringify(Object.assign({ em: Date.now(), pg, de: location.pathname, tipo, nome: CONT.nome.split(/\s+/)[0], email: CONT.email, falta }, extra))); } catch (e) {}
     indo = `/${pg}${prova ? `?${prova}` : ''}`; saindo = true; location.assign(indo);
   };
   const ate = (p, ms) => Promise.race([p, new Promise((f) => setTimeout(() => f('demora'), ms))]), pausa = (ms) => new Promise((f) => setTimeout(f, ms));

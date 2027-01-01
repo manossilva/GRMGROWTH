@@ -127,6 +127,7 @@ html[data-caso="marcada"] .caso[data-c="marcada"],html[data-caso="sem-agenda"] .
 <script>(function(){ var d = window.GRM_OBRIGADO || {}, c = document.querySelector('.caso[data-c="' + d.tipo + '"]');
   c.querySelectorAll('.nm').forEach(function(n){ n.textContent = d.nome; }); c.querySelectorAll('.ml').forEach(function(n){ n.textContent = d.email; });
   var q = c.querySelector('.quando'), m = c.querySelector('.meet'); if(q) q.textContent = (d.quando || '').replace(/(\d+) de /, '$1\u00a0de\u00a0').replace('às ', 'às\u00a0'); if(m && /^https:\/\/meet\.google\.com\//.test(d.meet || '')) m.href = d.meet;
+  if(/^\/remarketing\/?$/.test(d.de || '')) document.querySelector('.volta').href = '/remarketing';
   function guarda(){ try{ sessionStorage.setItem('grm_obrigado', JSON.stringify(d)); }catch(e){} }
   // uma vez por cadastro: recarregar a página não conta de novo no Analytics nem no Clarity
   if(d.tipo !== 'geral' && !d.visto && window.grmEvento){ d.visto = true; guarda(); window.grmEvento('obrigado_visto', { perfil: 'qualificado', motivo: d.tipo }); }
