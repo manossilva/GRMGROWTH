@@ -99,7 +99,7 @@
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-38');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-39');
   if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'obrigado', 'desqualificado');
 })();
 </script>
@@ -115,8 +115,7 @@ a.sai{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;bord
 .volta{display:inline-block;margin-top:26px;padding:8px 0;color:#A9B4AE;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.volta:hover{color:#EDF1EF}a:focus-visible{outline:2px solid #EDF1EF;outline-offset:4px;border-radius:6px}
 footer{padding:22px 0 26px;border-top:1px solid #2B302C;color:#8D9992;font-size:13px;line-height:1.5}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}footer p{margin:0;max-width:none}footer a{color:inherit}
 html:not(.ja) .ja,html.ja .novo{display:none}
-@media (min-width:860px){.w{padding:0 24px}header{padding:20px 0}header img{height:36px}main .w{grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}.dig{width:300px;order:2}body{font-size:19px}}
-@media (min-width:860px) and (max-width:1060px){main .w{grid-template-columns:minmax(0,1fr) 220px;gap:48px}.dig{width:220px}h1{font-size:44px}.quando{font-size:48px}}
+@media (min-width:860px){.w{max-width:1048px;padding:0 24px}header{padding:18px 0}main .w{grid-template-columns:minmax(0,1fr) 200px;gap:72px;align-items:center}.dig{width:200px;order:2}body{font-size:16px}h1{font-size:36px;line-height:1.14}h1.menor{font-size:21px}.quando{font-size:38px;line-height:1.14}a.sai{min-height:48px;font-size:15px}.volta{font-size:14.5px}footer{font-size:12.5px}}
 /* a digital do formulário termina de acender aqui: um movimento só */
 @media (prefers-reduced-motion:no-preference){.dig path{animation:acende .45s ease-out both;animation-delay:calc(var(--i)*110ms + 150ms)}@keyframes acende{from{fill:#2E3530}to{fill:#36C978}}}
 html[data-caso="teste"] .caso[data-c="teste"],html[data-caso="teste-agendar"] .caso[data-c="teste-agendar"],html[data-caso="geral"] .caso[data-c="geral"]{display:block}</style>
