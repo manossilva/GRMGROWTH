@@ -11,7 +11,7 @@
 <script>(function(){ var d = {}; try{ d = JSON.parse(sessionStorage.getItem('grm_obrigado')) || {}; }catch(e){}
   var casos = ["marcada", "sem-agenda", "teste", "geral"]; if(d.pg !== 'obrigadoql' || !d.nome || casos.indexOf(d.tipo) < 0) d = { tipo: 'geral' };
   window.GRM_OBRIGADO = d; document.documentElement.setAttribute('data-caso', d.tipo); if(d.ja) document.documentElement.className = 'ja'; })();</script>
-<script>window.GRM_CONFIG = { pixelId: "2687470005057757", ga4Id: "G-F27EWGK586", clarityId: "zlijw3ik1v" };</script>
+<script>window.GRM_CONFIG = { pixelId: "2687470005057757", ga4Id: "G-F27EWGK586", gtmId: "GTM-WX7G2GZ9", clarityId: "zlijw3ik1v" };</script>
 <!-- Medição: liga assim que a pessoa entra (base legal: legítimo interesse, com aviso e opção de desativar na política de privacidade) -->
 <script>
 (function(){
@@ -29,6 +29,12 @@
     gtag('js', new Date());
     // linker: leva o mesmo visitante (e a origem do anúncio) até o checkout da Kiwify
     gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
+  }
+  // Tag do Google (contêiner GTM): Google Ads AW-18669625269, com a conversão de quem chega em /obrigadoql
+  if(C.gtmId && !desativado){
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=' + C.gtmId;
+    document.head.appendChild(g);
   }
   // Código do clique no anúncio (_fbc) e do navegador (_fbp), no formato da Meta. O pixel demora a criar estes cookies, e o primeiro aviso do servidor saía sem eles
   var ids = {};
@@ -93,7 +99,7 @@
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-36');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-37');
   if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'obrigado', 'qualificado');
 })();
 </script>

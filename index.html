@@ -17,6 +17,7 @@
 window.GRM_CONFIG = {
   pixelId: "2687470005057757", // ID do pixel da Meta
   ga4Id: "G-F27EWGK586",       // Google Analytics 4
+  gtmId: "GTM-WX7G2GZ9",       // Tag do Google: conversões do Google Ads
   clarityId: "zlijw3ik1v",     // Microsoft Clarity
   planilha: ""                 // endereço que recebe nome, telefone, e-mail e respostas (Google Sheets). Vazio = nada é guardado
 };
@@ -41,6 +42,12 @@ window.GRM_CONFIG = {
     gtag('js', new Date());
     // linker: leva o mesmo visitante (e a origem do anúncio) até o checkout da Kiwify
     gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
+  }
+  // Tag do Google (contêiner GTM): Google Ads AW-18669625269, com a conversão de quem chega em /obrigadoql
+  if(C.gtmId && !desativado){
+    var g = document.createElement('script'); g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtm.js?id=' + C.gtmId;
+    document.head.appendChild(g);
   }
   // Código do clique no anúncio (_fbc) e do navegador (_fbp), no formato da Meta. O pixel demora a criar estes cookies, e o primeiro aviso do servidor saía sem eles
   var ids = {};
@@ -105,8 +112,8 @@ window.GRM_CONFIG = {
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-36');
-  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-36' }, 'padrao');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-37');
+  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-37' }, 'padrao');
 })();
 </script>
 
