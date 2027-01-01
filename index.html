@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.grmgrowthlp.com.br/"><meta property="og:title" content="GRM Growth: saiba qual anúncio vendeu no WhatsApp"><meta property="og:description" content="O CRM que avisa a Meta quem comprou de você no WhatsApp e mostra de qual anúncio veio cada venda. Implementação feita com o nosso time.">
 <link rel="icon" type="image/png" sizes="64x64" href="img/icone-grm-64.png"><link rel="icon" type="image/png" sizes="192x192" href="img/icone-grm-192.png"><link rel="apple-touch-icon" href="img/icone-grm-180.png">
 <link rel="preload" href="font/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="video/capa-1min.webp" as="image" media="(max-width:1023.98px)"><link rel="preload" href="video/capa-pc.webp" as="image" media="(min-width:1024px)">
+<link rel="preload" href="video/capa-1min.webp" as="image" media="(max-width:699.98px),(max-width:1023.98px) and (hover:none),(max-width:1023.98px) and (pointer:coarse)"><link rel="preload" href="video/capa-pc.webp" as="image" media="(min-width:1024px),(min-width:700px) and (hover:hover) and (pointer:fine)">
 
 <!-- ===== CONFIGURAÇÃO ===== Vídeos: para trocar, suba o arquivo novo na pasta video/ com o mesmo nome. -->
 <script>
@@ -112,8 +112,8 @@ window.GRM_CONFIG = {
     if(tipo === 'custom') window.grmMeta(nome, dados, true);
     if(tipo === 'padrao') window.grmMeta(nome, dados);
   };
-  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-39');
-  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-39' }, 'padrao');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-40');
+  window.grmEvento('ViewContent', { content_name: 'Página GRM Growth', perfil: 'gestor', versao: 'preta-40' }, 'padrao');
 })();
 </script>
 
@@ -770,6 +770,24 @@ padding:var(--pv) 0 var(--r);align-items:stretch}
 }
 /* janela baixa */
 @media (min-width:1024px) and (max-height:620px){.pg .tot{position:static}}
+/* janela pequena no computador (de 700 a 1023 px, com mouse): o topo também é o do vídeo horizontal */
+@media (min-width:700px) and (max-width:1023.98px) and (hover:hover) and (pointer:fine){
+.pg{--cab:72px;--lvp:clamp(440px,calc((var(--tela) - var(--cab) - 322px)*1.77778),calc(100vw - 64px))}
+/* botões retos: sem inclinar com o mouse e sem pulsar, para não sair do alinhamento. O brilho continua */
+.pg .btn.viva:not(.ouvir){animation:none}.pg .btn.viva,.pg .btn.viva>span{transform:none}
+
+/* topo: tudo no mesmo eixo do vídeo. A logo e o botão do cabeçalho acompanham as bordas dele */
+.pg .topo .w{max-width:calc(var(--lvp) + 48px)}.pg .topo .w>img{height:36px}.pg .topo .btn.peq{min-height:42px;padding:0 20px;font-size:14px}
+.pg .a-hero{--lv:var(--lvp);--hv:calc(var(--lvp)*.5625);padding:10px 0 26px}
+.pg .a-hero .w{display:flex;flex-direction:column;align-items:center;max-width:none;text-align:center}.pg .a-hero .h-t{display:contents}
+.pg .a-hero h1{order:1;max-width:var(--lvp);font-size:min(36px,calc(var(--lvp)*.058));line-height:1.14;letter-spacing:-.03em;text-wrap:balance}.pg .a-hero h1 .ln{display:inline;white-space:normal}
+.pg .a-hero .unico{order:2;max-width:none;margin:12px 0 20px;font-size:min(17px,calc(var(--lvp)*.0268));font-weight:500;line-height:1.4;letter-spacing:-.01em;color:#C5CEC9}.pg .a-hero .unico span{display:inline}
+.pg .a-hero .tela-video{order:3;margin:0}.pg .a-hero .player{border-radius:20px}.pg .a-hero .player video:not([src]){visibility:hidden}
+.pg .hero .h-t .btn{order:4;min-height:54px;margin-top:24px;padding:0 34px;border-radius:14px;font-size:17px}
+.pg .a-hero .dig2{display:none}.pg .a-hero .segue{width:min(340px,100%)}
+.pg .a-hero .btn.ouvir{min-height:50px;padding:0 22px;font-size:16px}
+
+}
 </style>
 </head>
 <body>
@@ -806,7 +824,9 @@ const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const limpa = [], timers = new Set();
 /* computador (Ramon, 01/01/2027): "Clique" no lugar de "Toque" e o vídeo horizontal no topo. No celular nada muda */
 const PC = matchMedia('(min-width:1024px)').matches;
-if (PC && matchMedia('(hover:hover) and (pointer:fine)').matches) { const w = document.createTreeWalker(R, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1) }); while (w.nextNode()) { const n = w.currentNode; if (n.data.includes('Toque')) n.data = n.data.replace(/\bToque (para|em|de)\b/g, 'Clique $1'); } }
+/* vídeo do topo (Ramon, 01/01/2027, 13h53): horizontal em qualquer computador, mesmo com a janela menor; vertical no celular */
+const DESK = matchMedia('(min-width:1024px),(min-width:700px) and (hover:hover) and (pointer:fine)');
+if (DESK.matches && matchMedia('(hover:hover) and (pointer:fine)').matches) { const w = document.createTreeWalker(R, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1) }); while (w.nextNode()) { const n = w.currentNode; if (n.data.includes('Toque')) n.data = n.data.replace(/\bToque (para|em|de)\b/g, 'Clique $1'); } }
 const ouve = (e, t, f, o) => { if (!e) return; e.addEventListener(t, f, o); limpa.push(() => e.removeEventListener(t, f, o)); };
 const depois = (f, ms) => { const id = setTimeout(() => { timers.delete(id); f(); }, ms); timers.add(id); return id; };
 if (!calmo) R.classList.add('anim');
@@ -892,8 +912,13 @@ $$('.player').forEach((P) => {
   };
   const laco = () => { pinta(); raf = v.paused ? 0 : requestAnimationFrame(laco); };
   v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-  if (PC && P.dataset.videoPc) { v.poster = P.dataset.capaPc; delete P.dataset.cta; } /* no computador, o vídeo horizontal; o botão desenhado no fim só existe no vertical */
-  v.preload = 'auto'; v.src = PC && P.dataset.videoPc || P.dataset.video;
+  /* cada formato tem o seu vídeo, e a troca acompanha a janela. Quem já está assistindo com som não perde o vídeo no meio */
+  const capa = v.getAttribute('poster'), formato = () => {
+    const h = DESK.matches && P.dataset.videoPc, src = h || P.dataset.video, mesmo = v.getAttribute('src') === src;
+    v.style.objectFit = !mesmo && !mudo ? 'contain' : ''; if (mesmo || !mudo) return false;
+    v.poster = h ? P.dataset.capaPc : capa; v.src = src; P.classList.remove('com-cta'); return true;
+  };
+  v.preload = 'auto'; formato();
   const toca = () => { const r = v.play(); if (r && r.catch) r.catch(() => P.classList.add('parado')); };
   const som = (on) => { v.muted = !on; P.classList.toggle('sem', !on); bSom.setAttribute('aria-label', on ? 'Tirar o som' : 'Ligar o som'); };
   ouve(v, 'play', () => { P.classList.remove('parado', 'acabou'); if (!raf) laco(); });
@@ -905,7 +930,8 @@ $$('.player').forEach((P) => {
   });
   ouve(v, 'ended', () => { P.classList.add('acabou'); });
   /* o botão desenhado no fim do vídeo funciona de verdade: leva ao preço */
-  if (P.dataset.cta) ouve(v, 'timeupdate', () => P.classList.toggle('com-cta', v.currentTime >= +P.dataset.cta));
+  if (P.dataset.cta) ouve(v, 'timeupdate', () => P.classList.toggle('com-cta', v.getAttribute('src') === P.dataset.video && v.currentTime >= +P.dataset.cta)); /* só existe no vertical */
+  if (DESK.addEventListener) ouve(DESK, 'change', () => { if (formato() && !calmo) toca(); });
   const ouvir = () => { $$('.cd video').forEach((o) => { if (!o.paused) o.pause(); }); if (mudo) { zera(); mede('VideoPlay', { video: 'apresentacao', som: 'ativado' }, 'custom'); } mudo = false; P.classList.add('ouvindo'); v.loop = false; som(true); try { v.currentTime = 0; } catch (e) {} toca(); };
   ouve($('.ouvir', P), 'click', ouvir);
   ouve($('.denovo', P), 'click', () => { v.currentTime = 0; toca(); });
@@ -1176,6 +1202,7 @@ if (FIL) {
       .then((s) => { AG.indo = null; AG.dias = s; AG.em = Date.now(); return s; });
     return AG.indo;
   };
+  window.grmAgenda = () => AG.busca(); /* horários livres, para a página mostrar */
   const botao = () => {
     const p = AG.dia && partes(AG.dia); marcaB.disabled = !AG.hora;
     $('span', marcaB).textContent = AG.hora ? `Marcar ${SEM[p.s].slice(0, 3)}, ${p.x}/${p.m + 1}, às ${hs(AG.hora)}` : 'Escolha um horário';
@@ -1205,7 +1232,7 @@ if (FIL) {
   };
   const obrigado = (t) => { tipo = t; fim = 5; vai(5); return avisa(); };
   const SEM_AGENDA = 'Pediu demonstração, mas a agenda não abriu: combinar pelo WhatsApp';
-  const abreAgenda = () => { vai(6); erroA.textContent = ''; AG.busca().then((s) => { if (+FIL.dataset.e !== 6) return; if (!s) { mede('agenda_indisponivel', {}, 'ga'); situacao = SEM_AGENDA; obrigado('sem-agenda'); return; } desenha(); mede('agenda_vista'); }); };
+  const abreAgenda = () => { vai(6); erroA.textContent = ''; AG.busca().then((s) => { if (+FIL.dataset.e !== 6) return; if (!s) { mede('agenda_indisponivel', {}, 'ga'); situacao = SEM_AGENDA; obrigado('sem-agenda'); return; } const w = window.GRM_QUER; if (w) { AG.dia = w.dia; AG.hora = w.hora; window.GRM_QUER = null; } desenha(); mede('agenda_vista'); }); };
   /* lápis: circula e pinta o dia e o horário escolhidos enquanto o Google cria a reunião; o botão enche rápido no começo e devagar no fim, sem chegar ao fim antes da resposta */
   const risca = () => {
     const NS = 'http://www.w3.org/2000/svg', base = agd.getBoundingClientRect(), risco = document.createElementNS(NS, 'svg'), lap = document.createElementNS(NS, 'svg');
