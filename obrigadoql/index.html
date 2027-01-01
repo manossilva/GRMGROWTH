@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obrigado pelo cadastro | GRM Growth</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141414">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/icone-grm-64.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/icone-grm-192.png"><link rel="apple-touch-icon" href="/img/icone-grm-180.png">
+<link rel="preload" href="/font/montserrat.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/font/inter.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){ var d = {}; try{ d = JSON.parse(sessionStorage.getItem('grm_obrigado')) || {}; }catch(e){}
+  var casos = ["marcada", "sem-agenda", "teste", "geral"]; if(d.pg !== 'obrigadoql' || !d.nome || casos.indexOf(d.tipo) < 0) d = { tipo: 'geral' };
+  window.GRM_OBRIGADO = d; document.documentElement.setAttribute('data-caso', d.tipo); if(d.ja) document.documentElement.className = 'ja'; })();</script>
+<script>window.GRM_CONFIG = { pixelId: "2687470005057757", ga4Id: "G-F27EWGK586", clarityId: "zlijw3ik1v" };</script>
+<!-- Medição: liga assim que a pessoa entra (base legal: legítimo interesse, com aviso e opção de desativar na política de privacidade) -->
+<script>
+(function(){
+  var C = window.GRM_CONFIG;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  var desativado = false;
+  try{ desativado = localStorage.getItem('grm_optout') === '1'; }catch(e){}
+  var st = desativado ? 'denied' : 'granted';
+  gtag('consent', 'default', { analytics_storage: st, ad_storage: st, ad_user_data: st, ad_personalization: st });
+  if(C.ga4Id){
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4Id;
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    // linker: leva o mesmo visitante (e a origem do anúncio) até o checkout da Kiwify
+    gtag('config', C.ga4Id, { linker: { domains: ['kiwify.com.br'] } });
+  }
+  // Código do clique no anúncio (_fbc) e do navegador (_fbp), no formato da Meta. O pixel demora a criar estes cookies, e o primeiro aviso do servidor saía sem eles
+  var ids = {};
+  if(!desativado) (function(){
+    function le(n){ var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+    function grava(n, v){ var h = location.hostname.replace(/^www\./, ''); document.cookie = n + '=' + v + '; max-age=7776000; path=/; SameSite=Lax' + (/\./.test(h) ? '; domain=.' + h : ''); }
+    var nivel = Math.max(1, location.hostname.replace(/^www\./, '').split('.').length - 1);
+    var clique = '', q = location.search.match(/[?&]fbclid=([^&#]+)/); if(q) try{ clique = decodeURIComponent(q[1]); }catch(e){}
+    ids.fbc = le('_fbc'); ids.fbp = le('_fbp');
+    if(/^[\w.-]{5,1000}$/.test(clique) && ids.fbc.split('.').slice(3).join('.') !== clique){ ids.fbc = 'fb.' + nivel + '.' + Date.now() + '.' + clique; grava('_fbc', ids.fbc); }
+    if(!ids.fbp){ ids.fbp = 'fb.' + nivel + '.' + Date.now() + '.' + Math.floor(1e9 + Math.random() * 9e9); grava('_fbp', ids.fbp); }
+  })();
+  // para testar: abrir a página com ?teste_meta=TEST1234 (código da aba "Eventos de teste" do Gerenciador de Eventos)
+  var prova = location.search.match(/[?&]teste_meta=(TEST\d{1,8})(?:&|$)/);
+  window.grmIds = function(){ return { fbc: ids.fbc || undefined, fbp: ids.fbp || undefined, test_event_code: prova ? prova[1] : undefined }; };
+  var ligado = false;
+  // Pixel no navegador + API de Conversões no servidor, com o mesmo event_id (a Meta não conta duas vezes)
+  window.grmMeta = function(nome, dados, custom){
+    if(typeof window.fbq !== 'function') return;
+    var id = 'grm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 9);
+    fbq(custom ? 'trackCustom' : 'track', nome, dados || {}, { eventID: id });
+    try{
+      fetch('/api/meta-capi', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event_name: nome, event_id: id, url: location.href, custom_data: dados || {}, fbc: ids.fbc || undefined, fbp: ids.fbp || undefined, test_event_code: prova ? prova[1] : undefined }) }).catch(function(){});
+    }catch(e){}
+  };
+  window.grmConsentir = function(sim){
+    if(!sim || ligado) return;
+    ligado = true;
+    if(C.pixelId){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', C.pixelId);
+      window.grmMeta('PageView');
+    }
+    if(C.clarityId){
+      (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", C.clarityId);
+      window.clarity('consentv2', { ad_Storage: 'granted', analytics_Storage: 'granted' });
+    }
+  };
+  if(!desativado) window.grmConsentir(true);
+  // Eventos da página nova: Analytics sempre; Clarity e Meta conforme o tipo
+  var NOMES_GA = {};
+  window.grmEvento = function(nome, dados, tipo){
+    if(desativado) return;
+    dados = dados || {};
+    var cl = typeof window.clarity === 'function' ? window.clarity : function(){};
+    if(tipo === 'faixa'){ cl('set', dados.video === 'apresentacao' ? 'vsl_assistiu' : 'depoimento_assistiu', dados.segundo + ' s ou mais'); return; }
+    var ga = {}; for(var k in dados) ga[k] = dados[k];
+    if(tipo === 'tempo' || nome === 'video_parou' || nome === 'formulario_fechado' || nome === 'teste_pedido' || nome === 'reuniao_marcada') ga.transport_type = 'beacon';
+    gtag('event', NOMES_GA[nome] || nome, ga);
+    if(tipo === 'marco'){ if(dados.video === 'apresentacao') window.grmMeta('VideoProgresso', dados, true); return; }
+    if(tipo === 'ga' || tipo === 'tempo') return;
+    if(tipo === 'resposta') cl('set', dados.pergunta, dados.resposta);
+    cl('event', tipo === 'faq' ? 'faq_' + dados.posicao : nome);
+    if(nome === 'formulario_fechado') cl('set', 'parou_em', dados.etapa);
+    if(tipo === 'custom') window.grmMeta(nome, dados, true);
+    if(tipo === 'padrao') window.grmMeta(nome, dados);
+  };
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'versao', 'preta-36');
+  if(!desativado && typeof window.clarity === 'function') window.clarity('set', 'obrigado', 'qualificado');
+})();
+</script>
+<style>@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/font/inter.woff2) format('woff2')}@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(/font/montserrat.woff2) format('woff2')}*{box-sizing:border-box}html{background:#141414}body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:#141414;color:#C5CEC9;font:500 17px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+.w{width:100%;max-width:1128px;margin:0 auto;padding:0 20px}header{padding:14px 0}header a{display:inline-block}header img{display:block;height:32px;width:auto}
+main{flex:1;display:flex;align-items:center;padding:28px 0 44px}main .w{display:grid;gap:34px}
+.dig{display:block;width:92px}.dig path{fill:#36C978}
+h1,.quando{margin:0;color:#EDF1EF;font-family:Montserrat,system-ui,sans-serif;font-weight:800;letter-spacing:-.03em;text-wrap:balance}h1{font-size:clamp(30px,8.6vw,54px);line-height:1.1}h1.menor{font-size:clamp(20px,5.6vw,27px);line-height:1.25;letter-spacing:-.02em}
+.quando{margin-top:10px;color:#36C978;font-size:clamp(25px,7.3vw,54px);line-height:1.1}
+p{max-width:34em;margin:18px 0 0}.quando+p{margin-top:24px}p+p{margin-top:12px}b{font-weight:600;color:#EDF1EF;overflow-wrap:anywhere}
+.nq{white-space:nowrap}.caso{display:none}.caso a.sai{margin-top:30px}.caso a.sai:not([href]){display:none}
+a.sai{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border:1.5px solid #8D9992;border-radius:12px;color:#EDF1EF;font:700 16px/1.2 Montserrat,system-ui,sans-serif;text-decoration:none;transition:border-color .2s ease,background .2s ease}a.sai:hover{border-color:#EDF1EF;background:#252925}
+.volta{display:inline-block;margin-top:26px;padding:8px 0;color:#A9B4AE;font-size:15.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}.volta:hover{color:#EDF1EF}a:focus-visible{outline:2px solid #EDF1EF;outline-offset:4px;border-radius:6px}
+footer{padding:22px 0 26px;border-top:1px solid #2B302C;color:#8D9992;font-size:13px;line-height:1.5}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}footer p{margin:0;max-width:none}footer a{color:inherit}
+html:not(.ja) .ja,html.ja .novo{display:none}
+@media (min-width:860px){.w{padding:0 24px}header{padding:20px 0}header img{height:36px}main .w{grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:center}.dig{width:300px;order:2}body{font-size:19px}}
+@media (min-width:860px) and (max-width:1060px){main .w{grid-template-columns:minmax(0,1fr) 220px;gap:48px}.dig{width:220px}h1{font-size:44px}.quando{font-size:48px}}
+/* a digital do formulário termina de acender aqui: um movimento só */
+@media (prefers-reduced-motion:no-preference){.dig path{animation:acende .45s ease-out both;animation-delay:calc(var(--i)*110ms + 150ms)}@keyframes acende{from{fill:#2E3530}to{fill:#36C978}}}
+html[data-caso="marcada"] .caso[data-c="marcada"],html[data-caso="sem-agenda"] .caso[data-c="sem-agenda"],html[data-caso="teste"] .caso[data-c="teste"],html[data-caso="geral"] .caso[data-c="geral"]{display:block}</style>
+</head>
+<body>
+<header><div class="w"><a href="/"><img src="/img/lp-logo-branca.webp" alt="GRM Growth" width="260" height="132"></a></div></header>
+<main><div class="w"><svg class="dig " viewBox="0 0 182 184" aria-hidden="true"><path style="--i:0" d="M87.6 129.5C83.7 128.5 82.8 124.7 84.5 116.8C84.7 116.1 85.0 114.1 85.2 112.5C85.5 110.9 85.7 109.3 85.8 109.0C85.8 108.7 85.9 104.8 86.0 100.4C86.1 92.6 86.1 92.4 86.5 91.7C88.3 87.8 93.9 87.7 95.7 91.3C98.2 96.2 96.6 120.3 93.3 126.7C92.2 128.8 89.8 130.0 87.6 129.5Z"></path><path style="--i:1" d="M88.1 176.2C85.9 175.2 85.1 173.9 85.1 171.4C85.1 169.5 84.3 171.5 91.6 155.2C96.6 143.9 97.6 141.2 99.5 133.1C104.0 113.9 105.1 96.6 102.3 89.1C99.0 80.4 88.3 78.0 81.8 84.5C78.7 87.6 78.0 90.2 78.0 98.2C78.0 100.0 77.9 102.7 77.8 104.2C77.5 110.3 76.6 116.8 75.4 121.9C71.1 140.8 60.3 163.7 54.5 166.5C52.3 167.5 49.2 166.4 48.1 164.1C46.8 161.7 47.6 159.4 52.0 151.9C59.4 139.5 63.9 126.9 66.1 112.2C67.0 106.4 67.0 105.9 67.2 99.3C67.5 84.7 69.7 79.0 76.5 74.4C86.8 67.7 98.7 68.6 106.9 76.8C115.5 85.3 116.7 99.9 111.4 128.6C108.9 141.8 103.9 156.4 97.0 170.2C94.1 176.1 91.5 177.8 88.1 176.2Z"></path><path style="--i:2" d="M69.6 174.0C66.6 173.4 64.7 170.3 65.6 167.4C65.9 166.2 66.5 165.1 68.8 161.2C70.8 157.5 71.9 155.5 73.2 152.6C77.7 142.3 78.9 140.6 82.3 140.6C85.2 140.6 87.5 142.9 87.5 145.8C87.5 149.5 78.2 168.2 74.3 172.4C72.9 173.9 71.4 174.4 69.6 174.0Z"></path><path style="--i:3" d="M112.9 172.9C109.2 171.9 108.4 167.9 110.8 162.8C113.2 157.5 113.9 155.9 114.9 153.5C117.1 148.1 119.2 141.3 120.1 136.2C121.2 130.3 124.0 127.4 127.6 128.2C131.5 129.0 132.3 133.0 130.2 140.8C129.0 145.1 128.8 145.9 128.0 148.7C122.3 167.5 118.1 174.2 112.9 172.9Z"></path><path style="--i:4" d="M140.4 156.5C137.8 155.2 137.0 151.5 138.2 146.9C144.0 125.7 145.7 99.4 142.3 83.9C137.2 61.2 123.0 46.3 102.0 41.7C97.6 40.7 96.1 40.6 88.2 40.6C81.2 40.6 81.1 40.6 80.1 40.2C77.0 38.9 76.1 34.7 78.5 32.1C82.4 27.8 100.6 28.9 114.8 34.3C118.5 35.8 124.6 39.3 129.3 42.8C139.2 50.2 149.7 65.4 151.2 74.5C151.3 75.6 151.7 77.1 152.1 78.0C152.4 78.9 152.8 80.4 152.9 81.2C153.1 82.1 153.3 83.3 153.5 83.9C155.0 88.7 155.5 101.3 154.5 112.2C154.3 114.2 154.1 116.9 154.0 118.1C152.9 131.2 149.3 150.2 147.3 153.7C145.8 156.3 142.6 157.5 140.4 156.5Z"></path><path style="--i:5" d="M34.8 154.7C31.1 153.7 30.3 150.2 32.7 145.6C33.1 144.8 34.1 143.1 34.9 141.8C42.7 128.2 46.5 114.5 47.1 98.0C47.2 94.0 47.5 90.5 47.8 86.9C51.0 58.2 83.7 41.0 109.8 54.3C126.5 62.9 134.7 78.3 134.7 101.7C134.8 107.3 134.5 108.3 133.1 110.0C130.4 112.9 125.7 111.8 124.5 108.0C124.1 106.9 124.1 106.6 123.6 98.3C122.4 80.9 118.4 72.3 108.5 65.9C92.9 55.9 73.8 59.9 63.5 75.3C59.2 81.7 58.3 85.3 57.7 100.0C57.1 113.1 56.2 118.0 52.7 128.3C49.5 137.8 43.0 150.8 40.2 153.4C38.7 154.7 36.6 155.2 34.8 154.7Z"></path><path style="--i:6" d="M162.6 124.3C159.4 123.5 158.6 120.4 160.0 114.8C160.3 113.8 160.8 111.9 161.1 110.8C165.3 94.8 163.2 75.8 155.8 61.0C151.9 53.2 148.2 48.2 141.4 41.2C137.2 36.9 136.5 35.8 136.5 33.5C136.5 30.5 139.8 28.2 142.9 29.1C146.2 30.0 151.6 35.2 157.7 43.2C165.9 54.2 171.3 67.5 173.1 81.4C173.3 82.8 173.6 84.6 173.7 85.5C175.0 94.9 172.5 114.6 169.3 120.8C167.9 123.6 165.2 125.0 162.6 124.3Z"></path><path style="--i:7" d="M21.4 137.8C19.9 137.3 18.5 135.9 18.1 134.4C17.6 132.6 18.2 130.6 20.8 124.6C25.9 113.0 26.9 108.7 27.3 95.0C27.9 78.2 29.7 70.9 35.6 61.2C41.8 50.9 52.8 40.2 58.9 38.4C62.4 37.4 65.4 39.8 65.4 43.6C65.4 46.1 64.7 47.1 60.7 49.8C55.5 53.3 50.3 58.4 46.8 63.4C41.1 71.6 38.6 80.5 38.0 94.1C37.4 108.3 36.6 113.1 33.2 123.5C29.2 135.3 25.9 139.3 21.4 137.8Z"></path><path style="--i:8" d="M30.7 45.7C25.3 44.3 26.0 38.9 32.4 32.9C44.4 21.5 60.2 13.4 75.0 11.0C75.6 10.9 76.8 10.7 77.8 10.5C87.1 8.6 99.8 9.1 110.2 11.8C116.1 13.2 117.9 14.6 118.1 17.6C118.2 19.2 117.9 20.5 117.0 21.4C115.2 23.4 113.2 23.4 102.8 21.6C81.9 18.0 65.1 21.9 47.8 34.2C45.3 36.0 43.5 37.6 39.8 41.1C34.4 46.1 33.6 46.5 30.7 45.7Z"></path><path style="--i:9" d="M12.1 110.2C7.8 109.1 6.2 103.0 6.9 90.8C7.2 86.3 7.3 85.0 7.9 80.0C9.7 66.3 13.9 59.6 19.2 62.2C22.0 63.6 22.5 66.3 21.1 71.5C17.7 84.0 17.2 90.2 18.3 102.7C18.7 106.7 17.7 109.1 15.3 109.9C14.5 110.2 12.8 110.4 12.1 110.2Z"></path></svg><div><div class="caso" data-c="marcada"><h1 class="menor"><span class="novo">Reunião marcada</span><span class="ja">Você já tinha marcado</span>, <span class="nm" data-clarity-mask="true"></span>.</h1><p class="quando"></p><p>O convite com o link do Meet foi para <b class="ml" data-clarity-mask="true"></b>.</p><p>Na hora, deixe o Gerenciador de Anúncios aberto na conta que você quer instalar primeiro.</p><a class="sai meet" target="_blank" rel="noopener">Abrir o link da reunião</a></div><div class="caso" data-c="sem-agenda"><h1>Obrigado pelo seu cadastro, <span class="nm" data-clarity-mask="true"></span>.</h1><p>Nosso time combina com você, pelo WhatsApp, a demonstração de 15 minutos.</p></div><div class="caso" data-c="teste"><h1>Obrigado pelo seu cadastro, <span class="nm" data-clarity-mask="true"></span>.</h1><p>Em breve, você recebe o acesso no seu <span class="nq">e-mail</span>: <b class="ml" data-clarity-mask="true"></b></p></div><div class="caso" data-c="geral"><h1>Obrigado pelo seu cadastro.</h1><p>Nosso time entra em contato com você.</p></div><noscript><h1>Obrigado pelo seu cadastro.</h1></noscript><a class="volta" href="/">Voltar para a página</a></div></div></main>
+<footer><div class="w"><p>GRM Growth, um produto da GRM Serviços Imobiliários e de Tecnologia Ltda. CNPJ 66.514.947/0001-29</p><a href="/privacidade.html">Política de privacidade</a></div></footer>
+<script>(function(){ var d = window.GRM_OBRIGADO || {}, c = document.querySelector('.caso[data-c="' + d.tipo + '"]');
+  c.querySelectorAll('.nm').forEach(function(n){ n.textContent = d.nome; }); c.querySelectorAll('.ml').forEach(function(n){ n.textContent = d.email; });
+  var q = c.querySelector('.quando'), m = c.querySelector('.meet'); if(q) q.textContent = (d.quando || '').replace(/(\d+) de /, '$1\u00a0de\u00a0').replace('às ', 'às\u00a0'); if(m && /^https:\/\/meet\.google\.com\//.test(d.meet || '')) m.href = d.meet;
+  function guarda(){ try{ sessionStorage.setItem('grm_obrigado', JSON.stringify(d)); }catch(e){} }
+  // uma vez por cadastro: recarregar a página não conta de novo no Analytics nem no Clarity
+  if(d.tipo !== 'geral' && !d.visto && window.grmEvento){ d.visto = true; guarda(); window.grmEvento('obrigado_visto', { perfil: 'qualificado', motivo: d.tipo }); }
+  // o CRM ainda não tinha respondido quando a pessoa chegou aqui: manda de novo depois de um respiro, e ele junta no mesmo card pelo telefone
+  var vezes = 0;
+  function manda(){ if(!d.falta) return; vezes++; fetch('/api/lead', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: d.falta }).then(function(r){ return r.json(); }).then(function(r){ if(!r.ok) throw 0; delete d.falta; guarda(); }).catch(function(){ if(vezes < 3) setTimeout(manda, 5000); }); }
+  if(d.falta) setTimeout(manda, 6000); })();</script>
+</body>
+</html>
